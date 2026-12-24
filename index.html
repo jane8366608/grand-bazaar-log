@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>風之繁華市集遊戲紀錄</title>
+<meta name="description" content="《牧場物語 來吧！風之繁華市集》遊戲紀錄：生日送禮、市集包裝顏色、節慶日曆、角色查詢。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#fffaf5;--ink:#2b2233;--sub:#5a4e63;--card:#ffffff;
+--sky:#bfe4ff;--sky-ink:#2b2233;--field:#7fd6a8;
+--peach:#ff9a76;--peach-soft:#fff1e8;--mint:#bdf0dc;--mint-soft:#eafaf3;--blue-soft:#d6f0ff;
+--panel:#eafaf3;--line:#8a7896;--soft-line:#f3d3c4;--acc:#b4400e;--link:#1d63b0;
+--red:#c93636;--blue:#2462c7;--yel:#f2c230;--focus:#1d63b0}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Huninn,"Noto Sans TC",sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,6vw,2.8rem)}h2{font-size:1.5rem}h3{font-size:1.15rem}
+a{color:var(--link)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:9}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.hero{background:linear-gradient(135deg,var(--blue-soft) 0%,var(--mint) 55%,var(--peach-soft) 100%);color:var(--sky-ink);position:relative;overflow:hidden}
+header.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding-top:24px;padding-bottom:0}
+header.hero p{margin:0 0 16px;font-size:1.05rem}
+header.hero svg{width:clamp(110px,26vw,220px);height:auto;display:block}
+.ground{height:22px;background:repeating-linear-gradient(90deg,var(--field) 0 40px,#9be3bd 40px 80px)}
+h1{color:var(--ink)}h2{color:var(--ink);display:inline-block;padding-bottom:4px;border-bottom:5px dotted var(--peach)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:2px solid var(--soft-line)}
+nav.scroll a{flex:none;padding:8px 14px;border-radius:999px;background:var(--peach-soft);border:2px solid var(--peach);font-weight:700;text-decoration:none;color:var(--ink);font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:nth-child(3n+2){background:var(--mint-soft);border-color:#3fae7f}nav.scroll a:nth-child(3n){background:var(--blue-soft);border-color:#4a90d9}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
+.picker{background:var(--mint-soft);border:2px solid #3fae7f;border-radius:14px;padding:10px 12px;margin:14px 0}
+.dbar{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr)) 44px;gap:6px;align-items:center}
+.dbar select{min-height:44px;padding:4px 6px;text-align:center;text-align-last:center}
+.dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
+@media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
+details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
+.sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
+.picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
+label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
+select,input[type=text],input[type=search]{width:100%;font:inherit;font-size:1rem;min-height:48px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid #e07650;background:var(--peach);color:var(--ink);font-weight:700;cursor:pointer}
+button:hover{background:#ffb59a}
+button.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.today{font-size:1rem;font-weight:700;margin:6px 0 0}
+.muted{color:var(--sub);font-size:.92rem}
+.gl{display:inline-block;margin-top:2px;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:2px solid var(--peach);border-radius:16px;padding:14px 16px;background:var(--card);box-shadow:0 3px 0 var(--soft-line)}
+.cards>.card:nth-child(3n+2),.wraps>.card:nth-child(3n+2){border-color:#3fae7f}.cards>.card:nth-child(3n),.wraps>.card:nth-child(3n){border-color:#4a90d9}
+.card.now{border:3px solid var(--acc)}
+.card h3{margin-bottom:.3em}
+.when{font-weight:700;color:var(--acc)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.9rem;border:2px solid transparent;white-space:nowrap}
+.c紅{background:var(--red);color:#fff}.c藍{background:var(--blue);color:#fff}.c黃{background:var(--yel);color:#1b1b1b}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:.82rem;border:1px solid var(--line);color:var(--sub)}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:8px 0;border-bottom:1px dashed var(--line)}ul.plain li:last-child{border:0}
+.big{font-size:1.1rem}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--mint)}
+.wraps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.wraps .card h3{display:flex;gap:8px;align-items:center}
+.warn{border-inline-start:6px solid var(--peach);background:var(--peach-soft);padding:12px 14px;border-radius:8px;margin:12px 0}
+.todo li{display:flex;gap:10px;align-items:flex-start}
+.todo input[type=checkbox]{width:26px;height:26px;margin-top:3px;flex:none}
+.todo .x{min-height:36px;padding:2px 10px;margin-inline-start:auto}
+details{border:2px solid #4a90d9;background:var(--card);border-radius:12px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{padding:28px 0 48px;font-size:.92rem;color:var(--sub)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){html{font-size:18px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;font-weight:700;color:var(--sub)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>風之繁華市集遊戲紀錄</h1>
+      <p>選遊戲裡的日期，馬上看到誰生日、送什麼、包什麼顏色。</p>
+    </div>
+    <svg viewBox="0 0 200 200" role="img" aria-label="風車插圖">
+      <rect x="86" y="80" width="28" height="120" fill="#f4e9d4"/>
+      <polygon points="80,84 120,84 100,58" fill="#c93636"/>
+      <rect x="94" y="160" width="12" height="40" fill="#7a4b26"/>
+      <g transform="translate(100 82)">
+        <g fill="#ffffff" stroke="#b98d6a" stroke-width="2">
+          <rect x="-6" y="-78" width="12" height="74" rx="2"/>
+          <rect x="-6" y="4" width="12" height="74" rx="2" transform="rotate(90)"/>
+          <rect x="-6" y="4" width="12" height="74" rx="2"/>
+          <rect x="-6" y="-78" width="12" height="74" rx="2" transform="rotate(90)"/>
+        </g>
+        <circle r="8" fill="#f6b93b"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+<nav class="scroll" aria-label="頁面章節">
+  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+</nav>
+<main id="main" class="wrap">
+  <div class="picker" role="region" aria-labelledby="pickT">
+    <h2 id="pickT">目前遊戲日期</h2>
+    <form id="f" class="dbar" onsubmit="return false">
+      <button type="button" id="prev" class="ghost nav" aria-label="前一天">◀</button>
+      <label class="sr" for="yr">第幾年</label><select id="yr"></select>
+      <label class="sr" for="se">季節</label><select id="se"><option value="0">春月</option><option value="1">夏月</option><option value="2">秋月</option><option value="3">冬月</option></select>
+      <label class="sr" for="dy">日</label><select id="dy"></select>
+      <button type="button" id="next" class="nav" aria-label="後一天">▶</button>
+    </form>
+    <p class="today" id="todayLine" aria-live="polite"></p>
+    <div class="sp"><label for="sp">我的結婚對象</label><select id="sp"></select></div>
+    <details class="mini">
+      <summary>星期不對？點這裡校正</summary>
+      <p class="muted">節慶日期跟著星期算（例如「春季第二個星期二」是花祭）。我先假設第一年春月1日是星期六，往後連續推算。若遊戲畫面上今天的星期不同，在這裡選正確的星期，全部會自動重算。</p>
+      <label for="wk">遊戲裡今天是星期幾</label>
+      <select id="wk"><option value="0">星期日</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option></select>
+    </details>
+  </div>
+
+  <section id="now" aria-labelledby="nowT">
+    <h2 id="nowT">今天與接下來 7 天</h2>
+    <div class="cards" id="upcoming" aria-live="polite"></div>
+  </section>
+
+  <section id="bazaar" aria-labelledby="bzT">
+    <h2 id="bzT">市集包裝提醒</h2>
+    <div id="bzBox" aria-live="polite"></div>
+
+  </section>
+
+  <section id="people" aria-labelledby="pT">
+    <h2 id="pT">角色查詢</h2>
+    <div class="row" style="margin-bottom:12px">
+      <div style="flex:1 1 220px"><label for="q">搜尋名字或禮物</label><input type="search" id="q" placeholder="例如：咖哩、藍、優里斯"></div>
+      <div style="flex:1 1 160px"><label for="fs">只看季節</label><select id="fs"><option value="">全部季節</option><option value="0">春月</option><option value="1">夏月</option><option value="2">秋月</option><option value="3">冬月</option></select></div>
+      <div style="flex:1 1 160px"><label for="fr">身分</label><select id="fr"><option value="">全部</option><option value="候選">結婚候選人</option><option value="居民">居民</option></select></div>
+    </div>
+    <p class="muted" id="pCount" aria-live="polite"></p>
+    <table class="stack"><caption class="sr">角色生日與禮物</caption>
+      <thead><tr><th scope="col">角色</th><th scope="col">生日</th><th scope="col">包裝</th><th scope="col">最愛</th><th scope="col">喜歡</th><th scope="col">討厭</th></tr></thead>
+      <tbody id="pBody"></tbody>
+    </table>
+  </section>
+
+  <section id="wrap" aria-labelledby="wT">
+    <h2 id="wT">包裝顏色對照表</h2>
+    <div class="wraps" id="wrapCols"></div>
+  </section>
+
+  <section id="cal" aria-labelledby="cT">
+    <h2 id="cT">本季日曆</h2>
+    <p class="muted" id="calNote"></p>
+    <table class="stack"><caption class="sr">本季生日、節慶與市集</caption>
+      <thead><tr><th scope="col">日期</th><th scope="col">星期</th><th scope="col">事件</th></tr></thead>
+      <tbody id="calBody"></tbody>
+    </table>
+  </section>
+
+  <section id="seeds" aria-labelledby="sdT">
+    <h2 id="sdT">四季種子</h2>
+    <p class="muted">「↻ 會再長」是收完會再結果的作物。稻米、大豆、小麥春夏秋都能種，換季不會枯。名稱照英文攻略翻譯，可能跟遊戲裡的字有一點不同。</p>
+    <details open><summary><strong>春月</strong></summary>
+      <ul class="plain">
+        <li><strong>一般：</strong>蕪菁、蘆筍、高麗菜、馬鈴薯、洋蔥、櫻桃蘿蔔、白蘿蔔、草莓、稻米、大豆、小麥</li>
+        <li><strong>↻ 會再長：</strong>大蒜、花椰菜、春季茶葉</li>
+        <li><strong>果樹：</strong>酪梨、櫻桃、咖啡、柳橙</li>
+      </ul>
+    </details>
+    <details><summary><strong>夏月</strong></summary>
+      <ul class="plain">
+        <li><strong>一般：</strong>馬鈴薯、南瓜、洋蔥、櫻桃蘿蔔、西瓜、哈密瓜、玉米、鳳梨、稻米、大豆、小麥</li>
+        <li><strong>↻ 會再長：</strong>小黃瓜、番茄、茄子、紅椒、青椒、夏季茶葉</li>
+        <li><strong>果樹：</strong>香蕉、桃子、杏仁、檸檬、芒果、可可豆</li>
+      </ul>
+    </details>
+    <details><summary><strong>秋月</strong></summary>
+      <ul class="plain">
+        <li><strong>一般：</strong>哈密瓜、櫻桃蘿蔔、白花椰菜、辣椒、紅蘿蔔、菠菜、青江菜、稻米、大豆、小麥</li>
+        <li><strong>↻ 會再長：</strong>小黃瓜、地瓜、番茄、茄子、青椒、秋季茶葉</li>
+        <li><strong>果樹：</strong>橄欖、紅葡萄、藍莓、綠葡萄、蘋果</li>
+      </ul>
+    </details>
+    <details><summary><strong>冬月</strong></summary>
+      <ul class="plain">
+        <li><strong>一般：</strong>高麗菜、馬鈴薯、紅蘿蔔、青江菜、白蘿蔔、大白菜、蔥、牛蒡</li>
+        <li><strong>↻ 會再長：</strong>花椰菜</li>
+        <li><strong>果樹：</strong>柳橙、檸檬、蘋果</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="todo" aria-labelledby="tT">
+    <h2 id="tT">目前進度與待辦</h2>
+    <p class="big">目前進度：<strong id="progText"></strong></p>
+    <ul class="plain todo" id="todoList"></ul>
+    <p class="gl" style="display:block;margin-top:10px"><strong>純白光珠材料：</strong>粉紅鑽 5、閃耀手鐲 5、金製紀念幣 5、特調香水 5、最高級石材 20。<br>在紅色風車做，要裝紫色光珠。做好後全部風車的一般道具都能做，製作時間減半。</p>
+    <form class="row" id="addForm" style="margin-top:10px">
+      <div style="flex:1 1 220px"><label for="newTodo">新增待辦</label><input type="text" id="newTodo" placeholder="例如：準備花祭的花"></div>
+      <button type="submit">加入</button>
+    </form>
+    <p class="muted">遊戲日期、結婚對象和待辦只存在自己這支手機的瀏覽器裡，每個人各存各的，互不影響。換手機或清除瀏覽資料會不見。</p>
+  </section>
+
+  <section id="howwrap" aria-labelledby="hwT">
+    <details>
+      <summary id="hwT">包裝紙怎麼用？（點開看說明）</summary>
+      <p>包裝顏色是看「收禮的人」，不是看物品。送禮時用對方喜歡的顏色包，好感度會加更多；顏色不對也能送，只是沒有加成。包裝攤是喬伊（Joy，中文名待確認）的「That's a Wrap」，一個 140G，有紅、藍、黃三色。要市集升到第 3 級（Town Bazaar），再完成她的委託「送 20 次禮物給居民」，攤位才會開。包好的禮物不能疊放，每個都要占一格背包。</p>
+    </details>
+  </section>
+  <section id="src" aria-labelledby="sT">
+    <h2 id="sT">資料來源與不確定的地方</h2>
+    <ul>
+      <li>角色繁中名：<a href="https://asia.bokumono.com/grabaza/tc/characters/juris/">官方網站角色介紹</a>、<a href="https://asia.bokumono.com/grabaza/tc/characters/other01/">官方網站居民介紹</a>，以及妳 12/19 的遊戲內居民資訊截圖（優里斯：秋月20日、喜歡藍色，與本頁一致）。</li>
+      <li>生日、最愛與喜歡的禮物：<a href="https://gamewith.jp/bokumono-grabaza/514603">GameWith 誕生日一覧</a>（2026/8/24 更新）、<a href="https://gamewith.jp/bokumono-grabaza/513507">GameWith 全キャラクター一覧</a>；生日與 <a href="https://fogu.com/sos6/events/index.html">Fogu 英文攻略日曆</a> 逐一比對一致。</li>
+      <li>討厭的禮物：<a href="https://primagames.com/tips/likes-and-dislikes-of-all-characters-in-story-of-seasons-grand-bazaar-gift-guide">Primagames 全角色喜好與討厭</a>（2025/8/27，英文，名稱為翻譯）。</li>
+      <li>包裝顏色：<a href="https://fogu.com/sos6/bazaar/thats_a_wrap.html">Fogu「That's a Wrap」</a>；價格與效果另見 <a href="https://harvestmoon.fandom.com/wiki/Joy_(SoSGrB)">Harvest Moon Wiki：Joy</a>。</li>
+      <li>節慶規則：<a href="https://gamewith.jp/bokumono-grabaza/514615">GameWith イベント・お祭り一覧</a>（2026/8/24 更新），與 Fogu 日曆比對一致。</li>
+      <li>四季種子：<a href="https://bonus-action.com/guides/story-of-seasons-grand-bazaar-farming-walkthrough-all-seeds-spoilage-upgrades/">Bonus Action 種植攻略</a>、<a href="https://stratswiki.com/sos-gb/items/trees-fruits/">StratsWiki 果樹</a>（英文，名稱為翻譯）。</li>
+      <li>純白光珠材料：Google 試算表「風之繁華市集資料表」分頁「風車加工品」（Switch 版繁中，妳 12/24 分享）。</li>
+      <li>市集時間：<a href="https://gamewith.jp/bokumono-grabaza/515278">GameWith バザールの時間</a>：每週六，第一場 10:00–13:59、第二場 15:00–18:59。</li>
+    </ul>
+    <div class="warn">
+      <p style="margin-top:0"><strong>請留意：</strong></p>
+      <ul style="margin:0">
+        <li>角色名已改成官方繁中名（官方網站與妳的遊戲截圖）。哈洛德、雪琳已用妳的遊戲截圖確認；<strong>喬伊</strong>還是暫譯。米凱爾的包裝色照遊戲寫的「喜歡紅色」。</li><li>禮物和物品名稱還是我從日文翻的，遊戲裡的字可能不同；找不到時用「也喜歡」的類別（咖哩、紅茶、甜點）對照。</li>
+        <li>包裝顏色只有一個網站列出完整名單。遊戲內「居民資訊」也會顯示每人喜歡的顏色，可以順手核對。</li>
+        <li>節慶日期是用星期推算的，第一年對得上攻略；第二年起是推算結果，請用上方「校正星期」對一次。</li>
+        <li>市集遇到節慶時「可能」改到星期日，攻略沒寫得很確定，遇到時以遊戲公告為準。</li>
+        <li>春季的動物品評會、作物品評會從第二年才有。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <details>
+    <summary>版本紀錄（目前 v2.2）</summary>
+    <table class="stack">
+      <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
+      <tbody>
+      <tr><td>v2.2</td><td>2026/12/24</td><td>搬到自己的網址，兩人共用同一個網頁、各存各的設定；新增「我的結婚對象」，對象生日會標 💗；版本紀錄改成點開才看到</td></tr>
+      <tr><td>v2.1</td><td>2026/12/24</td><td>「目前遊戲日期」縮成一列：◀、年、季、日、▶。</td></tr>
+      <tr><td>v2.0</td><td>2026/12/24</td><td>配色改成「市集糖果色」：淺色底，粉橘、薄荷綠、天空藍的按鈕和卡片；手機深色模式也維持淺色。</td></tr>
+      <tr><td>v1.9</td><td>2026/12/24</td><td>待辦下面加上純白光珠材料，名稱改用 Switch 版繁中資料表。</td></tr>
+      <tr><td>v1.8</td><td>2026/12/21</td><td>新增「四季種子」，每季分一般、會再長、果樹三類。</td></tr>
+      <tr><td>v1.7</td><td>2026/12/21</td><td>目前日期更新到第 2 年春月 24 日。</td></tr>
+      <tr><td>v1.6</td><td>2026/12/20</td><td>目前日期更新到第 2 年春月 17 日；待辦加上空之寶石、橙色光珠（已完成）和純白光珠材料。</td></tr>
+      <tr><td>v1.5</td><td>2026/12/20</td><td>目前日期更新到第 2 年春月 9 日。</td></tr>
+      <tr><td>v1.4</td><td>2026/12/20</td><td>照她的遊戲截圖修正：米凱爾包裝改紅色、喜歡亮晶晶的東西；哈洛德、雪琳名字確認，拿掉「待確認」。</td></tr>
+      <tr><td>v1.3</td><td>2026/12/20</td><td>每筆生日加上「喜歡」和「討厭」，最愛保留；角色表也多一欄「討厭」。</td></tr>
+      <tr><td>v1.2</td><td>2026/12/20</td><td>提示精簡。每筆生日只留日期、名字、包裝顏色和最愛的禮物；拿掉日英名和「也喜歡」；包裝說明收到頁面最下面，點開才看得到。</td></tr>
+      <tr><td>v1.1</td><td>2026/12/19</td><td>角色名改成遊戲官方繁中名，季節改寫成「春月、夏月、秋月、冬月」，日期寫法跟遊戲一樣（例如秋月20日）。哈洛德、雪琳、喬伊的中文名標待確認。</td></tr>
+      <tr><td>v1.0</td><td>2026/12/19</td><td>第一版。日期選擇、7 天內生日與節慶、市集包裝提醒、28 位角色查詢、包裝顏色表、本季日曆、進度與待辦。</td></tr>
+      </tbody>
+    </table>
+  </details>
+</footer>
+<script>
+{
+const SN=['春月','夏月','秋月','冬月'],WN=['日','一','二','三','四','五','六'];
+// [暫譯名, 日文, 英文, 季, 日, 身分, 包裝, 最愛, 也喜歡]
+const DIS={Arata:'酸味料理',Derek:'沙拉類',Gabriel:'醃菜類',Jules:'甜食',Lloyd:'簡便輕食',Samir:'高級料理',Diana:'油膩食物',Freya:'天婦羅',June:'魚類',Kagetsu:'費工的料理',Maple:'辣的料理',Sophie:'辛辣調味',Clara:'蟲類',Erik:'家常菜',Felix:'甜食',Harold:'番茄',Isaac:'牛奶',Kevin:'健康食品',Laurie:'豆腐和蔬菜',Madeleine:'簡單料理',Miguel:'甜食',Mina:'蟲類、魚類',Nadine:'起司鍋類',Sherene:'油膩食物',Sonia:'油膩食物',Stuart:'魚類',Sylvia:'苦味食物',Wilbur:'甜食'};
+const P=[
+['香月','カゲツ','Kagetsu',0,5,'候選','藍','豆乳布丁','豆腐料理、野草、作物（全部）'],
+['榭露芙','シェルファ','Sophie',0,16,'候選','黃','香草沙拉','醃菜類、沙拉類、月滴草'],
+['梅莉妮','メリーニ','Madeleine',0,18,'居民','黃','水果三明治','派類、野草、水果料理'],
+['埃里西','エーリッヒ','Erik',0,20,'居民','藍','春色綜合茶','紅茶類、果汁類、沙拉類'],
+['薩妮雅','サニア','Sonia',0,25,'居民','紅','水果白玉','果汁類、紅茶類、野草'],
+['菲利克斯','フェリックス','Felix',1,1,'居民','紅','辣味咖哩','咖哩料理、獨角仙類、魔法紅草'],
+['威爾柏','ウィルバー','Wilbur',1,3,'居民','紅','蒸烤菇菇','茄子料理、魚類、獨角仙類'],
+['哈洛德','ハロルド','Harold',1,7,'居民','藍','究極咖哩','布丁類、紅茶類、獨角仙類'],
+['迪路卡','ディルカ','Derek',1,12,'候選','紅','奶油可樂餅','獨角仙類、咖哩類、蓋飯類'],
+['雪琳','シェリーン','Sherene',1,16,'居民','黃','海苔咖哩','巧克力料理、萬壽菊、野草'],
+['米凱爾','ミゲル','Miguel',1,21,'居民','紅','可樂餅','亮晶晶的東西（飾品類）、螢火蟲類、魔法紅草'],
+['凱文','ケヴィン','Kevin',1,25,'居民','紅','大鍬形蟲','蟲類、甜點、咖哩類'],
+['奈莉妮','ネリネ','Nadine',1,30,'居民','黃','極品牛奶','湯類、熱牛奶、醃菜類'],
+['洛伊德','ロイド','Lloyd',2,3,'候選','藍','西班牙海鮮飯','起司鍋類、蟲類、果汁類'],
+['艾薩克','アイザック','Isaac',2,6,'居民','紅','果醬麵包','三明治類、甜點、蟬類'],
+['斯圖爾特','スチュアート','Stuart',2,11,'居民','黃','蒙布朗','蜂蜜類、紅茶類、醃菜類'],
+['梅芙爾','メイプル','Maple',2,14,'候選','紅','恩加丁核桃塔','甜點、花類、蝴蝶類'],
+['絲格恩','シギュン','Sylvia',2,18,'居民','藍','甜甜圈','甜點、蛋料理、魚類'],
+['萊樂蜜','ララミー','Laurie',2,18,'居民','藍','烤地瓜甜點（スイートポテト）','甜點、香草類、螢火蟲類'],
+['優里斯','ユリス','Jules',2,20,'候選','藍','香草香水','香草類、香水類、沙拉類'],
+['黛安娜','ディアナ','Diana',2,22,'候選','紅','蘋果派','蘋果料理、紅茶類、蝴蝶類'],
+['芙蕾亞','フレイヤ','Freya',2,25,'候選','紅','柑橘香水','飾品類、寶石類、熱牛奶'],
+['克蕾兒','クレア','Clara',2,29,'居民','藍','醃青花菜','醃菜類、家常菜類、菇類'],
+['蜜娜','ミーナ','Mina',3,4,'居民','黃','香草義大利麵','香草類、香草料理、野草'],
+['安琪','エンジュ','June',3,12,'候選','藍','櫻桃茶','飾品類、紅茶類、青蛙類'],
+['新太','アラタ','Arata',3,17,'候選','藍','鰻魚蓋飯','熱牛奶、魚類、咖哩類'],
+['舒密特','シュミット','Samir',3,26,'候選','黃','燉菜','白飯、米料理、鍬形蟲類'],
+['亞齊','アギ','Gabriel',3,28,'候選','黃','蛋包飯','焗烤、水果類、甜點']
+].map(a=>({zh:a[0],jp:a[1],en:a[2],s:a[3],d:a[4],role:a[5],wrap:a[6],fav:a[7],likes:a[8],dis:DIS[a[2]]||'—'}));
+
+const LS={get(k,d){try{const v=localStorage.getItem('gb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gb_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+let st=LS.get('date',{y:1,s:0,d:1});
+let spouse=LS.get('spouse','');
+let off=LS.get('off',6); // 第一年春1日的星期（預設星期六）
+const idx=(y,s,d)=>(y-1)*124+s*31+(d-1);
+const wk=(y,s,d)=>((off+idx(y,s,d))%7+7)%7;
+const fromIdx=i=>({y:Math.floor(i/124)+1,s:Math.floor((i%124)/31),d:i%31+1});
+const nthWd=(y,s,w,n)=>{let c=0;for(let d=1;d<=31;d++){if(wk(y,s,d)===w&&++c===n)return d}};
+function fests(y,s){const r=[];const add=(d,n)=>{if(d>=1&&d<=31)r.push([d,n])};
+ if(s===0){const b=nthWd(y,s,2,2);add(b,'花祭（第 1 天）：準備花送居民');add(b+1,'花祭（第 2 天）');if(y>=2)add(b+3,'動物品評會');add(b+10,'蜂蜜祭：送蜂蜜給結婚候選人');if(y>=2)add(b+13,'作物品評會（春季作物）');add(b+16,'茶會：帶茶類料理')}
+ if(s===1){const b=nthWd(y,s,4,1);add(b,'寵物大賽');add(b+8,'動物品評會');add(b+13,'賽馬大會');add(b+18,'作物品評會（夏季作物）')}
+ if(s===2){const b=nthWd(y,s,1,1);add(b,'料理祭（主菜）');add(b+1,'料理祭（甜點）');add(b+11,'動物品評會');add(b+17,'果汁祭');add(b+21,'作物品評會（秋季作物）');add(b+24,'南瓜祭：準備甜點')}
+ if(s===3){const b=nthWd(y,s,4,1);add(b,'寵物大賽');add(b+5,'暖呼呼祭：送料理給居民');add(b+8,'動物品評會');add(b+13,'賽馬大會');add(b+18,'作物品評會（冬季作物）');add(b+21,'星夜祭');add(31,'跨年倒數')}
+ return r}
+function bazaarDay(y,s,d){const f=fests(y,s);const has=x=>f.some(e=>e[0]===x);const w=wk(y,s,d);
+ if(w===6&&!has(d))return '市集（週六）';
+ if(w===0&&d>1&&has(d-1))return '市集可能改到今天（週六有節慶）';
+ return ''}
+function events(y,s,d){const ev=[];
+ P.filter(p=>p.s===s&&p.d===d).forEach(p=>ev.push({t:'bd',p}));
+ fests(y,s).filter(e=>e[0]===d).forEach(e=>ev.push({t:'fe',n:e[1]}));
+ const b=bazaarDay(y,s,d);if(b)ev.push({t:'bz',n:b});
+ return ev}
+const dateStr=(y,s,d)=>`第${y}年 ${SN[s]}${d}日（星期${WN[wk(y,s,d)]}）`;
+const chip=c=>`<span class="chip c${c}">${c}色</span>`;
+const heart=p=>p.zh===spouse?'<span aria-label="結婚對象">💗</span> ':'';
+const pLine=p=>`${heart(p)}<strong>${esc(p.zh)}</strong>　${chip(p.wrap)}　最愛：${esc(p.fav)}<br><span class="gl">喜歡：${esc(p.likes)}／討厭：${esc(p.dis)}</span>`;
+
+function renderUp(){const base=idx(st.y,st.s,st.d);let h='';let any=false;
+ for(let k=0;k<=7;k++){const t=fromIdx(base+k);const ev=events(t.y,t.s,t.d);if(!ev.length&&k)continue;any=any||ev.length>0;
+  const lab=k===0?'今天':k===1?'明天':`${k} 天後`;
+  h+=`<article class="card${k===0?' now':''}"><h3><span class="when">${lab}</span>　${dateStr(t.y,t.s,t.d)}</h3>`;
+  h+=ev.length?`<ul class="plain">${ev.map(e=>e.t==='bd'?`<li><strong>生日：</strong>${pLine(e.p)}</li>`:e.t==='fe'?`<li><strong>節慶：</strong>${esc(e.n)}</li>`:`<li><strong>${esc(e.n)}</strong>：第一場 10:00–13:59、第二場 15:00–18:59</li>`).join('')}</ul>`:'<p class="muted">今天沒有生日或節慶。</p>';
+  h+='</article>'}
+ $('upcoming').innerHTML=h+(any?'':'<p>接下來 7 天沒有生日、節慶或市集。</p>')}
+
+function renderBz(){const base=idx(st.y,st.s,st.d);let first=-1,second=-1;
+ for(let k=0;k<20;k++){const t=fromIdx(base+k);if(events(t.y,t.s,t.d).some(e=>e.t==='bz')){if(first<0)first=k;else{second=k;break}}}
+ if(first<0){$('bzBox').innerHTML='<p>找不到接下來的市集。</p>';return}
+ const ft=fromIdx(base+first),end=second<0?first+7:second;const list=[];
+ for(let k=first;k<=end;k++){const t=fromIdx(base+k);P.filter(p=>p.s===t.s&&p.d===t.d).forEach(p=>list.push({p,t}))}
+ const tally={紅:0,藍:0,黃:0};list.forEach(x=>tally[x.p.wrap]++);
+ let h=`<p class="big">下一場市集：<strong>${first===0?'就是今天':first+' 天後'}，${dateStr(ft.y,ft.s,ft.d)}</strong></p>`;
+ if(!list.length)h+='<p>到下一場市集之前沒有人生日，這次不用買包裝紙。</p>';
+ else{h+=`<p>這次市集要買的包裝紙：${Object.entries(tally).filter(e=>e[1]).map(e=>`${chip(e[0])} × ${e[1]}`).join('　')}</p><ul class="plain">${list.map(x=>`<li>${dateStr(x.t.y,x.t.s,x.t.d)} 生日：${pLine(x.p)}</li>`).join('')}</ul>`}
+ $('bzBox').innerHTML=h}
+
+function renderPeople(){const q=$('q').value.trim().toLowerCase(),fs=$('fs').value,fr=$('fr').value;
+ const rows=P.filter(p=>(fs===''||p.s==+fs)&&(fr===''||p.role===fr)&&(!q||[p.zh,p.jp,p.en,p.fav,p.likes,p.dis,p.wrap,p.role].join(' ').toLowerCase().includes(q)));
+ $('pCount').textContent=`共 ${rows.length} 人`;
+ $('pBody').innerHTML=rows.map(p=>`<tr><td><strong>${esc(p.zh)}</strong><br><span class="muted">${esc(p.jp)}／${esc(p.en)}</span><br><span class="tag">${p.role==='候選'?'結婚候選人':'居民'}</span></td><td>${SN[p.s]}${p.d}日</td><td>${chip(p.wrap)}</td><td>${esc(p.fav)}</td><td>${esc(p.likes)}</td><td>${esc(p.dis)}</td></tr>`).join('')}
+
+function renderWrap(){$('wrapCols').innerHTML=['紅','藍','黃'].map(c=>{const l=P.filter(p=>p.wrap===c).sort((a,b)=>a.s-b.s||a.d-b.d);return `<article class="card"><h3>${chip(c)} ${l.length} 人</h3><ul class="plain">${l.map(p=>`<li><strong>${esc(p.zh)}</strong> <span class="muted">${esc(p.en)}</span>　${SN[p.s]}${p.d}日</li>`).join('')}</ul></article>`}).join('')}
+
+function renderCal(){const{y,s}=st;$('cT').textContent=`本季日曆：第${y}年 ${SN[s]}`;
+ $('calNote').textContent='每季 31 天。只列有生日、節慶或市集的日子。';
+ let h='';for(let d=1;d<=31;d++){const ev=events(y,s,d);if(!ev.length)continue;
+  h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${esc(e.p.zh)} 生日 ${chip(e.p.wrap)}`:esc(e.n)).join('<br>')}</td></tr>`}
+ $('calBody').innerHTML=h}
+
+const defTodo=[
+ {t:'確認遊戲裡今天的星期，用上方「校正星期」對一次',d:false},
+ {t:'市集升到第 3 級後，找喬伊接「送 20 次禮物」委託，開包裝攤',d:false},
+ {t:'到遊戲「居民資訊」核對每人喜歡的顏色',d:false},
+ {t:'第二年春季開始有動物品評會、作物品評會，提早照顧動物、種高品質作物',d:false}];
+let todo=LS.get('todo',defTodo);
+function renderTodo(){$('progText').textContent=dateStr(st.y,st.s,st.d);
+ $('todoList').innerHTML=todo.map((x,i)=>`<li><input type="checkbox" id="td${i}" ${x.d?'checked':''}><label for="td${i}" style="font-weight:400;${x.d?'text-decoration:line-through;color:var(--sub)':''}">${esc(x.t)}</label><button type="button" class="ghost x" data-i="${i}" aria-label="刪除：${esc(x.t)}">刪除</button></li>`).join('')}
+
+function fill(){const yr=$('yr');yr.innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}年</option>`).join('');
+ $('dy').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('')}
+function sync(){$('yr').value=st.y;$('se').value=st.s;$('dy').value=st.d;$('wk').value=wk(st.y,st.s,st.d)}
+function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderBz();renderCal();renderTodo()}
+
+fill();$('sp').innerHTML='<option value="">還沒結婚</option>'+P.filter(p=>p.role==='候選').map(p=>`<option>${esc(p.zh)}</option>`).join('');$('sp').value=spouse;
+$('sp').addEventListener('change',()=>{spouse=$('sp').value;LS.set('spouse',spouse);all()});
+renderPeople();renderWrap();all();
+['yr','se','dy'].forEach(id=>$(id).addEventListener('change',()=>{st={y:+$('yr').value,s:+$('se').value,d:+$('dy').value};all()}));
+$('prev').addEventListener('click',()=>{const i=idx(st.y,st.s,st.d);if(i>0){st=fromIdx(i-1);all()}});
+$('next').addEventListener('click',()=>{st=fromIdx(idx(st.y,st.s,st.d)+1);if(st.y>10)st.y=10;all()});
+$('wk').addEventListener('change',()=>{const want=+$('wk').value;off=((want-idx(st.y,st.s,st.d))%7+7)%7;LS.set('off',off);all()});
+['q','fs','fr'].forEach(id=>$(id).addEventListener('input',renderPeople));
+$('todoList').addEventListener('change',e=>{if(e.target.type==='checkbox'){const i=+e.target.id.slice(2);todo[i].d=e.target.checked;LS.set('todo',todo);renderTodo()}});
+$('todoList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){todo.splice(+b.dataset.i,1);LS.set('todo',todo);renderTodo()}});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('newTodo').value.trim();if(!v)return;todo.push({t:v,d:false});LS.set('todo',todo);$('newTodo').value='';renderTodo()});
+addEventListener('claude:export',e=>e.detail.setRows('#pBody',P.map(p=>({角色:p.zh,日文:p.jp,英文:p.en,生日:SN[p.s]+p.d+'日',身分:p.role,包裝:p.wrap,最愛:p.fav,喜歡:p.likes,討厭:p.dis}))));
+}
+</script>
+</body>
+</html>
