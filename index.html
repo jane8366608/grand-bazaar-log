@@ -76,6 +76,7 @@ footer{padding:28px 0 48px;font-size:.92rem;color:var(--sub)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){html{font-size:18px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;font-weight:700;color:var(--sub)}.stack td:empty{display:none}}
+fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12px;margin:8px 0}fieldset.tl legend{font-weight:700;padding:0 4px}fieldset.tl label{font-weight:400}.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:2px 10px}.cks label{display:flex;gap:6px;align-items:center;min-height:44px;margin:0}.cks input{width:24px;height:24px;flex:none}input.num{width:6em;font:inherit;font-size:1rem;min-height:44px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -106,7 +107,7 @@ pre,.scroll{overflow-x:auto}
   <div class="ground" aria-hidden="true"></div>
 </header>
 <nav class="scroll" aria-label="頁面章節">
-  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
 </nav>
 <main id="main" class="wrap">
   <div class="picker" role="region" aria-labelledby="pickT">
@@ -200,6 +201,24 @@ pre,.scroll{overflow-x:auto}
     </details>
   </section>
 
+  <section id="money" aria-labelledby="mT">
+    <h2 id="mT">最賺錢做法：選原料看能做什麼</h2>
+    <div class="row" style="align-items:flex-end">
+      <div style="flex:1 1 240px"><label for="ing">我手上的原料</label><select id="ing"></select></div>
+    </div>
+    <details class="mini" id="mineBox"><summary>只列我有種、有養的（勾選後上面的選單只出現這些）</summary><div id="mineList"></div></details>
+    <div id="ingOut" aria-live="polite"></div>
+    <p class="muted">參考價是資料表的 0.5★ 基準價，7★、品牌、變異各 ×3；遊戲版本不同價錢可能不同，以遊戲內參考價為準。「我賣過」只算沒有流行標籤的那次。製作時間資料表沒有這一欄，先不列。首飾最賺，但要礦石又做很久，這裡不列。</p>
+  </section>
+
+  <section id="goal" aria-labelledby="gT">
+    <h2 id="gT">目前目標：哪些先留著不要賣</h2>
+    <label class="row" style="font-weight:700"><input type="checkbox" id="gPearl" style="width:26px;height:26px"> 純白光珠</label>
+    <div id="toolSel"></div>
+    <div id="goalOut" aria-live="polite"></div>
+    <p class="muted">木材＝木片 5（紅），堅固木材＝木材 5（藍），最高級木材＝堅固木材 5（黃），石材也一樣。紫珠＝風車要裝紫色光珠。</p>
+  </section>
+
   <section id="todo" aria-labelledby="tT">
     <h2 id="tT">目前進度與待辦</h2>
     <p class="big">目前進度：<strong id="progText"></strong></p>
@@ -229,6 +248,7 @@ pre,.scroll{overflow-x:auto}
       <li>節慶規則：<a href="https://gamewith.jp/bokumono-grabaza/514615">GameWith イベント・お祭り一覧</a>（2026/8/24 更新），與 Fogu 日曆比對一致。</li>
       <li>四季種子：<a href="https://bonus-action.com/guides/story-of-seasons-grand-bazaar-farming-walkthrough-all-seeds-spoilage-upgrades/">Bonus Action 種植攻略</a>、<a href="https://stratswiki.com/sos-gb/items/trees-fruits/">StratsWiki 果樹</a>（英文，名稱為翻譯）。</li>
       <li>純白光珠材料：Google 試算表「風之繁華市集資料表」分頁「風車加工品」（Switch 版繁中，妳 12/24 分享）。</li>
+      <li>最賺錢做法、目前目標：Google 試算表「風之繁華市集資料表」分頁「農作物」「動物」「花」「採摘物」「養蜂、養菇」「風車加工品」「料理」與工具升級資料（Switch 版繁中）。資料表沒有製作時間。「我賣過」取自妳的市集截圖，不含流行標籤那次。</li>
       <li>市集時間：<a href="https://gamewith.jp/bokumono-grabaza/515278">GameWith バザールの時間</a>：每週六，第一場 10:00–13:59、第二場 15:00–18:59。</li>
     </ul>
     <div class="warn">
@@ -245,10 +265,11 @@ pre,.scroll{overflow-x:auto}
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v2.3）</summary>
+    <summary>版本紀錄（目前 v2.4）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v2.4</td><td>2026/12/25</td><td>新增「最賺錢做法」：選一種自己種、養的原料，列出能做的加工品和料理、在哪裡做、參考價和我賣過的價錢；新增「目前目標」：選工具要升到哪一階、純白光珠，列出要先留著的材料和還差多少</td></tr>
       <tr><td>v2.3</td><td>2026/12/25</td><td>每個人名旁加上身份，例如菲利克斯（鎮長）</td></tr>
       <tr><td>v2.2</td><td>2026/12/24</td><td>搬到自己的網址，兩人共用同一個網頁、各存各的設定；新增「我的結婚對象」，對象生日會標 💗；版本紀錄改成點開才看到</td></tr>
       <tr><td>v2.1</td><td>2026/12/24</td><td>「目前遊戲日期」縮成一列：◀、年、季、日、▶。</td></tr>
@@ -394,6 +415,468 @@ $('todoList').addEventListener('change',e=>{if(e.target.type==='checkbox'){const
 $('todoList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){todo.splice(+b.dataset.i,1);LS.set('todo',todo);renderTodo()}});
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('newTodo').value.trim();if(!v)return;todo.push({t:v,d:false});LS.set('todo',todo);$('newTodo').value='';renderTodo()});
 addEventListener('claude:export',e=>e.detail.setRows('#pBody',P.map(p=>({角色:p.zh,日文:p.jp,英文:p.en,生日:SN[p.s]+p.d+'日',身分:p.role,包裝:p.wrap,最愛:p.fav,喜歡:p.likes,討厭:p.dis}))));
+const DATA=`
+起司|R|500|@MLK
+奶油|R|400|@MLK
+優格|R|600|@MLK
+美乃滋|R|300|@EGG
+石材|R|100|石頭*5
+木材|R|100|木片*5
+羊毛線團|R|700|綿羊毛*2
+薩福克毛線團|R|875|薩福克羊毛*2
+羊駝毛線團|R|875|羊駝毛*2
+茶色羊駝毛線團|R|1050|茶色羊駝毛*2
+溫暖色調染料|R|360|陸蓮花/粉色貓薄荷/扶桑花/魔法紅草/玫瑰*3
+沁涼色調染料|R|360|魔法藍草/粉蝶花/富貴菊*3
+自然色調染料|R|300|三色花/月落草/三色堇/萬壽菊/向日葵/菊花*3
+高貴色調染料|R|810|鐵線蓮/報春花/風鈴草*3
+優雅色調染料|R|990|矮牽牛/瑪格麗特*3
+草本調香水|R|176|@HRB*3
+花香香水|R|384|三色花/月落草/魔法藍草/粉色貓薄荷/魔法紅草*3
+柑橘調香水|R|824|柳橙;鳳梨
+紅茶香水|R|1709|柑橘調香水;紅茶
+特調香水|Rp|8365|柑橘調香水;草本調香水;花香香水;紅茶香水
+春季花束|R|999|粉蝶花;三色堇;陸蓮花
+夏季花束|R|1085|扶桑花;矮牽牛;萬壽菊
+秋季花束|R|1239|玫瑰;鐵線蓮;瑪格麗特
+冬季花束|R|1344|報春花;秋海棠;風鈴草
+醃漬蕪菁|R|599|蕪菁;醋
+醃漬馬鈴薯|R|352|馬鈴薯;醋
+醃漬洋蔥|R|687|洋蔥;醋
+醃漬櫻桃蘿蔔|R|335|櫻桃蘿蔔;醋
+綜合醃漬蔬菜|Rp|4104|醃漬蕪菁;醃漬馬鈴薯;醃漬洋蔥;醃漬櫻桃蘿蔔
+味噌|R|130|豆子
+醬油|R|130|豆子
+醋|R|140|稻米
+麵粉|R|150|小麥
+米穀粉|R|140|稻米
+黃豆粉|R|130|豆子
+麵包粉|R|258|麵包
+瓶裝核桃|R|300|核桃
+瓶裝栗子|R|300|栗子
+鹽|R|300|岩鹽
+砂糖|R|300|甘蔗
+胡椒|R|300|胡椒果實
+雞飼料|R|100|乾草飼料
+馬用餅乾|R|495|小麥
+犬貓飼料|R|90|小麥;胡蘿蔔
+犬貓玩具棒|R|284|豆子;魚
+防風工具組|R|936|木材;石材;鐵礦石*3
+銅製紀念幣|Bp|300|紀念幣;銅
+銀製紀念幣|Bp|500|銅製紀念幣;銀
+金製紀念幣|Bp|1500|銀製紀念幣;黃金
+香草起司|B|750|@MLK;@HRB
+香草奶油|B|600|@MLK;@HRB
+果實優格|B|1200|優格;薄荷;草莓
+香草美乃滋|B|450|美乃滋;@HRB
+堅固石材|B|500|石材*5
+堅固木材|B|500|木材*5
+蜂蜜|B|300|巢蜜
+清爽蜂蜜|B|500|清爽巢蜜
+滑順蜂蜜|B|800|滑順巢蜜
+皇家蜂蜜|B|1600|皇家巢蜜
+小型魚類釣餌|B|200|釣餌原料;雜草
+中型魚類釣餌|B|300|釣餌原料;雜草;稻米
+大型魚類釣餌|B|500|釣餌原料;雜草;玉蜀黍
+水中霸主釣餌|Bp|1000|釣餌原料;雜草*4;魚骨頭
+醃漬南瓜|B|951|南瓜;醋
+醃漬玉蜀黍|B|502|玉蜀黍;醋
+醃漬小黃瓜|B|317|小黃瓜;醋
+醃漬茄子|B|335|茄子;醋
+醃漬甜椒|B|331|甜椒;醋
+醃漬青椒|B|331|青椒;醋
+堅果油|B|396|核桃;油
+香草油|B|432|薄荷;洋甘菊;油
+橄欖油|B|423|橄欖;油
+南瓜籽油|B|555|南瓜種子;油
+葡萄籽油|B|495|葡萄;油
+糯米粉|B|420|年糕
+白麵包粉|B|274|白麵包
+蕎麥粉|B|420|蕎麥果實
+咖啡包|B|292|咖啡豆
+巧克力|B|300|可可豆
+年糕|B|300|米飯
+香辛料|B|260|辣椒
+春色特調紅茶罐|Yp|858|秋季茶葉*2;櫻桃;薄荷
+夏色特調紅茶罐|Yp|858|秋季茶葉*2;桃子;洋甘菊
+秋色特調紅茶罐|Yp|968|秋季茶葉*2;麝香葡萄;薰衣草
+黃金特調紅茶罐|Yp|7665|春色特調紅茶罐;夏色特調紅茶罐;秋色特調紅茶罐;薰衣草紅茶罐
+頂級起司|Y|1600|頂級牛奶
+頂級奶油|Y|1400|頂級牛奶
+頂級優格|Y|1800|頂級水牛奶
+頂級美乃滋|Y|1500|頂級蛋/頂級烏骨雞蛋
+最高級石材|Y|2500|堅固石材*5
+最高級木材|Y|2500|堅固木材*5
+頂級羊毛線團|Y|2100|頂級綿羊毛*2
+頂級薩福克毛線團|Y|2625|頂級薩福克羊毛*2
+頂級羊駝毛線團|Y|2625|頂級羊駝毛*2
+頂級茶色羊駝毛線團|Y|3150|頂級茶色羊駝毛*2
+夏季茶葉|Y|70|春季茶葉
+醃漬蘆筍|Y|775|蘆筍;醋
+醃漬高麗菜|Y|1074|高麗菜;醋
+醃漬花椰菜|Y|1004|花椰菜;醋
+醃漬胡蘿蔔|Y|775|胡蘿蔔;醋
+醃漬菠菜|Y|748|菠菜;醋
+醃漬辣椒|Y|484|辣椒;醋
+醃漬青江菜|Y|599|青江菜;醋
+醃漬白蘿蔔|Y|740|白蘿蔔;醋
+醃漬白菜|Y|845|白菜;醋
+醃漬青蔥|Y|379|青蔥;醋
+醃漬牛蒡|Y|520|牛蒡;醋
+醃漬大蒜|Y|458|大蒜;醋
+醃漬番薯|Y|520|番薯;醋
+醃漬綠花椰菜|Y|326|綠花椰菜;醋
+綠茶罐|Y|140|春季茶葉
+抹茶罐|Y|280|綠茶罐
+煎茶罐|Y|308|春季茶葉;夏季茶葉
+普洱茶罐|Y|308|夏季茶葉*2
+烏龍茶罐|Y|308|夏季茶葉;秋季茶葉
+紅茶罐|Y|308|秋季茶葉*2
+通心粉沙拉|K|1859|義大利麵;小黃瓜;@MAY;胡蘿蔔|筆管義大利麵/香草義大利麵/洋蔥/鹽/胡椒
+酪梨醬風沙拉|K|1309|酪梨;洋蔥;番茄;鹽|檸檬/鹽/胡椒
+日式炒牛蒡|K|909|牛蒡;胡蘿蔔;辣椒|砂糖/醬油/油
+醃漬甜椒（沙拉）|K|598|甜椒;醋;@OIL|櫻桃蘿蔔/洋蔥/橄欖油/@HON
+綜合沙拉|K|404|番茄;小黃瓜;@VEG|酪梨/玉蜀黍/@CHE
+蕪菁沙拉|K|260|蕪菁|小黃瓜/番茄/甜椒
+香草沙拉|K|137|@HRB*2|綠花椰菜/番茄/水煮蛋/橄欖油/鹽/胡椒
+番茄沙拉|K|126|番茄;@HRB|小黃瓜/甜椒/@CHE
+義式蕃茄沙拉|K|2429|番茄;@CHE;橄欖油;鹽|酪梨/長棍麵包/醬油/堅果油/香草油/南瓜籽油/葡萄籽油
+夏威夷鮮魚沙拉|K|1197|酪梨;魚;醬油|洋蔥/青蔥/油
+馬鈴薯泥|K|677|馬鈴薯;@BUT|@MLK/薄荷/鹽/胡椒
+洋蔥沙拉|K|325|洋蔥|小黃瓜/番茄/蕪菁
+蘆筍濃湯|Kp|1728|蘆筍;@MLK;@OIL;洋蔥|牛肝菌/羊肚菌/鹽/胡椒/橄欖油/南瓜籽油/葡萄籽油
+法式洋蔥湯|Kp|1024|洋蔥;@BUT|大蒜/鹽/胡椒/長棍麵包
+櫻桃蘿蔔濃湯|K|770|櫻桃蘿蔔;@MLK;鹽|洋蔥/@BUT/胡椒
+味噌湯|K|260|味噌;豆腐/青蔥/炸豆皮/馬鈴薯/鴻喜菇|洋蔥/菠菜/白蘿蔔/茄子/鹽
+玉米濃湯|Kp|1815|玉蜀黍;@MLK;@BUT;洋蔥|馬鈴薯/@EGG/鹽
+南瓜濃湯|Kp|1320|南瓜;@MLK;洋蔥|@BUT/鹽/胡椒
+維琪冷湯|K|709|馬鈴薯;洋蔥;@MLK|@BUT/鹽/胡椒
+西班牙冷湯|K|490|番茄;大蒜;@BRD|小黃瓜/洋蔥/青椒/橄欖油/鹽
+香草濃湯|K|137|@HRB*2|洋蔥/高麗菜/胡蘿蔔/綠花椰菜/鹽/橄欖油
+蛋花湯|K|117|蛋|青蔥/醬油/鹽/胡椒/油
+起司蛋烤餅|Kp|10098|麵粉;頂級起司;頂級優格;頂級奶油|@EGG/米穀粉/砂糖/鹽/橄欖油/南瓜籽油/葡萄籽油
+奶油燉羊肚菌|Kp|2592|羊肚菌;水牛奶;@BUT;海膽|洋蔥/大蒜/義大利麵/鹽/胡椒/堅果油/香草油/橄欖油
+法式鹹派|Ko|1892|麵粉;菠菜;南瓜;@MSH|洋蔥/@CHE/鹽/胡椒/南瓜籽油/葡萄籽油
+炸魚薯條|Kf|1584|魚;馬鈴薯;麵粉/米穀粉;@OIL|辣椒/美乃滋/頂級美乃滋/醋/鹽/胡椒
+春捲|Kf|1530|麵粉;香菇;胡蘿蔔;@OIL|高麗菜/茄子/醬油/砂糖/鹽
+中華包子|Kp|1377|麵粉;白菜;香菇;青蔥|砂糖/鹽/胡椒/油
+煎餃|Kf|1353|麵粉;高麗菜;@OIL|白菜/醬油/砂糖/鹽/胡椒/味噌/醋
+炒青菜|Kf|1276|高麗菜;白菜|胡蘿蔔/青椒/蘆筍/南瓜/鹽/胡椒
+高麗菜捲|Kp|1213|高麗菜;胡蘿蔔|鹽/胡椒/堅果油/香草油/橄欖油/南瓜籽油/葡萄籽油
+司康餅|Ko|1155|麵粉;@BUT;@MLK|@JAM
+法式鹹薄餅|Kf|1122|蕎麥粉;馬鈴薯;@OIL|@EGG/@CHE/橄欖油/南瓜籽油/葡萄籽油/鹽/胡椒
+奶油麵包捲|Ko|1056|麵粉;@EGG;@BUT|@MLK/砂糖/鹽
+墨西哥辣肉醬|K|911|番茄;豆子;辣椒;胡椒|@CHE
+奶油煎蕪菁|K|882|蕪菁;@BUT|大蒜/鹽/胡椒/油/堅果油/香草油/橄欖油/味噌
+佛卡夏|K|843|麵粉;橄欖油|番茄/@CHE/砂糖/鹽
+凍豆腐|K|824|豆腐;醬油;@OIL|豆子/香菇/砂糖/鹽
+炸豆腐|K|809|豆腐;麵粉/米穀粉;@OIL|白蘿蔔/青蔥/醬油
+日式煎蛋捲|K|801|@EGG;醬油;砂糖|白蘿蔔/鹽/油
+茶碗蒸|K|747|@EGG;香菇;魚板|菠菜/胡蘿蔔/綠花椰菜/豆子/鴻喜菇/鹽
+豆腐渣|K|743|豆腐;胡蘿蔔|牛蒡/青蔥/香菇/炸豆皮/醬油/砂糖
+奶油馬鈴薯|K|677|馬鈴薯;@BUT|玉蜀黍/大蒜/醬油/鹽/海苔/海膽
+長棍麵包|K|662|麵粉;鹽|堅果油/香草油/橄欖油/南瓜籽油/葡萄籽油
+薯餅|K|632|馬鈴薯;麵粉;@OIL|番茄/@MAY/麵粉/鹽/胡椒
+蒸麵包|K|609|麵粉;@EGG;番薯|@MLK/砂糖/鹽
+炒花椰菜|K|602|花椰菜|大蒜/堅果油/香草油/橄欖油/鹽/胡椒
+蒜炒綠花椰菜|K|563|綠花椰菜;大蒜;@OIL|醬油/鹽/胡椒/堅果油/香草油/橄欖油/南瓜籽油/葡萄籽油
+涼拌豆腐|K|458|豆腐;醬油|青蔥/鹽/油/海苔/海膽
+馬鈴薯煎餅|K|429|馬鈴薯;麵粉;@EGG|洋蔥/砂糖/鹽/堅果油/香草油/橄欖油
+玉米片|K|403|玉蜀黍;@MLK|草莓/香蕉/藍莓/@YOG/砂糖/巧克力
+荷包蛋|K|396|@EGG;@OIL|番茄/@MAY/醬油/鹽/胡椒
+炸豆皮|K|267|豆腐|青蔥/堅果油/香草油/橄欖油/醬油/鹽
+茄子田樂燒|K|246|茄子;味噌|醬油/砂糖/油
+烤土司|K|234|麵包/白麵包|@BUT/@MAY/@HON
+豆腐|K|205|豆子;豆漿|青蔥/醬油/鹽/油/海苔/海膽
+烤蘑菇|K|195|@MSH|鹽/胡椒/堅果油/香草油/橄欖油
+水煮蛋|K|117|@EGG|綠花椰菜/@MAY/鹽
+豆皮|K|111|豆漿|豆腐/醬油/鹽/海苔
+燒賣|K|924|麵粉;洋蔥;魚|豆子/砂糖/醬油/鹽/胡椒
+生魚片|K|195|魚|白蘿蔔/胡蘿蔔/醬油
+魚板|K|195|魚|酪梨/@CHE/醬油
+八寶菜|Kf|1509|白菜;胡蘿蔔;青椒;@MSH|高麗菜/洋蔥/青江菜/牛蒡/甜椒
+烤玉蜀黍|K|886|玉蜀黍;醬油;砂糖|大蒜/@BUT/油
+咖哩包子|Kp|1920|麵粉;咖哩粉;洋蔥;胡蘿蔔|大蒜/@MLK/砂糖/鹽/胡椒/油
+起司可樂餅|Kf|1844|馬鈴薯;麵包粉/白麵包粉;@OIL;@CHE|洋蔥/高麗菜/@EGG/砂糖/鹽/胡椒
+起司包子|Kp|1320|麵粉;@CHE;水牛奶|大蒜/@MLK/砂糖/鹽/胡椒/油
+奶油可樂餅|Kf|1098|馬鈴薯;麵包粉/白麵包粉;@OIL;@MLK|洋蔥/高麗菜/@EGG/砂糖/鹽/胡椒
+奶油燉菜|K|770|麵粉;@MLK;馬鈴薯/蘆筍/胡蘿蔔/高麗菜/蕪菁/花椰菜|@CHE/@BUT/鹽/胡椒
+可樂餅|K|709|馬鈴薯;麵包粉/白麵包粉;@OIL|洋蔥/高麗菜/@EGG/砂糖/鹽/胡椒
+法式吐司|K|647|麵包/白麵包;@EGG;@MLK|@BUT/@HON/砂糖
+爆米花|K|508|玉蜀黍;@OIL|@BUT/醬油/鹽/咖哩粉/@HON
+薯條|K|355|馬鈴薯;@OIL|番茄/@MAY/麵粉/鹽/胡椒
+溫泉蛋|K|301|@EGG;醬油|青蔥/堅果油/香草油/橄欖油/鹽
+烤番薯|K|202|番薯|砂糖/@BUT/@HON/醬油/油
+麵包|K|195|麵粉|@MLK/@BUT/砂糖/鹽
+白麵包|K|182|米穀粉|@MLK/@BUT/砂糖/鹽
+米飯|K|91|稻米|鹽/海苔醬
+終極咖哩|K|12353|頂級咖哩;巨大番茄;指甲辣椒;頂級優格|星形馬鈴薯/結實洋蔥/三腳胡蘿蔔/黃金蘋果
+炒米粉|K|7508|米穀粉;國王菇;高麗菜;胡蘿蔔|洋蔥/青椒/醬油/胡椒/油
+農家早餐|K|5957|馬鈴薯;洋蔥;頂級起司;頂級美乃滋|堅果油/橄欖油/南瓜籽油/葡萄籽油
+頂級咖哩|K|3724|咖哩飯;星形馬鈴薯;三腳胡蘿蔔|巨大番茄/結實洋蔥/黃金蘋果/頂級牛奶/頂級水牛奶
+義式蕎麥麵|Kf|2784|蕎麥粉;@CHE;高麗菜;馬鈴薯|大蒜/@BUT/鹽
+天婦羅蕎麥麵|Kp|2641|蕎麥粉;天婦羅|青蔥/菠菜/@EGG/醬油
+牛奶鍋|Kp|2640|頂級牛奶;胡蘿蔔;白菜;菠菜|馬鈴薯/高麗菜/青蔥/鴻喜菇/@BUT
+起司通心粉|Kp|2592|麵粉;@CHE;@BUT;@MAY|洋蔥/鴻喜菇/洋菇/牛肝菌/羊肚菌/@MLK/鹽/胡椒
+暖暖鍋|Kp|2487|白蘿蔔;白菜;青蔥;魚|胡蘿蔔/菠菜/青江菜/辣椒/豆漿/醬油
+俄式魚湯|Kp|2324|魚;胡蘿蔔;馬鈴薯;洋蔥|檸檬/@BUT/鹽/胡椒
+野菇玉米糕|Kf|2295|@MSH;玉蜀黍;@BUT;@CHE|@MLK/鹽/胡椒/南瓜籽油/葡萄籽油
+天婦羅烏龍麵|Kp|2188|麵粉;天婦羅|@EGG/海苔/炸豆皮/醬油
+醃漬菜魚|K|2160|魚;洋蔥;醋;檸檬|鹽/胡椒
+天婦羅蓋飯|Kp|2089|天婦羅;米飯|@EGG/海苔/鹽/砂糖
+烤瑞克雷起司|Kp|1901|@CHE;玉蜀黍;胡蘿蔔;綠花椰菜|蘆筍/薯條/烤土司/@BUT/鹽/胡椒/南瓜籽油/葡萄籽油
+義大利麵沙拉|K|1817|義大利麵;綜合沙拉;@MAY|筆管義大利麵/香草義大利麵/@MLK/橄欖油/鹽/胡椒/醋/溫泉蛋
+松茸飯|Kp|1760|稻米;松茸;醬油|胡蘿蔔/南瓜/炸豆皮/鹽
+焗烤筆管麵|Ko|1568|麵粉;@CHE;@MAY|洋蔥/香菇/義大利麵/@BUT/鹽/胡椒
+義大利湯麵|Kp|1566|義大利麵;番茄;魚;@OIL|洋蔥/高麗菜/豆子/鴻喜菇/薄荷/堅果油/香草油/橄欖油
+義式燉飯|Kp|1552|稻米;@CHE;番茄;洋蔥|大蒜/@MLK/@BUT/橄欖油/鹽/胡椒
+薄切生魚片|K|1469|魚;洋蔥;醋|鹽/胡椒/橄欖油
+瑞士起司火鍋|Kp|1452|@CHE;@BRD;@FON|大蒜/鹽/胡椒
+野菇義大利麵|Kp|1449|義大利麵;@MSH;@BUT|青蔥/大蒜/鹽/胡椒/醬油/橄欖油/@CHE
+炒烏龍麵|Kf|1437|麵粉;高麗菜;青椒;醬油|胡蘿蔔/青蔥/香菇/魚板/砂糖/油
+豆皮壽司|Kp|1437|米飯;炸豆皮;醋;砂糖|胡蘿蔔/牛蒡/豆子/香菇/醬油
+辣味咖哩|Kp|1424|米飯;咖哩粉;香辛料;@CUR|番茄/大蒜/蘋果
+蛋包飯|Kf|1410|歐姆蛋;米飯|洋蔥/番茄/@MLK/@BUT/鹽/胡椒/油
+蒜味辣椒義大利麵|Kp|1410|義大利麵;辣椒;大蒜;@OIL|鴻喜菇/洋菇/鹽/醬油/胡椒/@CHE
+海苔咖哩|Kp|1388|米飯;咖哩粉;海苔;@CUR|番茄/大蒜/蘋果
+果醬麵包|Ko|1339|麵粉;@JAM|@MLK/@BUT/砂糖/鹽
+牛奶咖哩|Kp|1334|米飯;咖哩粉;@MLK;@CUR|番茄/大蒜/蘋果/@BUT/@CHE
+熱油火鍋|Kp|1325|橄欖油;@BRD;@FON|大蒜/鹽/胡椒
+炒飯|Kf|1316|米飯;@EGG;洋蔥;胡蘿蔔|高麗菜/青椒/青蔥/醬油/鹽/胡椒
+彩虹咖哩|Kp|1304|米飯;咖哩粉;菠菜;甜椒|番茄/大蒜/蘋果
+炒蕎麥麵|Kf|1271|麵粉;@MSH;高麗菜|胡蘿蔔/青蔥/香菇/鴻喜菇/醬油/砂糖/油
+鰻魚蓋飯|Kp|1262|米飯;魚;醬油;砂糖|青蔥/海苔/煎茶
+烤松茸|Kf|1200|松茸|鹽/胡椒/南瓜籽油/葡萄籽油
+多利亞焗飯|Ko|1188|稻米;@CHE;水牛奶|洋蔥/鴻喜菇/洋菇/牛肝菌/羊肚菌/@BUT/鹽/胡椒
+香草麵包|Ko|1182|麵粉;香草奶油|@MLK/@BUT/砂糖/鹽
+什錦燒|Kf|1172|麵粉;高麗菜;@EGG|青蔥/@MAY/年糕/油/荷包蛋/義大利麵
+天婦羅|Kf|1152|麵粉;@OIL;@EGG;香菇/南瓜/茄子/番薯/魚|白蘿蔔/鹽
+海鮮燉飯|Kf|1151|米飯;魚;甜椒;香辛料|番茄/洋菇/牛肝菌/羊肚菌/橄欖油/鹽/胡椒
+湯豆腐|K|1147|豆腐;白菜;@MSH|菠菜/青江菜/白蘿蔔/青蔥/醬油/醋
+披薩|Ko|1142|麵粉;番茄;@CHE|青椒/洋蔥/蘆筍/玉蜀黍/鳳梨
+豆漿奶油燉青江菜|Kp|1131|青江菜;豆漿;@BUT|砂糖/鹽/胡椒/油/鴻喜菇
+咖哩麵包|Ko|1073|麵粉;咖哩粉;@OIL|@EGG/砂糖/鹽
+奶油煎魚|Kf|1073|魚;麵粉;@OIL|檸檬/@BUT/橄欖油
+炊飯|Kp|1052|稻米;炸豆皮;胡蘿蔔|白蘿蔔/牛蒡/鴻喜菇/香菇/醬油/鹽
+粉紅起司火鍋|K|937|葡萄汁;@BRD;@FON|大蒜/鹽/胡椒
+咖哩飯|K|911|米飯;咖哩粉;@CUR|番茄/大蒜/蘋果
+蔬菜咖哩|Kp|911|米飯;咖哩粉;@VEG|大蒜/蘋果
+香菇飯|K|874|稻米;@MSH*3|青蔥/炸豆皮/醬油/鹽
+散壽司|K|867|生魚片;米飯;醋;@EGG|胡蘿蔔/香菇/豆子/醬油/砂糖/鹽/海苔
+竹籠蕎麥麵|K|838|蕎麥粉;麵粉|青蔥/海苔/醬油/砂糖
+乾咖哩|K|837|米飯;咖哩粉;番茄;豆子|洋蔥/大蒜/胡蘿蔔/青椒/水煮蛋
+馬賽魚湯|K|835|番茄;魚;@OIL|洋蔥/大蒜/鹽/胡椒/堅果油/香草油/橄欖油
+香草三明治|K|817|@BRD;@HRB;@MAY|番茄/洋蔥/@MAY/堅果油/香草油/橄欖油
+蒸蘑菇|K|809|@MSH;@BUT|鹽/胡椒/堅果油/香草油/橄欖油
+豆腐排|K|809|豆腐;麵粉/米穀粉;@OIL|青蔥/醬油/砂糖
+牛奶粥|K|801|稻米;鹽;@MLK|洋蔥/香菇/鴻喜菇/@BUT/鹽/胡椒
+烤飯糰|K|735|飯糰;醬油|海苔/綠茶/煎茶
+歐姆蛋|K|721|@EGG;@BUT|洋蔥/番茄/@MLK/鹽/胡椒
+雞蛋蓋飯|K|664|@EGG;洋蔥;米飯|青蔥/醬油/砂糖/海苔
+壽司|K|657|生魚片;米飯;醋|小黃瓜/醬油/砂糖/鹽/海苔
+瑞士番茄火鍋|K|650|番茄;@BRD;@FON|大蒜/鹽/胡椒
+烏龍麵|K|647|麵粉;魚板;青蔥|@EGG/香菇/海苔/炸豆皮/醬油
+香草粥|K|647|稻米;鹽;@HRB|青蔥/@EGG
+水果三明治|K|647|@BRD;@FR1*2|@MLK/薄荷/巧克力/砂糖
+香草義大利麵|K|616|麵粉;@HRB;@OIL|番茄/小黃瓜/大蒜/酪梨/@CHE
+筆管義大利麵|K|604|麵粉;@OIL;番茄|酪梨/@CHE
+稀飯|K|544|稻米;鹽|青蔥/@EGG
+醬煮魚|K|451|魚;醬油|青蔥/牛蒡/砂糖
+葡萄麵包|K|444|麵粉;葡萄|@MLK/@BUT/砂糖/鹽
+三明治|K|375|@BRD;番茄;小黃瓜|水煮蛋/@CHE/@BUT/@MAY
+飯糰|K|370|米飯;海苔|豆子/鴻喜菇/松茸/魚/鹽
+烤茄子|K|342|茄子;@OIL|青蔥/醬油/鹽
+栗子飯|K|329|米飯;栗子|番薯/瓶裝栗子/鹽
+義大利麵|K|328|麵粉;@EGG|番茄/小黃瓜/大蒜/茄子/@CHE
+生蛋拌飯|K|246|@EGG;米飯|青蔥/@CHE/醬油/鹽/胡椒
+烤魚|K|195|魚|白蘿蔔/醬油
+胡蘿蔔蛋糕|Ko|2506|麵粉;烏骨雞蛋;三腳胡蘿蔔;檸檬|杏仁/@MLK/麵包粉
+乳脂鬆糕|K|6192|長崎蛋糕;頂級烏骨雞蛋;頂級優格;@FR1|餅乾/香草餅乾/核桃酥/巧克力餅乾
+鳳梨派|Ko|3130|麵粉;@EGG;@BUT;珠寶鳳梨|檸檬/砂糖/鹽
+起司蛋糕|Ko|1602|麵粉;@EGG;水牛奶;@CHE|檸檬/@BUT/砂糖
+蒸蛋糕|Ko|1422|麵粉;@EGG;@MLK;南瓜|番薯/@BUT/米穀粉/砂糖
+櫻桃派|Ko|1404|麵粉;@EGG;@BUT;櫻桃|檸檬/砂糖/鹽
+藍莓派|Ko|1377|麵粉;@EGG;@BUT;藍莓|檸檬/砂糖/鹽
+草莓派|Ko|1368|麵粉;@EGG;@BUT;草莓|檸檬/砂糖/鹽
+甜甜圈|Kp|1332|麵粉;@EGG;砂糖;@OIL|@MLK/@BUT
+吉拿棒|Kf|1332|麵粉;@EGG;@OIL;砂糖|@HON/@BUT/巧克力
+巧克力蛋糕|Ko|1242|麵粉;@EGG;@MLK;巧克力|可可豆/@BUT/抹茶
+年輪蛋糕|Kf|1242|麵粉;@EGG;@MLK;砂糖|@HON/@BUT
+焦糖核桃蛋糕|Ko|1206|麵粉;烏骨雞蛋;砂糖;核桃|@MLK/@BUT/@HON
+鬆餅|Kf|1152|麵粉;@EGG;@MLK;@HON|@BUT/砂糖
+水果白玉湯圓|K|1416|糯米粉;@FR1*2|薄荷/砂糖
+地瓜燒|K|932|@MLK;砂糖;番薯|@EGG/@BUT/鹽
+巧克力鍋|K|924|巧克力;@BRD;@FR2|@MLK/砂糖
+烤蘋果|K|838|蘋果;@BUT|@HON/砂糖
+冰淇淋|K|832|@MLK;@EGG;砂糖|薄荷/巧克力/紅茶
+長崎蛋糕|K|801|麵粉;烏骨雞蛋;@HON|@MLK/米穀粉/砂糖
+草莓大福|K|618|年糕;草莓|糯米粉/砂糖/鹽
+蛋糕|K|601|麵粉;@EGG;@MLK|草莓/檸檬/芒果/@CHE/@BUT
+蛋塔|K|601|@EGG;@MLK;麵粉|砂糖/@BUT/杏仁
+賞月團子|K|588|糯米粉|米穀粉/黃豆粉/砂糖
+甜粽|K|544|年糕;夏季茶葉|胡蘿蔔/@EGG/香菇/砂糖/醬油
+核桃酥|K|524|麵粉;@EGG;核桃|@MLK/@BUT/砂糖
+豆漿布丁|K|501|@MLK;@EGG;豆漿|@HON/砂糖
+香草餅乾|K|415|麵粉;@EGG;@HRB|@MLK/@BUT/砂糖
+烤年糕|K|390|年糕|黃豆粉/砂糖/醬油/海苔
+甜栗子泥|K|390|瓶裝栗子|番薯/砂糖/鹽
+圓形起司蛋糕|Ko|2746|麵粉;頂級蛋/頂級烏骨雞蛋;頂級水牛奶;@CHE|檸檬/@HON/@BUT/砂糖/餅乾
+圓形巧克力蛋糕|K|1786|麵粉;頂級蛋/頂級烏骨雞蛋;頂級牛奶/頂級水牛奶;巧克力|@BUT/砂糖/巧克力餅乾
+蘋果派|K|1458|麵粉;@EGG;@BUT;蘋果|檸檬/砂糖/鹽
+圓形蛋糕|Ko|1755|麵粉;頂級蛋/頂級烏骨雞蛋;頂級牛奶/頂級水牛奶;草莓|@BUT/砂糖/巧克力
+蒙布朗|Ko|1242|麵粉;@EGG;@MLK;瓶裝栗子|@BUT/砂糖
+南瓜布丁|K|986|@MLK;@EGG;南瓜|南瓜種子/砂糖/@BUT
+巧克力餅乾|K|832|麵粉;@EGG;巧克力|@MLK/@BUT/砂糖
+蜂蜜蛋糕|K|755|麵粉;@EGG;@HON|@HON/洋甘菊
+巧克力香蕉|K|735|香蕉;巧克力|砂糖/油
+布丁|K|328|@MLK;@EGG|砂糖/@BUT
+餅乾|K|328|麵粉;@EGG|@MLK/@BUT/砂糖
+豆漿|K|85|豆子|香蕉/@HON/紅茶罐/砂糖/黃豆粉
+蜂蜜水|K|325|@HON|檸檬/@MLK/@YOG
+海苔醬|K|424|海苔;醬油|香菇/醬油/砂糖
+夏色特調茶|K|1287|夏色特調紅茶罐|@TEA
+夏風果汁|K|1020|香蕉汁;桃子汁;檸檬汁|@MLK/@YOG/@HON
+紅茶|K|401|紅茶罐|@TEA
+黃金特調茶|K|13031|黃金特調紅茶罐|心形檸檬/頂級牛奶/皇家蜂蜜
+西瓜茶|K|2148|西瓜紅茶罐|@TEA
+哈密瓜茶|K|1901|哈密瓜紅茶罐|@TEA
+俄羅斯紅茶|K|1850|紅茶;@JAM|頂級牛奶/皇家蜂蜜/砂糖
+鳳梨茶|K|1320|鳳梨紅茶罐|@TEA
+春色特調茶|K|1287|春色特調紅茶罐|@TEA
+皇家奶茶|K|1194|紅茶罐;頂級牛奶|皇家蜂蜜/砂糖
+春風果汁|K|935|草莓汁;柳橙汁;櫻桃汁|@MLK/@YOG/@HON
+草莓果醬|K|855|草莓;砂糖;檸檬|@HON
+桑格利亞果汁|K|826|葡萄汁;蘋果;柳橙|草莓/櫻桃/桃子/藍莓
+卡布奇諾|K|780|熱咖啡;@MLK|可可豆/核桃
+咖啡歐蕾|K|780|熱咖啡;@MLK|@BUT/砂糖/巧克力/豆漿/冰淇淋
+西瓜汁|K|756|西瓜|@JUI
+奶茶|K|674|紅茶罐;@MLK|@HON/砂糖
+哈密瓜汁|K|658|哈密瓜|@JUI
+草莓茶|K|586|草莓紅茶罐|@TEA
+鳳梨汁|K|429|鳳梨|@JUI
+煎茶|K|401|煎茶罐|@MLK/砂糖
+普洱茶|K|401|普洱茶罐|@MLK/砂糖
+烏龍茶|K|401|烏龍茶罐|@MLK/砂糖/薄荷/洋甘菊
+栗子汁|K|390|瓶裝栗子|@MLK/砂糖/巧克力/黃豆粉
+熱咖啡|K|380|咖啡包|@BUT/砂糖/巧克力/豆漿/冰淇淋
+抹茶|K|364|抹茶罐|@MLK/砂糖
+薄荷茶|K|344|薄荷紅茶罐|檸檬/@HON/砂糖
+洋甘菊茶|K|344|洋甘菊紅茶罐|檸檬/@HON/砂糖
+薰衣草茶|K|344|薰衣草紅茶罐|檸檬/@HON/砂糖
+核桃飲|K|260|瓶裝核桃|香蕉/@MLK/薄荷/@HON
+熱牛奶|K|195|@MLK|香蕉/@HON/巧克力/黃豆粉
+綠茶|K|182|綠茶罐|@MLK/砂糖
+草莓汁|K|156|草莓|@JUI
+番茄汁|K|55|番茄|檸檬/薄荷/鹽
+特調果汁|K|9511|春風果汁;夏風果汁;秋風果汁;皇家蜂蜜|頂級牛奶/果實優格/皇家蜂蜜
+秋色特調茶|K|1452|秋色特調紅茶罐|@TEA
+秋風果汁|K|1010|藍莓汁;葡萄汁;蘋果汁|@MLK/@YOG/@HON
+葡萄果醬|K|1007|葡萄;砂糖;檸檬|@HON
+蘋果果醬|K|932|蘋果;砂糖;檸檬|@HON
+藍莓果醬|K|863|藍莓;砂糖;檸檬|@HON
+香蕉茶|K|832|香蕉紅茶罐|@TEA
+芒果茶|K|832|芒果紅茶罐|@TEA
+麝香葡萄茶|K|777|麝香葡萄紅茶罐|@TEA
+葡萄茶|K|755|葡萄紅茶罐|@TEA
+蘋果茶|K|740|蘋果紅茶罐|@TEA
+櫻桃茶|K|647|櫻桃紅茶罐|@TEA
+桃子茶|K|647|桃子紅茶罐|@TEA
+柳橙茶|K|642|柳橙紅茶罐|@TEA
+檸檬茶|K|632|檸檬紅茶罐|@TEA
+藍莓茶|K|601|藍莓紅茶罐|@TEA
+橄欖茶|K|586|橄欖紅茶罐|@TEA
+香蕉汁|K|360|香蕉|@JUI
+芒果汁|K|260|芒果|@JUI
+葡萄汁|K|228|葡萄|@JUI
+蘋果汁|K|221|蘋果|@JUI
+櫻桃汁|K|182|櫻桃|@JUI
+桃子汁|K|182|桃子|@JUI
+柳橙汁|K|180|柳橙|@JUI
+檸檬汁|K|176|檸檬|@JUI
+藍莓汁|K|163|藍莓|@JUI
+快樂水果盤|K|3274|愛心西瓜;@FR1;@FR2|@HAP
+快樂雞蛋拌蔬菜|K|1233|@EGG;玉蜀黍;洋蔥;@VEG|@HAP
+快樂烤蘑菇|K|662|@MSH;鹽|@HAP
+快樂烤樹果|K|130|核桃|@HAP
+`;
+/* v2.4 原料與目標 */
+const MAC={OIL:'油/堅果油/香草油/橄欖油/葡萄籽油',BUT:'奶油/香草奶油/頂級奶油',CHE:'起司/香草起司/頂級起司',MAY:'美乃滋/香草美乃滋/頂級美乃滋',MLK:'牛奶/水牛奶',EGG:'蛋/烏骨雞蛋',HON:'蜂蜜/清爽蜂蜜/滑順蜂蜜/皇家蜂蜜',HRB:'薄荷/洋甘菊/薰衣草',MSH:'香菇/鴻喜菇/洋菇/牛肝菌/羊肚菌/松茸/國王菇',YOG:'優格/果實優格/頂級優格',BRD:'麵包/白麵包/長棍麵包/佛卡夏',FR1:'櫻桃/藍莓/麝香葡萄/草莓/芒果/鳳梨/香蕉/桃子/柳橙/哈密瓜',FR2:'蘋果/葡萄/麝香葡萄/草莓/芒果/鳳梨/香蕉/桃子/柳橙/哈密瓜',VEG:'小黃瓜/洋蔥/蘆筍/番茄/甜椒/胡蘿蔔/蕪菁/番薯/南瓜/茄子',FON:'綠花椰菜/馬鈴薯/蘆筍/甜椒/胡蘿蔔/洋菇/南瓜',JAM:'蘋果果醬/草莓果醬/葡萄果醬/藍莓果醬',CUR:'馬鈴薯/胡蘿蔔/洋蔥',TEA:'檸檬/@MLK/@HON/砂糖',JUI:'檸檬/@MLK/@YOG/@HON',HAP:'砂糖/鹽/核桃/@MLK/@HON'};
+const xp=s=>{let o=s,k=0;while(/@[A-Z0-9]+/.test(o)&&k++<5)o=o.replace(/@([A-Z0-9]+)/g,(m,a)=>MAC[a]||m);return o};
+const RAW={'蔬菜':'蕪菁200 蘆筍300 高麗菜470 馬鈴薯60 南瓜400 洋蔥250 櫻桃蘿蔔50 西瓜540 哈密瓜470 花椰菜430 胡蘿蔔300 菠菜285 辣椒135 青江菜200 白蘿蔔280 白菜340 青蔥75 牛蒡155 草莓120 小黃瓜40 大蒜120 玉蜀黍145 番茄42 鳳梨330 番薯155 茄子50 甜椒48 青椒48 綠花椰菜45 稻米70 豆子65 小麥75',
+'變異作物':'巨大番茄126 指甲辣椒405 星形馬鈴薯180 結實洋蔥750 三腳胡蘿蔔900 黃金蘋果510 珠寶鳳梨990 愛心西瓜1620 心形檸檬405 黃金大蒜360',
+'果樹':'橄欖120 咖啡豆146 酪梨135 柳橙138 櫻桃140 香蕉200 桃子140 杏仁120 檸檬135 芒果200 可可豆120 葡萄175 藍莓125 麝香葡萄182 蘋果170',
+'茶葉':'春季茶葉70 夏季茶葉70 秋季茶葉70',
+'花':'粉蝶花145 三色堇175 陸蓮花200 扶桑花150 矮牽牛165 萬壽菊250 向日葵300 玫瑰180 菊花250 鐵線蓮195 瑪格麗特250 富貴菊290 報春花135 秋海棠180 風鈴草220',
+'香草、野花、堅果':'薄荷50 洋甘菊50 薰衣草50 三色花50 月落草90 魔法藍草60 粉色貓薄荷60 魔法紅草60 核桃100 栗子150',
+'動物產品':'牛奶150 頂級牛奶450 水牛奶200 頂級水牛奶600 蛋90 頂級蛋270 烏骨雞蛋120 頂級烏骨雞蛋360 綿羊毛200 頂級綿羊毛600 薩福克羊毛250 頂級薩福克羊毛750 羊駝毛250 頂級羊駝毛750 茶色羊駝毛300 頂級茶色羊駝毛900',
+'巢蜜':'巢蜜150 清爽巢蜜250 滑順巢蜜400 皇家巢蜜800',
+'菇':'香菇200 鴻喜菇150 洋菇250 牛肝菌300 羊肚菌300 松茸800 國王菇3000'};
+const RP={},RG=[];for(const g in RAW){const L=RAW[g].split(' ').map(t=>{const m=t.match(/^(.+?)(\d+)$/);RP[m[1]]=+m[2];return m[1]});RG.push([g,L])}
+const SEED='蕪菁110 蘆筍150 高麗菜220 馬鈴薯100 南瓜220 洋蔥120 櫻桃蘿蔔90 西瓜220 哈密瓜220 花椰菜220 胡蘿蔔170 菠菜180 辣椒170 青江菜160 白蘿蔔180 白菜160 青蔥180 牛蒡220 草莓180 小黃瓜220 大蒜240 玉蜀黍220 番茄200 鳳梨180 番薯260 茄子240 甜椒240 青椒240 綠花椰菜280 粉蝶花90 三色堇100 陸蓮花100 扶桑花110 矮牽牛110 萬壽菊170 向日葵200 玫瑰125 菊花160 鐵線蓮120 瑪格麗特145 富貴菊200 報春花80 秋海棠120 風鈴草150 稻米110 豆子100 小麥110';
+const SPAWN='香菇160 鴻喜菇120 洋菇200 牛肝菌240 羊肚菌240 松茸640';
+const SAP='橄欖650 咖啡豆600 酪梨800 柳橙850 櫻桃500 香蕉600 桃子860 杏仁650 檸檬740 芒果1200 可可豆600 葡萄900 藍莓680 麝香葡萄1000 蘋果850';
+const FT='草莓418 橄欖418 鳳梨880 香蕉594 藍莓429 桃子462 西瓜1342 哈密瓜1188 檸檬451 芒果594 葡萄539 柳橙458 櫻桃462 麝香葡萄555 蘋果528 薄荷264 洋甘菊264 薰衣草264';
+const PR=[];
+DATA.trim().split('\n').forEach(l=>{const [n,pl,p,req,opt]=l.split('|');PR.push({n,pl,p:+p,req:req.split(';').map(g=>{let c=1;const m=g.match(/\*(\d+)$/);if(m){c=+m[1];g=g.slice(0,m.index)}return{a:xp(g).split('/'),c}}),opt:opt?xp(opt).split('/'):[]})});
+const tp=(s,f)=>s.split(' ').forEach(t=>{const m=t.match(/^(.+?)(\d+)$/);f(m[1],+m[2])});
+tp(SEED,(k,v)=>PR.push({n:(k==='稻米'||k==='豆子'||k==='小麥'?k:k)+'種子',pl:'B',p:v,req:[{a:[k],c:1}],opt:[]}));
+PR.push({n:'茶葉種子',pl:'B',p:100,req:[{a:['春季茶葉','夏季茶葉','秋季茶葉'],c:1}],opt:[]});
+tp(SPAWN,(k,v)=>PR.push({n:k+'菌種',pl:'B',p:v,req:[{a:[k],c:1}],opt:[]}));
+tp(SAP,(k,v)=>PR.push({n:(k==='咖啡豆'?'咖啡':k==='可可豆'?'可可豆':k)+'幼苗',pl:'Y',p:v,req:[{a:[k],c:1}],opt:[]}));
+tp(FT,(k,v)=>PR.push({n:k+'紅茶罐',pl:'Y',p:v,req:[{a:['秋季茶葉'],c:1},{a:[k],c:1}],opt:[]}));
+const PL={R:['紅','紅色風車'],Rp:['紅','紅色風車（紫珠）'],B:['藍','藍色風車'],Bp:['藍','藍色風車（紫珠）'],Y:['黃','黃色風車'],Yp:['黃','黃色風車（紫珠）'],K:['','料理'],Kp:['','料理・鍋子'],Ko:['','料理・烤箱'],Kf:['','料理・平底鍋']};
+const SOLD={'抹茶罐':'7★ 約1,210～1,266','春季茶葉':'品牌 7★ 約903～968','夏季茶葉':'7★ 約290','皇家蜂蜜':'6.5★ 約5,200；7★ 約6,240','蜂蜜':'6.5★ 約1,095；7★ 約1,237','頂級優格':'3★ 4,644','頂級美乃滋':'4★ 約3,540；6★ 4,100','頂級起司':'1.5★ 2,912；5.5★ 3,744','香草起司':'約1,560','香草美乃滋':'6★ 1,350','果實優格':'約2,500','蘋果幼苗':'5★ 約1,916','柳橙幼苗':'0.5★ 約1,270；5★ 約1,768','檸檬幼苗':'4.5★ 1,540','春季花束':'4★ 約2,080','茶色羊駝毛線團':'約2,050','薩福克毛線團':'約1,700','牛肝菌':'6.5★ 約975','黃金大蒜':'4★ 674','青蔥':'3★ 147','綠花椰菜':'約108～113','洋蔥種子':'0.5★ 180','核桃飲':'約680～906','果醬麵包':'4★ 約2,786','蘋果果醬':'5★ 約1,939','蛋糕':'3.5★ 約1,251','布丁':'約510～850','銀製紀念幣':'650','金製紀念幣':'1,950'};
+const TREE={'櫻桃':'成熟的櫻桃樹 4.5★ 約2,618','酪梨':'高大的酪梨樹 4.5★ 2,912'};
+const HONEY={'清爽巢蜜':'粉蝶花 三色堇 陸蓮花 扶桑花 矮牽牛 萬壽菊 玫瑰 鐵線蓮 瑪格麗特 報春花 秋海棠 風鈴草','滑順巢蜜':'向日葵 菊花 富貴菊','巢蜜':'洋甘菊 薄荷 薰衣草 三色花 月落草 魔法藍草 粉色貓薄荷 魔法紅草'};
+const g$=n=>n.toLocaleString('en-US')+'G';
+/* 目標 */
+const ST9=['一般','銅製','改良型銅製','銀製','改良型銀製','金製','改良型金製','奧利哈鋼製','終極'];
+const TOOLS=[
+{n:'鋤頭',st:ST9,c:['R:銅1,鐵礦石1,木材2','R:銅3,鐵礦石5','R:銀3,木材4','B:銀5,鐵礦石10','B:黃金3,堅固木材4','B:黃金8,鐵礦石20','Y:奧利哈鋼6,最高級木材8','Yp:秘銀3,精金石1,奧利哈鋼9,最高級石材20']},
+{n:'澆水器',st:ST9,c:['R:銅3,鐵礦石1','R:銅3,鐵礦石5','R:銀6','B:銀5,鐵礦石10','B:黃金6','B:黃金8,鐵礦石20','Y:奧利哈鋼12','Yp:秘銀3,精金石1,奧利哈鋼15']},
+{n:'鐮刀',st:ST9,c:['R:銅2,鐵礦石1,木材2','R:銅3,鐵礦石5','R:銀5,木材1','B:銀5,鐵礦石10','B:黃金5,堅固木材2','B:黃金8,鐵礦石20','Y:奧利哈鋼9,最高級木材4','Yp:秘銀3,精金石1,奧利哈鋼12,最高級石材15']},
+{n:'釣竿',st:ST9,c:['R:銅1,木材3','R:銅3,鐵礦石5','R:銀2,木材10','B:銀5,鐵礦石10','B:黃金2,堅固木材10','B:黃金8,鐵礦石20','Y:奧利哈鋼3,最高級木材20','Yp:秘銀3,精金石1,奧利哈鋼6,最高級木材40']},
+{n:'輕便斧頭',st:['一般','銅製','銀製','金製','改良型金製','奧利哈鋼製','終極'],c:['R:銅3,鐵礦石10,木材2','R:銀5,鐵礦石20,木材4','B:黃金5,鐵礦石50,堅固木材4','?:','Y:奧利哈鋼8,鐵礦石99,最高級木材10','Yp:秘銀3,精金石1,奧利哈鋼15,最高級木材20']}];
+const PEARL=[['粉紅鑽',5,'純白光珠'],['鑽石',5,'閃耀手鐲 5 個'],['黃金',25,'閃耀手鐲 20、金製紀念幣 5'],['紀念幣',5,'金製紀念幣'],['銅',5,'金製紀念幣'],['銀',5,'金製紀念幣'],['最高級石材',20,'純白光珠'],['柳橙',10,'特調香水 5 瓶'],['鳳梨',10,'特調香水 5 瓶'],['秋季茶葉',10,'紅茶，做紅茶香水'],['薄荷／洋甘菊／薰衣草',15,'草本調香水，可混著用'],['三色花／月落草等野花',15,'花香香水，可混著用']];
+let gPearl=LS.get('gPearl',false),gT=LS.get('gTools',{}),gHave=LS.get('gHave',{}),mine=LS.get('mine',[]),ing=LS.get('ing','櫻桃');
+function needs(){const m=new Map(),add=(k,v,w)=>{const o=m.get(k)||{v:0,w:[]};o.v+=v;if(!o.w.includes(w))o.w.push(w);m.set(k,o)};
+ if(gPearl)PEARL.forEach(([k,v,w])=>add(k,v,w));
+ const miss=[];
+ TOOLS.forEach(t=>{const s=gT[t.n];if(!s||s.to<=s.from)return;for(let i=s.from+1;i<=s.to;i++){const [pl,lst]=t.c[i-1].split(':');if(pl==='?'){miss.push(t.n+t.st[i]);continue}lst.split(',').forEach(x=>{const mm=x.match(/^(.+?)(\d+)$/);add(mm[1],+mm[2],t.n+t.st[i])})}});
+ return{m,miss}}
+function keepFor(name){const {m}=needs();for(const [k,o] of m){if(k===name||k.split('／').includes(name)||(k.startsWith('三色花')&&['三色花','月落草','魔法藍草','粉色貓薄荷','魔法紅草'].includes(name)))return [k,o]}return null}
+function renderGoal(){
+ $('gPearl').checked=gPearl;
+ $('toolSel').innerHTML=TOOLS.map((t,ti)=>{const s=gT[t.n]||{from:0,to:-1};const opt=(v,ex)=>t.st.map((x,i)=>`<option value="${i}"${i===v?' selected':''}${ex&&i<=s.from?' disabled':''}>${esc(x)}${ex&&i>0?'（'+(PL[t.c[i-1].split(':')[0]]||['','資料表沒列'])[1].replace('色風車','')+'）':''}</option>`).join('');
+  return `<fieldset class="tl"><legend>${esc(t.n)}</legend><div class="row"><div style="flex:1 1 140px"><label for="tf${ti}">現在</label><select id="tf${ti}" data-t="${ti}" data-k="from">${opt(s.from)}</select></div><div style="flex:1 1 140px"><label for="tt${ti}">要升到</label><select id="tt${ti}" data-t="${ti}" data-k="to"><option value="-1">不升級</option>${opt(s.to>s.from?s.to:-1,1)}</select></div></div></fieldset>`}).join('');
+ const {m,miss}=needs();
+ if(!m.size&&!miss.length){$('goalOut').innerHTML='<p class="muted">還沒選目標。勾選純白光珠，或選工具要升到哪一階。</p>';return}
+ const rows=[...m].map(([k,o])=>{const h=+gHave[k]||0,left=Math.max(0,o.v-h);return `<tr><td><strong>${esc(k)}</strong><br><span class="muted">${esc(o.w.join('、'))}</span></td><td>${o.v}</td><td><label class="sr" for="h_${esc(k)}">${esc(k)} 已有</label><input type="number" inputmode="numeric" min="0" class="num" id="h_${esc(k)}" data-h="${esc(k)}" value="${h||''}"></td><td>${left?'<strong>還差 '+left+'</strong>':'✓ 夠了'}</td></tr>`}).join('');
+ $('goalOut').innerHTML=`<table class="stack"><thead><tr><th scope="col">先留著</th><th scope="col">要</th><th scope="col">已有</th><th scope="col">還差</th></tr></thead><tbody>${rows}</tbody></table>`+(miss.length?`<p class="muted">${esc(miss.join('、'))}：資料表沒列材料，請看遊戲內。</p>`:'')}
+function renderMine(){$('mineList').innerHTML=RG.map(([g,L])=>`<fieldset class="tl"><legend>${esc(g)}</legend><div class="cks">${L.map(x=>`<label><input type="checkbox" data-m="${esc(x)}"${mine.includes(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></fieldset>`).join('')}
+function renderIngSel(){const ok=x=>!mine.length||mine.includes(x);if(mine.length&&!mine.includes(ing))ing=mine[0];
+ $('ing').innerHTML=RG.map(([g,L])=>{const l=L.filter(ok);return l.length?`<optgroup label="${esc(g)}">${l.map(x=>`<option${x===ing?' selected':''}>${esc(x)}</option>`).join('')}</optgroup>`:''}).join('')}
+function useOf(x){const d=[],q=[];PR.forEach(p=>{const g=p.req.find(g=>g.a.includes(x));if(g)d.push({p,c:g.c,alt:g.a.length>1});else if(p.opt.includes(x))q.push(p)});
+ const dn=new Set(d.map(o=>o.p.n)),d2=[];
+ d.forEach(o=>{if(RP[o.p.n]!=null)return;PR.forEach(p=>{if(dn.has(p.n))return;const g=p.req.find(g=>g.a.length===1&&g.a[0]===o.p.n);if(g&&!d2.some(z=>z.p.n===p.n)){d2.push({p,via:o.p.n})}})});
+ return{d,d2,q}}
+function renderIng(){const x=ing;if(!x){$('ingOut').innerHTML='';return}
+ const {d,d2,q}=useOf(x),k=keepFor(x),rp=RP[x];
+ let h=`<p class="big"><strong>${esc(x)}</strong> 直接賣：基準 ${g$(rp)}（0.5★），7★ 約 ${g$(rp*3)}${SOLD[x]?'；我賣過 '+esc(SOLD[x]):''}${TREE[x]?'；整棵樹賣過 '+esc(TREE[x]):''}</p>`;
+ for(const hk in HONEY)if(HONEY[hk].split(' ').includes(x))h+=`<p class="muted">蜜蜂採這種花會產 ${esc(hk)}；花越多、星越高，也會出皇家巢蜜。</p>`;
+ if(k)h+=`<p class="warn">🎯 目標要留：${esc(k[0])} ${k[1].v} 個（${esc(k[1].w.join('、'))}）</p>`;
+ const all=d.map(o=>({p:o.p,note:(o.c>1?'要 '+o.c+' 個':'')+(o.alt?(o.c>1?'，':'')+'可換別的':'')})).concat(d2.map(o=>({p:o.p,note:'用'+o.via+'做'}))).sort((a,b)=>b.p.p-a.p.p);
+ if(all.length){h+=`<table class="stack"><thead><tr><th scope="col">成品</th><th scope="col">哪裡做</th><th scope="col">參考價</th><th scope="col">我賣過</th></tr></thead><tbody>${all.map(o=>{const pl=PL[o.p.pl];return `<tr><td><strong>${esc(o.p.n)}</strong>${o.note?'<br><span class="muted">'+esc(o.note)+'</span>':''}</td><td>${pl[0]?`<span class="chip c${pl[0]}">${esc(pl[1])}</span>`:esc(pl[1])}</td><td>${g$(o.p.p)}</td><td>${SOLD[o.p.n]?esc(SOLD[o.p.n]):''}</td></tr>`}).join('')}</tbody></table>`}
+ else h+='<p>資料表裡沒有用到它的加工品或料理，直接賣就好。</p>';
+ if(q.length)h+=`<p class="muted">也能當巧思加進：${q.map(p=>esc(p.n)).join('、')}。</p>`;
+ $('ingOut').innerHTML=h}
+function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
+ $('ing').addEventListener('change',()=>{ing=$('ing').value;LS.set('ing',ing);renderIng()});
+ $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);renderIngSel();ing=$('ing').value;LS.set('ing',ing);renderIng()});
+ $('gPearl').addEventListener('change',()=>{gPearl=$('gPearl').checked;LS.set('gPearl',gPearl);renderGoal();renderIng()});
+ $('toolSel').addEventListener('change',e=>{const s=e.target;if(s.dataset.t==null)return;const t=TOOLS[+s.dataset.t],o=gT[t.n]||{from:0,to:-1};o[s.dataset.k]=+s.value;if(o.to<=o.from)o.to=-1;gT[t.n]=o;LS.set('gTools',gT);renderGoal();renderIng();const el=$(s.id);if(el)el.focus()});
+ $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
+initMoney();
 }
 </script>
 </body>
