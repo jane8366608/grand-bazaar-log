@@ -272,7 +272,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
-      <tr><td>v2.7</td><td>2026/12/25</td><td>春季茶葉、夏季茶葉標上已有品牌，選到時直接顯示品牌價</td></tr>
+      <tr><td>v2.7</td><td>2026/12/25</td><td>春季茶葉、夏季茶葉標上已有品牌，選到時直接顯示品牌價，並註明品牌不會帶到茶罐</td></tr>
       <tr><td>v2.6</td><td>2026/12/25</td><td>每個成品加上材料，有的材料打 ✓；「我有的東西」可以勾作物、加工品、魚和礦石；新增「用我有的東西找能做什麼」，列出馬上能做和只差一樣的</td></tr>
       <tr><td>v2.5</td><td>2026/12/25</td><td>「我手上的原料」改成打字找：打一兩個字就列出符合的原料，點一下就看結果；常見叫法如紅蘿蔔、玉米、雞蛋也找得到</td></tr>
       <tr><td>v2.4</td><td>2026/12/25</td><td>新增「最賺錢做法」：選一種自己種、養的原料，列出能做的加工品和料理、在哪裡做、參考價和我賣過的價錢；新增「目前目標」：選工具要升到哪一階、純白光珠，列出要先留著的材料和還差多少</td></tr>
@@ -885,7 +885,7 @@ function useOf(x){const d=[],q=[];PR.forEach(p=>{const g=p.req.find(g=>g.a.inclu
 function renderIng(){const x=ing;if(!x){$('ingOut').innerHTML='';return}
  const {d,d2,q}=useOf(x),k=keepFor(x),rp=RP[x];
  let h=`<p class="big"><strong>${esc(x)}</strong> 直接賣：基準 ${g$(rp)}（0.5★），7★ 約 ${g$(rp*3)}${SOLD[x]?'；我賣過 '+esc(SOLD[x]):''}${TREE[x]?'；整棵樹賣過 '+esc(TREE[x]):''}</p>`;
- if(BRAND[x])h+=`<p class="big">🏷️ 已有品牌：品牌 7★ 參考價約 ${g$(rp*9)}，市集擺攤升級還會再高（妳的品牌 7★ 春季茶葉賣過約 903～968）</p>`;
+ if(BRAND[x])h+=`<p class="big">🏷️ 已有品牌：品牌 7★ 參考價約 ${g$(rp*9)}，市集擺攤升級還會再高（妳的品牌 7★ 春季茶葉賣過約 903～968）。品牌不會帶到茶罐（妳在遊戲裡看過）。</p>`;
  for(const hk in HONEY)if(HONEY[hk].split(' ').includes(x))h+=`<p class="muted">蜜蜂採這種花會產 ${esc(hk)}；花越多、星越高，也會出皇家巢蜜。</p>`;
  if(k)h+=`<p class="warn">🎯 目標要留：${esc(k[0])} ${k[1].v} 個（${esc(k[1].w.join('、'))}）</p>`;
  const all=d.map(o=>({p:o.p,note:(o.c>1?'要 '+o.c+' 個':'')+(o.alt?(o.c>1?'，':'')+'可換別的':'')})).concat(d2.map(o=>({p:o.p,note:'用'+o.via+'做'}))).sort((a,b)=>b.p.p-a.p.p);
