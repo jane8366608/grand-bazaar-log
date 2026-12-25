@@ -40,7 +40,7 @@ section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
 .dbar select{min-height:44px;padding:4px 6px;text-align:center;text-align-last:center}
 .dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
 @media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
-details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
+.sunRow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}.sunRow label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;margin:0}.sunRow input{width:26px;height:26px;flex:none}.ownTag{display:inline-block;font-size:.85rem;font-weight:700;color:#1f5e43;background:var(--mint-soft);border:2px solid #3fae7f;border-radius:999px;padding:0 8px;margin-left:6px}details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
 .sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
 .picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
@@ -251,10 +251,16 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 
   <section id="goal" aria-labelledby="gT">
     <h2 id="gT">目前目標：哪些先留著不要賣</h2>
-    <label class="row" style="font-weight:700"><input type="checkbox" id="gPearl" style="width:26px;height:26px"> 純白光珠</label>
+    <div class="sunRow" role="group" aria-label="光珠和太陽">
+      <label><input type="checkbox" id="gPearl"> 純白光珠</label>
+      <label><input type="checkbox" id="gSunS" data-sun="夏季太陽"> ☀️ 夏季太陽</label>
+      <label><input type="checkbox" id="gSunA" data-sun="秋季太陽"> ☀️ 秋季太陽</label>
+      <label><input type="checkbox" id="gSunW" data-sun="冬季太陽"> ☀️ 冬季太陽</label>
+    </div>
+    <p class="muted">春季太陽妳已經有了。三種太陽都要裝紫色光珠：夏季在紅色風車、秋季在藍色、冬季在黃色。</p>
     <div id="toolSel"></div>
     <div id="goalOut" aria-live="polite"></div>
-    <p class="muted">木材＝木片 5（紅），堅固木材＝木材 5（藍），最高級木材＝堅固木材 5（黃），石材也一樣。紫珠＝風車要裝紫色光珠。</p>
+    <p class="muted">木材＝木片 5（紅），堅固木材＝木材 5（藍），最高級木材＝堅固木材 5（黃），石材也一樣。紫珠＝風車要裝紫色光珠。<br>夏季太陽要釣的寶物：傳說寶箱在山的上游，要金釣竿以上；古代魚類化石在城鎮西側，要銀釣竿以上；這兩樣晴天釣不到。星砂瓶大部分釣點都有，一般釣竿就行。</p>
   </section>
 
   <section id="todo" aria-labelledby="tT">
@@ -303,10 +309,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v3.2）</summary>
+    <summary>版本紀錄（目前 v3.3）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v3.3</td><td>2026/12/25</td><td>「目前目標」在純白光珠旁加上夏季、秋季、冬季太陽，勾了就列出要留的材料；「我有的東西」多一類寶石、寶物，有勾的材料在目標裡標「🧺 有勾」；寫上傳說寶箱等寶物在哪裡釣</td></tr>
       <tr><td>v3.2</td><td>2026/12/25</td><td>「四季種子」每季加上花，並寫明花種子在哪裡買</td></tr>
       <tr><td>v3.1</td><td>2026/12/25</td><td>「我有的東西」改成有框的綠色按鈕，標出點開勾選和已勾幾樣</td></tr>
       <tr><td>v3.0</td><td>2026/12/25</td><td>加上電腦和手機同步：在 GitHub 網址輸入自己的通行碼，日期、結婚對象、待辦和勾選的東西在每台都一樣，改了自動同步；沒網路時先存在這台</td></tr>
@@ -884,24 +891,29 @@ const TOOLS=[
 {n:'釣竿',st:ST9,c:['R:銅1,木材3','R:銅3,鐵礦石5','R:銀2,木材10','B:銀5,鐵礦石10','B:黃金2,堅固木材10','B:黃金8,鐵礦石20','Y:奧利哈鋼3,最高級木材20','Yp:秘銀3,精金石1,奧利哈鋼6,最高級木材40']},
 {n:'輕便斧頭',st:['一般','銅製','銀製','金製','改良型金製','奧利哈鋼製','終極'],c:['R:銅3,鐵礦石10,木材2','R:銀5,鐵礦石20,木材4','B:黃金5,鐵礦石50,堅固木材4','?:','Y:奧利哈鋼8,鐵礦石99,最高級木材10','Yp:秘銀3,精金石1,奧利哈鋼15,最高級木材20']}];
 const PEARL=[['粉紅鑽',5,'純白光珠'],['鑽石',5,'閃耀手鐲 5 個'],['黃金',25,'閃耀手鐲 20、金製紀念幣 5'],['紀念幣',5,'金製紀念幣'],['銅',5,'金製紀念幣'],['銀',5,'金製紀念幣'],['最高級石材',20,'純白光珠'],['柳橙',10,'特調香水 5 瓶'],['鳳梨',10,'特調香水 5 瓶'],['秋季茶葉',10,'紅茶，做紅茶香水'],['薄荷／洋甘菊／薰衣草',15,'草本調香水，可混著用'],['三色花／月落草等野花',15,'花香香水，可混著用']];
-let gPearl=LS.get('gPearl',false),gT=LS.get('gTools',{}),gHave=LS.get('gHave',{}),mine=LS.get('mine',[]),ing=LS.get('ing','櫻桃');
+const GOLD='黃金作物（任一種）',SUN={'夏季太陽':[['粉紅鑽',5],['鑽石',10],['傳說寶箱',3],['古代魚類化石',3],['星砂瓶',3]],'秋季太陽':[['粉紅鑽',5],['鑽石',10],[GOLD,10],['頂級牛奶／頂級水牛奶',10],['頂級蛋／頂級烏骨雞蛋',10]],'冬季太陽':[['粉紅鑽',5],['鑽石',10],['紅寶石',30],['祖母綠',30],['紫水晶',30]]};
+let gSun=LS.get('gSun',{}),gPearl=LS.get('gPearl',false),gT=LS.get('gTools',{}),gHave=LS.get('gHave',{}),mine=LS.get('mine',[]),ing=LS.get('ing','櫻桃');
 function needs(){const m=new Map(),add=(k,v,w)=>{const o=m.get(k)||{v:0,w:[]};o.v+=v;if(!o.w.includes(w))o.w.push(w);m.set(k,o)};
  if(gPearl)PEARL.forEach(([k,v,w])=>add(k,v,w));
+ for(const n in SUN)if(gSun[n])SUN[n].forEach(([k,v])=>add(k,v,n));
  const miss=[];
  TOOLS.forEach(t=>{const s=gT[t.n];if(!s||s.to<=s.from)return;for(let i=s.from+1;i<=s.to;i++){const [pl,lst]=t.c[i-1].split(':');if(pl==='?'){miss.push(t.n+t.st[i]);continue}lst.split(',').forEach(x=>{const mm=x.match(/^(.+?)(\d+)$/);add(mm[1],+mm[2],t.n+t.st[i])})}});
  return{m,miss}}
-function keepFor(name){const {m}=needs();for(const [k,o] of m){if(k===name||k.split('／').includes(name)||(k.startsWith('三色花')&&['三色花','月落草','魔法藍草','粉色貓薄荷','魔法紅草'].includes(name)))return [k,o]}return null}
+const isGold=n=>n.length>2&&n.startsWith('黃金')&&RP[n]!=null;
+const ownK=k=>k===GOLD?mine.some(isGold):k.split('／').some(own);
+function keepFor(name){const {m}=needs();for(const [k,o] of m){if(k===name||(k===GOLD&&isGold(name))||k.split('／').includes(name)||(k.startsWith('三色花')&&['三色花','月落草','魔法藍草','粉色貓薄荷','魔法紅草'].includes(name)))return [k,o]}return null}
 function renderGoal(){
- $('gPearl').checked=gPearl;
+ $('gPearl').checked=gPearl;document.querySelectorAll('[data-sun]').forEach(c=>c.checked=!!gSun[c.dataset.sun]);
  $('toolSel').innerHTML=TOOLS.map((t,ti)=>{const s=gT[t.n]||{from:0,to:-1};const opt=(v,ex)=>t.st.map((x,i)=>`<option value="${i}"${i===v?' selected':''}${ex&&i<=s.from?' disabled':''}>${esc(x)}${ex&&i>0?'（'+(PL[t.c[i-1].split(':')[0]]||['','資料表沒列'])[1].replace('色風車','')+'）':''}</option>`).join('');
   return `<fieldset class="tl"><legend>${esc(t.n)}</legend><div class="row"><div style="flex:1 1 140px"><label for="tf${ti}">現在</label><select id="tf${ti}" data-t="${ti}" data-k="from">${opt(s.from)}</select></div><div style="flex:1 1 140px"><label for="tt${ti}">要升到</label><select id="tt${ti}" data-t="${ti}" data-k="to"><option value="-1">不升級</option>${opt(s.to>s.from?s.to:-1,1)}</select></div></div></fieldset>`}).join('');
  const {m,miss}=needs();
- if(!m.size&&!miss.length){$('goalOut').innerHTML='<p class="muted">還沒選目標。勾選純白光珠，或選工具要升到哪一階。</p>';return}
- const rows=[...m].map(([k,o])=>{const h=+gHave[k]||0,left=Math.max(0,o.v-h);return `<tr><td><strong>${esc(k)}</strong><br><span class="muted">${esc(o.w.join('、'))}</span></td><td>${o.v}</td><td><label class="sr" for="h_${esc(k)}">${esc(k)} 已有</label><input type="number" inputmode="numeric" min="0" class="num" id="h_${esc(k)}" data-h="${esc(k)}" value="${h||''}"></td><td>${left?'<strong>還差 '+left+'</strong>':'✓ 夠了'}</td></tr>`}).join('');
+ if(!m.size&&!miss.length){$('goalOut').innerHTML='<p class="muted">還沒選目標。勾選純白光珠或太陽，或選工具要升到哪一階。</p>';return}
+ const rows=[...m].map(([k,o])=>{const h=+gHave[k]||0,left=Math.max(0,o.v-h);return `<tr><td><strong>${esc(k)}</strong>${ownK(k)?'<span class="ownTag">🧺 有勾</span>':''}<br><span class="muted">${esc(o.w.join('、'))}</span></td><td>${o.v}</td><td><label class="sr" for="h_${esc(k)}">${esc(k)} 已有</label><input type="number" inputmode="numeric" min="0" class="num" id="h_${esc(k)}" data-h="${esc(k)}" value="${h||''}"></td><td>${left?'<strong>還差 '+left+'</strong>':'✓ 夠了'}</td></tr>`}).join('');
  $('goalOut').innerHTML=`<table class="stack"><thead><tr><th scope="col">先留著</th><th scope="col">要</th><th scope="col">已有</th><th scope="col">還差</th></tr></thead><tbody>${rows}</tbody></table>`+(miss.length?`<p class="muted">${esc(miss.join('、'))}：資料表沒列材料，請看遊戲內。</p>`:'')}
 const LBL={};[['OIL','油類'],['BUT','奶油類'],['CHE','起司類'],['MAY','美乃滋類'],['MLK','牛奶或水牛奶'],['EGG','蛋或烏骨雞蛋'],['HON','蜂蜜類'],['HRB','薄荷、洋甘菊或薰衣草'],['MSH','菇類'],['YOG','優格類'],['BRD','麵包類'],['FR1','水果'],['FR2','水果'],['VEG','蔬菜'],['FON','蔬菜'],['JAM','果醬'],['CUR','馬鈴薯、胡蘿蔔或洋蔥']].forEach(([k,v])=>LBL[xp(MAC[k])]=v);
 const PN=new Set(PR.map(p=>p.n)),EXTRA={'加工品':[],'其他':[]};{const seen=new Set();PR.forEach(p=>p.req.forEach(g=>g.a.forEach(a=>{if(RP[a]!=null||seen.has(a))return;seen.add(a);(PN.has(a)?EXTRA['加工品']:EXTRA['其他']).push(a)})))}
-const HG=RG.concat([['加工品、料理',EXTRA['加工品']],['魚、礦石、其他',EXTRA['其他']]]);
+const GEMS=['粉紅鑽','鑽石','紅寶石','祖母綠','紫水晶','最高級石材','傳說寶箱','古代魚類化石','星砂瓶'];
+const HG=RG.concat([['加工品、料理',EXTRA['加工品']],['魚、礦石、其他',EXTRA['其他']],['寶石、寶物（太陽和光珠用）',GEMS.filter(x=>!EXTRA['其他'].includes(x)&&!EXTRA['加工品'].includes(x))]]);
 const own=a=>mine.includes(a);
 function gTxt(g){const j=g.a.join('/');let t=LBL[j]||(g.a.length>4?g.a.slice(0,3).join('、')+'等':g.a.join('或'));if(g.c>1)t+=' ×'+g.c;return t}
 function matLine(p){return p.req.map(g=>{const ok=g.a.some(own);return (ok?'✓':'')+esc(gTxt(g))}).join('、')}
@@ -936,9 +948,10 @@ function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
  $('ingQ').value=ing;renderIngSel();
  $('ingQ').addEventListener('input',()=>{renderIngSel();const q=$('ingQ').value.trim(),ex=RP[q]!=null?q:ALIAS[q];if(ex&&RP[ex]!=null){ing=ex;LS.set('ing',ing);renderIng();renderIngSel()}});
  $('ingHits').addEventListener('click',e=>{const b=e.target.closest('button[data-pick]');if(!b)return;ing=b.dataset.pick;LS.set('ing',ing);$('ingQ').value=ing;renderIngSel();renderIng();$('ingOut').scrollIntoView({behavior:'smooth',block:'start'})});
- $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();if($('canOut').innerHTML)renderCan()});
+ $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();renderGoal();if($('canOut').innerHTML)renderCan()});
  $('canBtn').addEventListener('click',()=>{renderCan();$('canOut').scrollIntoView({behavior:'smooth',block:'start'})});
  $('gPearl').addEventListener('change',()=>{gPearl=$('gPearl').checked;LS.set('gPearl',gPearl);renderGoal();renderIng()});
+ document.querySelectorAll('[data-sun]').forEach(c=>c.addEventListener('change',()=>{gSun={...gSun,[c.dataset.sun]:c.checked};LS.set('gSun',gSun);renderGoal();renderIng()}));
  $('toolSel').addEventListener('change',e=>{const s=e.target;if(s.dataset.t==null)return;const t=TOOLS[+s.dataset.t],o=gT[t.n]||{from:0,to:-1};o[s.dataset.k]=+s.value;if(o.to<=o.from)o.to=-1;gT[t.n]=o;LS.set('gTools',gT);renderGoal();renderIng();const el=$(s.id);if(el)el.focus()});
  $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
 initMoney();
@@ -947,7 +960,7 @@ initMoney();
 <script>
 {
 const GAS='https://script.google.com/macros/s/AKfycbxiSSuV877ySnw-BtDXyzKhm5ltsgU2YwsYzi9Ta2FC2HcZvDUI796gXWfXgNqhf50W/exec';
-const KEYS=['date','todo','spouse','off','ing','mine','gPearl','gTools','gHave'];
+const KEYS=['date','todo','spouse','off','ing','mine','gPearl','gSun','gTools','gHave'];
 const $=i=>document.getElementById(i);
 const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const p=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
