@@ -90,17 +90,30 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <p>選遊戲裡的日期，馬上看到誰生日、送什麼、包什麼顏色。</p>
     </div>
     <svg viewBox="0 0 200 200" role="img" aria-label="風車插圖">
-      <rect x="86" y="80" width="28" height="120" fill="#f4e9d4"/>
-      <polygon points="80,84 120,84 100,58" fill="#c93636"/>
-      <rect x="94" y="160" width="12" height="40" fill="#7a4b26"/>
-      <g transform="translate(100 82)">
-        <g fill="#ffffff" stroke="#b98d6a" stroke-width="2">
-          <rect x="-6" y="-78" width="12" height="74" rx="2"/>
-          <rect x="-6" y="4" width="12" height="74" rx="2" transform="rotate(90)"/>
-          <rect x="-6" y="4" width="12" height="74" rx="2"/>
-          <rect x="-6" y="-78" width="12" height="74" rx="2" transform="rotate(90)"/>
+      <defs>
+        <g id="gbSail">
+          <rect x="-2" y="-74" width="4" height="70" fill="#7a4b26"/>
+          <g fill="#ffffff" stroke="#b98d6a" stroke-width="2">
+            <rect x="2" y="-72" width="20" height="54" rx="2"/>
+          </g>
+          <g stroke="#b98d6a" stroke-width="1.5">
+            <line x1="12" y1="-72" x2="12" y2="-18"/>
+            <line x1="2" y1="-58" x2="22" y2="-58"/>
+            <line x1="2" y1="-45" x2="22" y2="-45"/>
+            <line x1="2" y1="-32" x2="22" y2="-32"/>
+          </g>
         </g>
-        <circle r="8" fill="#f6b93b"/>
+      </defs>
+      <polygon points="76,200 124,200 114,84 86,84" fill="#f4e9d4" stroke="#b98d6a" stroke-width="2"/>
+      <polygon points="80,86 120,86 100,54" fill="#c93636" stroke="#8f2424" stroke-width="2"/>
+      <circle cx="100" cy="124" r="7" fill="#8fd3f4" stroke="#b98d6a" stroke-width="2"/>
+      <path d="M90 200 V178 a10 10 0 0 1 20 0 V200 Z" fill="#7a4b26"/>
+      <g transform="translate(100 74)">
+        <use href="#gbSail" transform="rotate(20)"/>
+        <use href="#gbSail" transform="rotate(110)"/>
+        <use href="#gbSail" transform="rotate(200)"/>
+        <use href="#gbSail" transform="rotate(290)"/>
+        <circle r="7" fill="#f6b93b" stroke="#b98d6a" stroke-width="2"/>
       </g>
     </svg>
   </div>
@@ -268,10 +281,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v2.7）</summary>
+    <summary>版本紀錄（目前 v2.8）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v2.8</td><td>2026/12/25</td><td>頁首風車圖重畫，有屋身、門窗和格子扇葉</td></tr>
       <tr><td>v2.7</td><td>2026/12/25</td><td>春季茶葉、夏季茶葉標上已有品牌，選到時直接顯示品牌價，並註明品牌不會帶到茶罐</td></tr>
       <tr><td>v2.6</td><td>2026/12/25</td><td>每個成品加上材料，有的材料打 ✓；「我有的東西」可以勾作物、加工品、魚和礦石；新增「用我有的東西找能做什麼」，列出馬上能做和只差一樣的</td></tr>
       <tr><td>v2.5</td><td>2026/12/25</td><td>「我手上的原料」改成打字找：打一兩個字就列出符合的原料，點一下就看結果；常見叫法如紅蘿蔔、玉米、雞蛋也找得到</td></tr>
