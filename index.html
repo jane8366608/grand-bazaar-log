@@ -40,7 +40,7 @@ section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
 .dbar select{min-height:44px;padding:4px 6px;text-align:center;text-align-last:center}
 .dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
 @media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
-details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
+details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
 .sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
 .picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
@@ -238,7 +238,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <div style="flex:1 1 240px"><label for="ingQ">我手上的原料（打字找，例如：櫻、牛奶）</label><input type="search" id="ingQ" autocomplete="off" placeholder="打一兩個字" aria-describedby="ingHitsT"></div>
     </div>
     <p id="ingHitsT" class="sr">符合的原料會列在下面，點一下就選它</p><div class="hits" id="ingHits" role="group" aria-label="符合的原料"></div>
-    <details class="mini" id="mineBox"><summary>我有的東西（勾起來，下面會打 ✓，也能找能做什麼）</summary><div id="mineList"></div></details>
+    <details class="mine" id="mineBox"><summary><span class="mineT">🧺 我有的東西</span><span class="mineN" id="mineN">還沒勾</span></summary><p class="muted">點分類打開，勾妳手上有的；下面的成品會打 ✓，也能找能做什麼。</p><div id="mineList"></div></details>
     <p><button type="button" id="canBtn">用我有的東西找能做什麼</button></p>
     <div id="canOut" aria-live="polite"></div>
     <div id="ingOut" aria-live="polite"></div>
@@ -299,10 +299,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v3.0）</summary>
+    <summary>版本紀錄（目前 v3.1）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v3.1</td><td>2026/12/25</td><td>「我有的東西」改成有框的綠色按鈕，標出點開勾選和已勾幾樣</td></tr>
       <tr><td>v3.0</td><td>2026/12/25</td><td>加上電腦和手機同步：在 GitHub 網址輸入自己的通行碼，日期、結婚對象、待辦和勾選的東西在每台都一樣，改了自動同步；沒網路時先存在這台</td></tr>
       <tr><td>v2.8</td><td>2026/12/25</td><td>頁首風車圖重畫，有屋身、門窗和格子扇葉</td></tr>
       <tr><td>v2.7</td><td>2026/12/25</td><td>春季茶葉、夏季茶葉標上已有品牌，選到時直接顯示品牌價，並註明品牌不會帶到茶罐</td></tr>
@@ -899,11 +900,11 @@ const HG=RG.concat([['加工品、料理',EXTRA['加工品']],['魚、礦石、�
 const own=a=>mine.includes(a);
 function gTxt(g){const j=g.a.join('/');let t=LBL[j]||(g.a.length>4?g.a.slice(0,3).join('、')+'等':g.a.join('或'));if(g.c>1)t+=' ×'+g.c;return t}
 function matLine(p){return p.req.map(g=>{const ok=g.a.some(own);return (ok?'✓':'')+esc(gTxt(g))}).join('、')}
-function renderMine(){$('mineList').innerHTML=HG.map(([g,L])=>{const n=L.filter(own).length;return `<details class="mini"><summary>${esc(g)}${n?'（已勾 '+n+'）':''}</summary><div class="cks">${L.map(x=>`<label><input type="checkbox" data-m="${esc(x)}"${own(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></details>`}).join('')}
+function renderMine(){const tot=mine.length;$('mineN').textContent=tot?'已勾 '+tot+' 樣':'還沒勾';$('mineList').innerHTML=HG.map(([g,L])=>{const n=L.filter(own).length;return `<details class="mini"><summary>${esc(g)}${n?'（已勾 '+n+'）':''}</summary><div class="cks">${L.map(x=>`<label><input type="checkbox" data-m="${esc(x)}"${own(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></details>`}).join('')}
 function renderCan(){const ok=[],near=[];PR.forEach(p=>{const miss=p.req.filter(g=>!g.a.some(own));if(!miss.length)ok.push(p);else if(miss.length===1&&p.req.length>1)near.push([p,miss[0]])});
  ok.sort((a,b)=>b.p-a.p);near.sort((a,b)=>b[0].p-a[0].p);
  const li=(p,ex)=>`<li><strong>${esc(p.n)}</strong> ${g$(p.p)}・${esc(PL[p.pl][1])}${SOLD[p.n]?'・我賣過 '+esc(SOLD[p.n]):''}${ex?'<br><span class="muted">'+ex+'</span>':''}</li>`;
- if(!mine.length){$('canOut').innerHTML='<p class="muted">先在上面「我有的東西」勾幾樣。</p>';return}
+ if(!mine.length){$('canOut').innerHTML='<p class="muted">先在上面「🧺 我有的東西」勾幾樣。</p>';$('mineBox').open=true;return}
  $('canOut').innerHTML=`<h3>馬上能做（${ok.length}）</h3>${ok.length?'<ul class="plain">'+ok.map(p=>li(p,'')).join('')+'</ul>':'<p class="muted">還沒有材料都齊的。</p>'}<h3>只差一樣（${near.length}）</h3>${near.length>30?'<p class="muted">只列參考價最高的 30 個。</p>':''}${near.length?'<ul class="plain">'+near.slice(0,30).map(([p,g])=>li(p,'差：'+esc(gTxt(g)))).join('')+'</ul>':'<p class="muted">沒有。</p>'}`}
 const ALIAS={'紅蘿蔔':'胡蘿蔔','大白菜':'白菜','蔥':'青蔥','玉米':'玉蜀黍','雞蛋':'蛋','地瓜':'番薯','咖啡':'咖啡豆','可可':'可可豆','粉紅貓薄荷':'粉色貓薄荷','貓薄荷':'粉色貓薄荷','秋天茶葉':'秋季茶葉','春天茶葉':'春季茶葉','夏天茶葉':'夏季茶葉','茶葉':'春季茶葉','蜂巢':'巢蜜','羊毛':'綿羊毛','米':'稻米','黃豆':'豆子','大豆':'豆子'};
 const ALLRAW=RG.flatMap(([g,L])=>L);
