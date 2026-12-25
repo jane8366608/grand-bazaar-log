@@ -76,7 +76,7 @@ footer{padding:28px 0 48px;font-size:.92rem;color:var(--sub)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){html{font-size:18px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;font-weight:700;color:var(--sub)}.stack td:empty{display:none}}
-fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12px;margin:8px 0}fieldset.tl legend{font-weight:700;padding:0 4px}fieldset.tl label{font-weight:400}.hits{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.hits button{min-height:44px;padding:6px 14px}.hits button.on{background:var(--mint-soft);border-color:#3fae7f}.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:2px 10px}.cks label{display:flex;gap:6px;align-items:center;min-height:44px;margin:0}.cks input{width:24px;height:24px;flex:none}input.num{width:6em;font:inherit;font-size:1rem;min-height:44px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12px;margin:8px 0}fieldset.tl legend{font-weight:700;padding:0 4px}fieldset.tl label{font-weight:400}.mat{font-size:.92rem}#mineList details.mini summary{font-weight:700;color:var(--ink)}.hits{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.hits button{min-height:44px;padding:6px 14px}.hits button.on{background:var(--mint-soft);border-color:#3fae7f}.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:2px 10px}.cks label{display:flex;gap:6px;align-items:center;min-height:44px;margin:0}.cks input{width:24px;height:24px;flex:none}input.num{width:6em;font:inherit;font-size:1rem;min-height:44px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -207,9 +207,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <div style="flex:1 1 240px"><label for="ingQ">我手上的原料（打字找，例如：櫻、牛奶）</label><input type="search" id="ingQ" autocomplete="off" placeholder="打一兩個字" aria-describedby="ingHitsT"></div>
     </div>
     <p id="ingHitsT" class="sr">符合的原料會列在下面，點一下就選它</p><div class="hits" id="ingHits" role="group" aria-label="符合的原料"></div>
-    <details class="mini" id="mineBox"><summary>只找我有種、有養的（勾選後打字只會找到這些）</summary><div id="mineList"></div></details>
+    <details class="mini" id="mineBox"><summary>我有的東西（勾起來，下面會打 ✓，也能找能做什麼）</summary><div id="mineList"></div></details>
+    <p><button type="button" id="canBtn">用我有的東西找能做什麼</button></p>
+    <div id="canOut" aria-live="polite"></div>
     <div id="ingOut" aria-live="polite"></div>
-    <p class="muted">參考價是資料表的 0.5★ 基準價，7★、品牌、變異各 ×3；遊戲版本不同價錢可能不同，以遊戲內參考價為準。「我賣過」只算沒有流行標籤的那次。製作時間資料表沒有這一欄，先不列。首飾最賺，但要礦石又做很久，這裡不列。</p>
+    <p class="muted">參考價是資料表的 0.5★ 基準價，7★、品牌、變異各 ×3；遊戲版本不同價錢可能不同，以遊戲內參考價為準。「我賣過」只算沒有流行標籤的那次。材料只列必要的，巧思不列；「用我有的東西找」只看有沒有，不算數量。製作時間資料表沒有這一欄，先不列。首飾最賺，但要礦石又做很久，這裡不列。</p>
   </section>
 
   <section id="goal" aria-labelledby="gT">
@@ -266,10 +268,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v2.5）</summary>
+    <summary>版本紀錄（目前 v2.6）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v2.6</td><td>2026/12/25</td><td>每個成品加上材料，有的材料打 ✓；「我有的東西」可以勾作物、加工品、魚和礦石；新增「用我有的東西找能做什麼」，列出馬上能做和只差一樣的</td></tr>
       <tr><td>v2.5</td><td>2026/12/25</td><td>「我手上的原料」改成打字找：打一兩個字就列出符合的原料，點一下就看結果；常見叫法如紅蘿蔔、玉米、雞蛋也找得到</td></tr>
       <tr><td>v2.4</td><td>2026/12/25</td><td>新增「最賺錢做法」：選一種自己種、養的原料，列出能做的加工品和料理、在哪裡做、參考價和我賣過的價錢；新增「目前目標」：選工具要升到哪一階、純白光珠，列出要先留著的材料和還差多少</td></tr>
       <tr><td>v2.3</td><td>2026/12/25</td><td>每個人名旁加上身份，例如菲利克斯（鎮長）</td></tr>
@@ -855,13 +858,24 @@ function renderGoal(){
  if(!m.size&&!miss.length){$('goalOut').innerHTML='<p class="muted">還沒選目標。勾選純白光珠，或選工具要升到哪一階。</p>';return}
  const rows=[...m].map(([k,o])=>{const h=+gHave[k]||0,left=Math.max(0,o.v-h);return `<tr><td><strong>${esc(k)}</strong><br><span class="muted">${esc(o.w.join('、'))}</span></td><td>${o.v}</td><td><label class="sr" for="h_${esc(k)}">${esc(k)} 已有</label><input type="number" inputmode="numeric" min="0" class="num" id="h_${esc(k)}" data-h="${esc(k)}" value="${h||''}"></td><td>${left?'<strong>還差 '+left+'</strong>':'✓ 夠了'}</td></tr>`}).join('');
  $('goalOut').innerHTML=`<table class="stack"><thead><tr><th scope="col">先留著</th><th scope="col">要</th><th scope="col">已有</th><th scope="col">還差</th></tr></thead><tbody>${rows}</tbody></table>`+(miss.length?`<p class="muted">${esc(miss.join('、'))}：資料表沒列材料，請看遊戲內。</p>`:'')}
-function renderMine(){$('mineList').innerHTML=RG.map(([g,L])=>`<fieldset class="tl"><legend>${esc(g)}</legend><div class="cks">${L.map(x=>`<label><input type="checkbox" data-m="${esc(x)}"${mine.includes(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></fieldset>`).join('')}
+const LBL={};[['OIL','油類'],['BUT','奶油類'],['CHE','起司類'],['MAY','美乃滋類'],['MLK','牛奶或水牛奶'],['EGG','蛋或烏骨雞蛋'],['HON','蜂蜜類'],['HRB','薄荷、洋甘菊或薰衣草'],['MSH','菇類'],['YOG','優格類'],['BRD','麵包類'],['FR1','水果'],['FR2','水果'],['VEG','蔬菜'],['FON','蔬菜'],['JAM','果醬'],['CUR','馬鈴薯、胡蘿蔔或洋蔥']].forEach(([k,v])=>LBL[xp(MAC[k])]=v);
+const PN=new Set(PR.map(p=>p.n)),EXTRA={'加工品':[],'其他':[]};{const seen=new Set();PR.forEach(p=>p.req.forEach(g=>g.a.forEach(a=>{if(RP[a]!=null||seen.has(a))return;seen.add(a);(PN.has(a)?EXTRA['加工品']:EXTRA['其他']).push(a)})))}
+const HG=RG.concat([['加工品、料理',EXTRA['加工品']],['魚、礦石、其他',EXTRA['其他']]]);
+const own=a=>mine.includes(a);
+function gTxt(g){const j=g.a.join('/');let t=LBL[j]||(g.a.length>4?g.a.slice(0,3).join('、')+'等':g.a.join('或'));if(g.c>1)t+=' ×'+g.c;return t}
+function matLine(p){return p.req.map(g=>{const ok=g.a.some(own);return (ok?'✓':'')+esc(gTxt(g))}).join('、')}
+function renderMine(){$('mineList').innerHTML=HG.map(([g,L])=>{const n=L.filter(own).length;return `<details class="mini"><summary>${esc(g)}${n?'（已勾 '+n+'）':''}</summary><div class="cks">${L.map(x=>`<label><input type="checkbox" data-m="${esc(x)}"${own(x)?' checked':''}> ${esc(x)}</label>`).join('')}</div></details>`}).join('')}
+function renderCan(){const ok=[],near=[];PR.forEach(p=>{const miss=p.req.filter(g=>!g.a.some(own));if(!miss.length)ok.push(p);else if(miss.length===1&&p.req.length>1)near.push([p,miss[0]])});
+ ok.sort((a,b)=>b.p-a.p);near.sort((a,b)=>b[0].p-a[0].p);
+ const li=(p,ex)=>`<li><strong>${esc(p.n)}</strong> ${g$(p.p)}・${esc(PL[p.pl][1])}${SOLD[p.n]?'・我賣過 '+esc(SOLD[p.n]):''}${ex?'<br><span class="muted">'+ex+'</span>':''}</li>`;
+ if(!mine.length){$('canOut').innerHTML='<p class="muted">先在上面「我有的東西」勾幾樣。</p>';return}
+ $('canOut').innerHTML=`<h3>馬上能做（${ok.length}）</h3>${ok.length?'<ul class="plain">'+ok.map(p=>li(p,'')).join('')+'</ul>':'<p class="muted">還沒有材料都齊的。</p>'}<h3>只差一樣（${near.length}）</h3>${near.length>30?'<p class="muted">只列參考價最高的 30 個。</p>':''}${near.length?'<ul class="plain">'+near.slice(0,30).map(([p,g])=>li(p,'差：'+esc(gTxt(g)))).join('')+'</ul>':'<p class="muted">沒有。</p>'}`}
 const ALIAS={'紅蘿蔔':'胡蘿蔔','大白菜':'白菜','蔥':'青蔥','玉米':'玉蜀黍','雞蛋':'蛋','地瓜':'番薯','咖啡':'咖啡豆','可可':'可可豆','粉紅貓薄荷':'粉色貓薄荷','貓薄荷':'粉色貓薄荷','秋天茶葉':'秋季茶葉','春天茶葉':'春季茶葉','夏天茶葉':'夏季茶葉','茶葉':'春季茶葉','蜂巢':'巢蜜','羊毛':'綿羊毛','米':'稻米','黃豆':'豆子','大豆':'豆子'};
 const ALLRAW=RG.flatMap(([g,L])=>L);
-function renderIngSel(){const q=$('ingQ').value.trim(),pool=mine.length?ALLRAW.filter(x=>mine.includes(x)):ALLRAW;
- let hits;if(!q)hits=mine.length?pool:[];else{const al=Object.keys(ALIAS).filter(a=>a.includes(q)).map(a=>ALIAS[a]);hits=pool.filter(x=>x.includes(q)||al.includes(x))}
+function renderIngSel(){const q=$('ingQ').value.trim(),pool=ALLRAW.filter(own).concat(ALLRAW.filter(x=>!own(x)));
+ let hits;if(!q)hits=ALLRAW.filter(own);else{const al=Object.keys(ALIAS).filter(a=>a.includes(q)).map(a=>ALIAS[a]);hits=pool.filter(x=>x.includes(q)||al.includes(x))}
  hits=hits.slice(0,24);
- $('ingHits').innerHTML=hits.length?hits.map(x=>`<button type="button" class="ghost${x===ing?' on':''}" data-pick="${esc(x)}" aria-pressed="${x===ing}">${esc(x)}</button>`).join(''):(q?'<p class="muted">找不到「'+esc(q)+'」'+(mine.length?'，可能沒勾在「我有種、有養的」裡':'')+'。</p>':'')}
+ $('ingHits').innerHTML=hits.length?hits.map(x=>`<button type="button" class="ghost${x===ing?' on':''}" data-pick="${esc(x)}" aria-pressed="${x===ing}">${own(x)?'✓':''}${esc(x)}</button>`).join(''):(q?'<p class="muted">找不到「'+esc(q)+'」。</p>':'')}
 function useOf(x){const d=[],q=[];PR.forEach(p=>{const g=p.req.find(g=>g.a.includes(x));if(g)d.push({p,c:g.c,alt:g.a.length>1});else if(p.opt.includes(x))q.push(p)});
  const dn=new Set(d.map(o=>o.p.n)),d2=[];
  d.forEach(o=>{if(RP[o.p.n]!=null)return;PR.forEach(p=>{if(dn.has(p.n))return;const g=p.req.find(g=>g.a.length===1&&g.a[0]===o.p.n);if(g&&!d2.some(z=>z.p.n===p.n)){d2.push({p,via:o.p.n})}})});
@@ -872,15 +886,16 @@ function renderIng(){const x=ing;if(!x){$('ingOut').innerHTML='';return}
  for(const hk in HONEY)if(HONEY[hk].split(' ').includes(x))h+=`<p class="muted">蜜蜂採這種花會產 ${esc(hk)}；花越多、星越高，也會出皇家巢蜜。</p>`;
  if(k)h+=`<p class="warn">🎯 目標要留：${esc(k[0])} ${k[1].v} 個（${esc(k[1].w.join('、'))}）</p>`;
  const all=d.map(o=>({p:o.p,note:(o.c>1?'要 '+o.c+' 個':'')+(o.alt?(o.c>1?'，':'')+'可換別的':'')})).concat(d2.map(o=>({p:o.p,note:'用'+o.via+'做'}))).sort((a,b)=>b.p.p-a.p.p);
- if(all.length){h+=`<table class="stack"><thead><tr><th scope="col">成品</th><th scope="col">哪裡做</th><th scope="col">參考價</th><th scope="col">我賣過</th></tr></thead><tbody>${all.map(o=>{const pl=PL[o.p.pl];return `<tr><td><strong>${esc(o.p.n)}</strong>${o.note?'<br><span class="muted">'+esc(o.note)+'</span>':''}</td><td>${pl[0]?`<span class="chip c${pl[0]}">${esc(pl[1])}</span>`:esc(pl[1])}</td><td>${g$(o.p.p)}</td><td>${SOLD[o.p.n]?esc(SOLD[o.p.n]):''}</td></tr>`}).join('')}</tbody></table>`}
+ if(all.length){h+=`<table class="stack"><thead><tr><th scope="col">成品</th><th scope="col">哪裡做</th><th scope="col">參考價</th><th scope="col">我賣過</th></tr></thead><tbody>${all.map(o=>{const pl=PL[o.p.pl];return `<tr><td><strong>${esc(o.p.n)}</strong>${o.note?'<br><span class="muted">'+esc(o.note)+'</span>':''}<br><span class="mat">材料：${matLine(o.p)}</span></td><td>${pl[0]?`<span class="chip c${pl[0]}">${esc(pl[1])}</span>`:esc(pl[1])}</td><td>${g$(o.p.p)}</td><td>${SOLD[o.p.n]?esc(SOLD[o.p.n]):''}</td></tr>`}).join('')}</tbody></table>`}
  else h+='<p>資料表裡沒有用到它的加工品或料理，直接賣就好。</p>';
  if(q.length)h+=`<p class="muted">也能當巧思加進：${q.map(p=>esc(p.n)).join('、')}。</p>`;
  $('ingOut').innerHTML=h}
 function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
  $('ingQ').value=ing;renderIngSel();
- $('ingQ').addEventListener('input',()=>{renderIngSel();const q=$('ingQ').value.trim(),ex=RP[q]!=null?q:ALIAS[q];if(ex&&RP[ex]!=null&&(!mine.length||mine.includes(ex))){ing=ex;LS.set('ing',ing);renderIng();renderIngSel()}});
+ $('ingQ').addEventListener('input',()=>{renderIngSel();const q=$('ingQ').value.trim(),ex=RP[q]!=null?q:ALIAS[q];if(ex&&RP[ex]!=null){ing=ex;LS.set('ing',ing);renderIng();renderIngSel()}});
  $('ingHits').addEventListener('click',e=>{const b=e.target.closest('button[data-pick]');if(!b)return;ing=b.dataset.pick;LS.set('ing',ing);$('ingQ').value=ing;renderIngSel();renderIng();$('ingOut').scrollIntoView({behavior:'smooth',block:'start'})});
- $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);renderIngSel()});
+ $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();if($('canOut').innerHTML)renderCan()});
+ $('canBtn').addEventListener('click',()=>{renderCan();$('canOut').scrollIntoView({behavior:'smooth',block:'start'})});
  $('gPearl').addEventListener('change',()=>{gPearl=$('gPearl').checked;LS.set('gPearl',gPearl);renderGoal();renderIng()});
  $('toolSel').addEventListener('change',e=>{const s=e.target;if(s.dataset.t==null)return;const t=TOOLS[+s.dataset.t],o=gT[t.n]||{from:0,to:-1};o[s.dataset.k]=+s.value;if(o.to<=o.from)o.to=-1;gT[t.n]=o;LS.set('gTools',gT);renderGoal();renderIng();const el=$(s.id);if(el)el.focus()});
  $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
