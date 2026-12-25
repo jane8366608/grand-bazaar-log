@@ -50,6 +50,7 @@ button.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .today{font-size:1rem;font-weight:700;margin:6px 0 0}
 .muted{color:var(--sub);font-size:.92rem}
+.who{font-size:.92rem;color:var(--sub);font-weight:400}
 .gl{display:inline-block;margin-top:2px;font-size:.95rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .card{border:2px solid var(--peach);border-radius:16px;padding:14px 16px;background:var(--card);box-shadow:0 3px 0 var(--soft-line)}
@@ -220,6 +221,7 @@ pre,.scroll{overflow-x:auto}
   <section id="src" aria-labelledby="sT">
     <h2 id="sT">資料來源與不確定的地方</h2>
     <ul>
+      <li>身份：官方網站各角色介紹；哈洛德、雪琳、奈莉妮、克蕾兒官網沒寫，照 <a href="https://harvestmoon.fandom.com/wiki/Harold_(SoSGrB)">Harvest Moon Wiki</a> 翻譯。</li>
       <li>角色繁中名：<a href="https://asia.bokumono.com/grabaza/tc/characters/juris/">官方網站角色介紹</a>、<a href="https://asia.bokumono.com/grabaza/tc/characters/other01/">官方網站居民介紹</a>，以及妳 12/19 的遊戲內居民資訊截圖（優里斯：秋月20日、喜歡藍色，與本頁一致）。</li>
       <li>生日、最愛與喜歡的禮物：<a href="https://gamewith.jp/bokumono-grabaza/514603">GameWith 誕生日一覧</a>（2026/8/24 更新）、<a href="https://gamewith.jp/bokumono-grabaza/513507">GameWith 全キャラクター一覧</a>；生日與 <a href="https://fogu.com/sos6/events/index.html">Fogu 英文攻略日曆</a> 逐一比對一致。</li>
       <li>討厭的禮物：<a href="https://primagames.com/tips/likes-and-dislikes-of-all-characters-in-story-of-seasons-grand-bazaar-gift-guide">Primagames 全角色喜好與討厭</a>（2025/8/27，英文，名稱為翻譯）。</li>
@@ -243,10 +245,11 @@ pre,.scroll{overflow-x:auto}
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v2.2）</summary>
+    <summary>版本紀錄（目前 v2.3）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v2.3</td><td>2026/12/25</td><td>每個人名旁加上身份，例如菲利克斯（鎮長）</td></tr>
       <tr><td>v2.2</td><td>2026/12/24</td><td>搬到自己的網址，兩人共用同一個網頁、各存各的設定；新增「我的結婚對象」，對象生日會標 💗；版本紀錄改成點開才看到</td></tr>
       <tr><td>v2.1</td><td>2026/12/24</td><td>「目前遊戲日期」縮成一列：◀、年、季、日、▶。</td></tr>
       <tr><td>v2.0</td><td>2026/12/24</td><td>配色改成「市集糖果色」：淺色底，粉橘、薄荷綠、天空藍的按鈕和卡片；手機深色模式也維持淺色。</td></tr>
@@ -268,6 +271,7 @@ pre,.scroll{overflow-x:auto}
 {
 const SN=['春月','夏月','秋月','冬月'],WN=['日','一','二','三','四','五','六'];
 // [暫譯名, 日文, 英文, 季, 日, 身分, 包裝, 最愛, 也喜歡]
+const ID={Kagetsu:'森林神祕女性',Sophie:'鎮長的女兒',Madeleine:'咖啡廳老闆',Erik:'安琪的父親',Sonia:'旅館老闆娘',Felix:'鎮長',Wilbur:'木工',Harold:'黛安娜的哥哥',Derek:'咖啡廳店員',Sherene:'廣播主持人',Miguel:'雜貨店老闆',Kevin:'威爾柏的兒子',Nadine:'艾薩克的妻子',Lloyd:'商人',Isaac:'風車管理員',Stuart:'旅館老闆',Maple:'旅館員工',Sylvia:'艾薩克的女兒',Laurie:'艾薩克的女兒',Jules:'家庭教師',Diana:'市集委員會特派員',Freya:'都市上班族',Clara:'威爾柏的妻子',Mina:'梅莉妮的孫女',June:'做飾品的女孩',Arata:'武術家',Samir:'神祕留學生',Gabriel:'藝術家'};
 const DIS={Arata:'酸味料理',Derek:'沙拉類',Gabriel:'醃菜類',Jules:'甜食',Lloyd:'簡便輕食',Samir:'高級料理',Diana:'油膩食物',Freya:'天婦羅',June:'魚類',Kagetsu:'費工的料理',Maple:'辣的料理',Sophie:'辛辣調味',Clara:'蟲類',Erik:'家常菜',Felix:'甜食',Harold:'番茄',Isaac:'牛奶',Kevin:'健康食品',Laurie:'豆腐和蔬菜',Madeleine:'簡單料理',Miguel:'甜食',Mina:'蟲類、魚類',Nadine:'起司鍋類',Sherene:'油膩食物',Sonia:'油膩食物',Stuart:'魚類',Sylvia:'苦味食物',Wilbur:'甜食'};
 const P=[
 ['香月','カゲツ','Kagetsu',0,5,'候選','藍','豆乳布丁','豆腐料理、野草、作物（全部）'],
@@ -298,7 +302,7 @@ const P=[
 ['新太','アラタ','Arata',3,17,'候選','藍','鰻魚蓋飯','熱牛奶、魚類、咖哩類'],
 ['舒密特','シュミット','Samir',3,26,'候選','黃','燉菜','白飯、米料理、鍬形蟲類'],
 ['亞齊','アギ','Gabriel',3,28,'候選','黃','蛋包飯','焗烤、水果類、甜點']
-].map(a=>({zh:a[0],jp:a[1],en:a[2],s:a[3],d:a[4],role:a[5],wrap:a[6],fav:a[7],likes:a[8],dis:DIS[a[2]]||'—'}));
+].map(a=>({zh:a[0],jp:a[1],en:a[2],s:a[3],d:a[4],role:a[5],wrap:a[6],fav:a[7],likes:a[8],dis:DIS[a[2]]||'—',id:ID[a[2]]||''}));
 
 const LS={get(k,d){try{const v=localStorage.getItem('gb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gb_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -329,7 +333,8 @@ function events(y,s,d){const ev=[];
 const dateStr=(y,s,d)=>`第${y}年 ${SN[s]}${d}日（星期${WN[wk(y,s,d)]}）`;
 const chip=c=>`<span class="chip c${c}">${c}色</span>`;
 const heart=p=>p.zh===spouse?'<span aria-label="結婚對象">💗</span> ':'';
-const pLine=p=>`${heart(p)}<strong>${esc(p.zh)}</strong>　${chip(p.wrap)}　最愛：${esc(p.fav)}<br><span class="gl">喜歡：${esc(p.likes)}／討厭：${esc(p.dis)}</span>`;
+const who=p=>`<strong>${esc(p.zh)}</strong>${p.id?`<span class="who">（${esc(p.id)}）</span>`:''}`;
+const pLine=p=>`${heart(p)}${who(p)}　${chip(p.wrap)}　最愛：${esc(p.fav)}<br><span class="gl">喜歡：${esc(p.likes)}／討厭：${esc(p.dis)}</span>`;
 
 function renderUp(){const base=idx(st.y,st.s,st.d);let h='';let any=false;
  for(let k=0;k<=7;k++){const t=fromIdx(base+k);const ev=events(t.y,t.s,t.d);if(!ev.length&&k)continue;any=any||ev.length>0;
@@ -351,16 +356,16 @@ function renderBz(){const base=idx(st.y,st.s,st.d);let first=-1,second=-1;
  $('bzBox').innerHTML=h}
 
 function renderPeople(){const q=$('q').value.trim().toLowerCase(),fs=$('fs').value,fr=$('fr').value;
- const rows=P.filter(p=>(fs===''||p.s==+fs)&&(fr===''||p.role===fr)&&(!q||[p.zh,p.jp,p.en,p.fav,p.likes,p.dis,p.wrap,p.role].join(' ').toLowerCase().includes(q)));
+ const rows=P.filter(p=>(fs===''||p.s==+fs)&&(fr===''||p.role===fr)&&(!q||[p.zh,p.id,p.jp,p.en,p.fav,p.likes,p.dis,p.wrap,p.role].join(' ').toLowerCase().includes(q)));
  $('pCount').textContent=`共 ${rows.length} 人`;
- $('pBody').innerHTML=rows.map(p=>`<tr><td><strong>${esc(p.zh)}</strong><br><span class="muted">${esc(p.jp)}／${esc(p.en)}</span><br><span class="tag">${p.role==='候選'?'結婚候選人':'居民'}</span></td><td>${SN[p.s]}${p.d}日</td><td>${chip(p.wrap)}</td><td>${esc(p.fav)}</td><td>${esc(p.likes)}</td><td>${esc(p.dis)}</td></tr>`).join('')}
+ $('pBody').innerHTML=rows.map(p=>`<tr><td>${who(p)}<br><span class="muted">${esc(p.jp)}／${esc(p.en)}</span><br><span class="tag">${p.role==='候選'?'結婚候選人':'居民'}</span></td><td>${SN[p.s]}${p.d}日</td><td>${chip(p.wrap)}</td><td>${esc(p.fav)}</td><td>${esc(p.likes)}</td><td>${esc(p.dis)}</td></tr>`).join('')}
 
 function renderWrap(){$('wrapCols').innerHTML=['紅','藍','黃'].map(c=>{const l=P.filter(p=>p.wrap===c).sort((a,b)=>a.s-b.s||a.d-b.d);return `<article class="card"><h3>${chip(c)} ${l.length} 人</h3><ul class="plain">${l.map(p=>`<li><strong>${esc(p.zh)}</strong> <span class="muted">${esc(p.en)}</span>　${SN[p.s]}${p.d}日</li>`).join('')}</ul></article>`}).join('')}
 
 function renderCal(){const{y,s}=st;$('cT').textContent=`本季日曆：第${y}年 ${SN[s]}`;
  $('calNote').textContent='每季 31 天。只列有生日、節慶或市集的日子。';
  let h='';for(let d=1;d<=31;d++){const ev=events(y,s,d);if(!ev.length)continue;
-  h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${esc(e.p.zh)} 生日 ${chip(e.p.wrap)}`:esc(e.n)).join('<br>')}</td></tr>`}
+  h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${who(e.p)} 生日 ${chip(e.p.wrap)}`:esc(e.n)).join('<br>')}</td></tr>`}
  $('calBody').innerHTML=h}
 
 const defTodo=[
@@ -377,7 +382,7 @@ function fill(){const yr=$('yr');yr.innerHTML=Array.from({length:10},(_,i)=>`<op
 function sync(){$('yr').value=st.y;$('se').value=st.s;$('dy').value=st.d;$('wk').value=wk(st.y,st.s,st.d)}
 function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderBz();renderCal();renderTodo()}
 
-fill();$('sp').innerHTML='<option value="">還沒結婚</option>'+P.filter(p=>p.role==='候選').map(p=>`<option>${esc(p.zh)}</option>`).join('');$('sp').value=spouse;
+fill();$('sp').innerHTML='<option value="">還沒結婚</option>'+P.filter(p=>p.role==='候選').map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}（${esc(p.id)}）</option>`).join('');$('sp').value=spouse;
 $('sp').addEventListener('change',()=>{spouse=$('sp').value;LS.set('spouse',spouse);all()});
 renderPeople();renderWrap();all();
 ['yr','se','dy'].forEach(id=>$(id).addEventListener('change',()=>{st={y:+$('yr').value,s:+$('se').value,d:+$('dy').value};all()}));
