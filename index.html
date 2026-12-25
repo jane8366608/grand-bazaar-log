@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>風之繁華市集遊戲紀錄</title>
+<meta name="claude:search" content="手機上查的農場遊戲紀錄網頁：選遊戲日期就看到誰生日、送什麼、市集怎麼包裝，也能查原料能做哪些成品和價格。糖果色市集風格，頁首有風車插圖。可輸入通行碼讓電腦和手機同步設定。">
 <meta name="description" content="《牧場物語 來吧！風之繁華市集》遊戲紀錄：生日送禮、市集包裝顏色、節慶日曆、角色查詢。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -68,6 +69,7 @@ th{background:var(--mint)}
 .wraps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .wraps .card h3{display:flex;gap:8px;align-items:center}
 .warn{border-inline-start:6px solid var(--peach);background:var(--peach-soft);padding:12px 14px;border-radius:8px;margin:12px 0}
+[hidden]{display:none!important}
 .todo li{display:flex;gap:10px;align-items:flex-start}
 .todo input[type=checkbox]{width:26px;height:26px;margin-top:3px;flex:none}
 .todo .x{min-height:36px;padding:2px 10px;margin-inline-start:auto}
@@ -139,6 +141,22 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <p class="muted">節慶日期跟著星期算（例如「春季第二個星期二」是花祭）。我先假設第一年春月1日是星期六，往後連續推算。若遊戲畫面上今天的星期不同，在這裡選正確的星期，全部會自動重算。</p>
       <label for="wk">遊戲裡今天是星期幾</label>
       <select id="wk"><option value="0">星期日</option><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option></select>
+    </details>
+    <details class="mini" id="syncBox">
+      <summary id="syncSum">☁️ 電腦和手機同步：未開啟</summary>
+      <div id="syncOff">
+        <p class="muted">輸入自己的通行碼，電腦和手機就會看到同一份日期、結婚對象、待辦和勾選的東西，改了會自動同步。</p>
+        <form class="row" id="syncForm">
+          <div style="flex:1 1 180px"><label for="syncCode">我的通行碼（8 位數字）</label><input type="text" id="syncCode" inputmode="numeric" autocomplete="off" maxlength="8"></div>
+          <button type="submit">開啟同步</button>
+        </form>
+      </div>
+      <div id="syncOn" hidden>
+        <p>目前用 <strong id="syncWho"></strong> 的通行碼同步。</p>
+        <button type="button" class="ghost" id="syncStop">停止這台的同步</button>
+      </div>
+      <p id="syncNo" hidden class="muted">同步只在 GitHub 網址能用：<a href="https://jane8366608.github.io/grand-bazaar-log/">jane8366608.github.io/grand-bazaar-log</a>。這個頁面的設定只存在這台。</p>
+      <p id="syncMsg" class="muted" aria-live="polite"></p>
     </details>
   </div>
 
@@ -244,7 +262,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <div style="flex:1 1 220px"><label for="newTodo">新增待辦</label><input type="text" id="newTodo" placeholder="例如：準備花祭的花"></div>
       <button type="submit">加入</button>
     </form>
-    <p class="muted">遊戲日期、結婚對象和待辦只存在自己這支手機的瀏覽器裡，每個人各存各的，互不影響。換手機或清除瀏覽資料會不見。</p>
+    <p class="muted">設定平常存在這台的瀏覽器。在上面開啟「電腦和手機同步」後，同一組通行碼在哪台都看到同一份，每個人各自一份，互不影響。</p>
   </section>
 
   <section id="howwrap" aria-labelledby="hwT">
@@ -281,10 +299,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v2.8）</summary>
+    <summary>版本紀錄（目前 v3.0）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v3.0</td><td>2026/12/25</td><td>加上電腦和手機同步：在 GitHub 網址輸入自己的通行碼，日期、結婚對象、待辦和勾選的東西在每台都一樣，改了自動同步；沒網路時先存在這台</td></tr>
       <tr><td>v2.8</td><td>2026/12/25</td><td>頁首風車圖重畫，有屋身、門窗和格子扇葉</td></tr>
       <tr><td>v2.7</td><td>2026/12/25</td><td>春季茶葉、夏季茶葉標上已有品牌，選到時直接顯示品牌價，並註明品牌不會帶到茶罐</td></tr>
       <tr><td>v2.6</td><td>2026/12/25</td><td>每個成品加上材料，有的材料打 ✓；「我有的東西」可以勾作物、加工品、魚和礦石；新增「用我有的東西找能做什麼」，列出馬上能做和只差一樣的</td></tr>
@@ -345,7 +364,7 @@ const P=[
 ['亞齊','アギ','Gabriel',3,28,'候選','黃','蛋包飯','焗烤、水果類、甜點']
 ].map(a=>({zh:a[0],jp:a[1],en:a[2],s:a[3],d:a[4],role:a[5],wrap:a[6],fav:a[7],likes:a[8],dis:DIS[a[2]]||'—',id:ID[a[2]]||''}));
 
-const LS={get(k,d){try{const v=localStorage.getItem('gb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gb_'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{const v=localStorage.getItem('gb_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gb_'+k,JSON.stringify(v))}catch(e){}if(window.gbSyncTouch)gbSyncTouch(k)}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -917,6 +936,69 @@ function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
  $('toolSel').addEventListener('change',e=>{const s=e.target;if(s.dataset.t==null)return;const t=TOOLS[+s.dataset.t],o=gT[t.n]||{from:0,to:-1};o[s.dataset.k]=+s.value;if(o.to<=o.from)o.to=-1;gT[t.n]=o;LS.set('gTools',gT);renderGoal();renderIng();const el=$(s.id);if(el)el.focus()});
  $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
 initMoney();
+}
+</script>
+<script>
+{
+const GAS='https://script.google.com/macros/s/AKfycbxiSSuV877ySnw-BtDXyzKhm5ltsgU2YwsYzi9Ta2FC2HcZvDUI796gXWfXgNqhf50W/exec';
+const KEYS=['date','todo','spouse','off','ing','mine','gPearl','gTools','gHave'];
+const $=i=>document.getElementById(i);
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const p=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const ok=/(^|\.)github\.io$/.test(location.hostname)&&GAS.startsWith('https://');
+let code=g('gb__code')||'',busy=false,timer=null;
+const msg=(t,bad)=>{$('syncMsg').textContent=t;$('syncMsg').className=bad?'warn':'muted'};
+const sum=t=>{$('syncSum').textContent='☁️ 電腦和手機同步：'+t};
+const snap=()=>{const o={};KEYS.forEach(k=>{const v=g('gb_'+k);if(v!=null)o[k]=v});return o};
+const hm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+const call=async b=>(await fetch(GAS,{method:'POST',body:JSON.stringify(Object.assign({code},b))})).json();
+function ui(){
+  $('syncNo').hidden=ok;$('syncOff').hidden=!ok||!!code;$('syncOn').hidden=!ok||!code;
+  if(!ok)sum('只在 GitHub 網址能用');else if(!code)sum('未開啟');
+}
+function fail(j){
+  if(j.error==='auth'){p('gb__code',null);p('gb__at',null);code='';ui();$('syncBox').open=true;msg('通行碼不對或已停用，請再確認一次。',true)}
+  else if(j.error==='locked')msg('有人一直輸錯通行碼，同步暫停 30 分鐘，設定先存在這台。',true);
+  else msg('同步沒成功，設定先存在這台，等一下會再試。',true);
+}
+async function push(){
+  if(!code)return;
+  if(busy){clearTimeout(timer);timer=setTimeout(push,2000);return}
+  busy=true;
+  try{const j=await call({action:'save',data:snap()});if(j.ok){p('gb__at',String(j.at));p('gb__dirty',null);sum('已同步 '+hm())}else fail(j)}
+  catch(e){sum('沒網路，先存在這台')}
+  finally{busy=false}
+}
+function apply(d,at,note){KEYS.forEach(k=>p('gb_'+k,d[k]==null?null:d[k]));p('gb__at',String(at));p('gb__dirty',null);if(note)p('gb__note',note);location.reload()}
+async function pull(first){
+  if(!code)return;
+  try{
+    const j=await call({action:'load'});
+    if(!j.ok){fail(j);return}
+    $('syncWho').textContent=j.name;
+    const local=+(g('gb__at')||0);
+    if(!j.data){await push();if(first)msg('第一次同步：已把這台的設定存上雲端。');return}
+    if(first&&!local){
+      if(JSON.stringify(j.data)!==JSON.stringify(snap())){apply(j.data,j.at,'已換成雲端上 '+j.name+' 的設定。');return}
+      p('gb__at',String(j.at));sum('已同步 '+hm());return;
+    }
+    if(g('gb__dirty')){await push();return}
+    if(j.at>local){apply(j.data,j.at);return}
+    sum('已同步 '+hm());
+  }catch(e){sum('沒網路，先存在這台')}
+}
+window.gbSyncTouch=k=>{if(!ok||!code||!KEYS.includes(k))return;p('gb__dirty','1');sum('等一下自動同步…');clearTimeout(timer);timer=setTimeout(push,2000)};
+$('syncForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('syncCode').value.replace(/\D/g,'');
+  if(v.length!==8){msg('通行碼是 8 位數字，請再確認一次。',true);$('syncCode').focus();return}
+  code=v;p('gb__code',v);p('gb__at',null);$('syncCode').value='';ui();sum('連線中…');msg('');pull(true);
+});
+$('syncStop').addEventListener('click',()=>{p('gb__code',null);p('gb__at',null);p('gb__dirty',null);code='';ui();msg('這台已停止同步，設定還留在這台。');$('syncCode').focus()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull(false)});
+addEventListener('pagehide',()=>{if(ok&&code&&g('gb__dirty'))try{fetch(GAS,{method:'POST',keepalive:true,body:JSON.stringify({code,action:'save',data:snap()})})}catch(e){}});
+ui();
+const n=g('gb__note');if(n){p('gb__note',null);msg(n)}
+if(ok&&code){sum('連線中…');pull(false)}
 }
 </script>
 </body>
