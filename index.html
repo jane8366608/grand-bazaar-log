@@ -41,6 +41,7 @@ section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
 .dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
 @media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
 .sunRow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}.sunRow label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;margin:0}.sunRow input{width:26px;height:26px;flex:none}.ownTag{display:inline-block;font-size:.85rem;font-weight:700;color:#1f5e43;background:var(--mint-soft);border:2px solid #3fae7f;border-radius:999px;padding:0 8px;margin-left:6px}details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
+.fsel>div{flex:1 1 9em}.fsel select{width:100%;min-height:44px}
 .sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
 .picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
@@ -122,7 +123,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
   <div class="ground" aria-hidden="true"></div>
 </header>
 <nav class="scroll" aria-label="頁面章節">
-  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
 </nav>
 <main id="main" class="wrap">
   <div class="picker" role="region" aria-labelledby="pickT">
@@ -236,6 +237,20 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
     </details>
   </section>
 
+  <section id="fish" aria-labelledby="fT">
+    <h2 id="fT">釣魚攻略</h2>
+    <div class="row fsel">
+      <div><label for="fS">季節</label><select id="fS"><option value="0">春月</option><option value="1">夏月</option><option value="2">秋月</option><option value="3">冬月</option></select></div>
+      <div><label for="fW">天氣</label><select id="fW"><option value="">全部天氣</option><option>晴天</option><option>陰天</option><option>雨天</option><option>雪天</option><option>颱風</option><option>暴風雪</option></select></div>
+      <div><label for="fP">地點</label><select id="fP"><option value="">全部地點</option></select></div>
+    </div>
+    <p class="muted">季節會跟著上面的遊戲日期，想查別季也可以自己換。表格依參考價由高到低排。</p>
+    <div id="fishOut" aria-live="polite"></div>
+    <h3>寶物和彩色瓶子</h3>
+    <div id="fishEtc"></div>
+    <p class="muted">參考價是資料表的基本價格。「釣竿」是最低要幾級的釣竿。閃光處釣到的是寶物、瓶子這類東西，不是魚。英文攻略說：釣餌只會引來同大小的魚，要釣寶物或瓶子就不要用釣餌。<br>網友說：下雨天去市集水池（小矮人擺攤那邊）只會釣到魚骨頭和金、銀、銅紀念幣。資料表寫雨天在市集水池也釣得到魚，也沒有「釣到紀念幣」這一項，所以這條算玩家回報、未證實。</p>
+  </section>
+
   <section id="money" aria-labelledby="mT">
     <h2 id="mT">最賺錢做法：選原料看能做什麼</h2>
     <div class="row" style="align-items:flex-end">
@@ -308,10 +323,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v3.4）</summary>
+    <summary>版本紀錄（目前 v4.0）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v4.0</td><td>2026/12/27</td><td>新增「釣魚攻略」：選季節、天氣、地點，列出釣得到的魚、寶物和彩色瓶子</td></tr>
       <tr><td>v3.4</td><td>2026/12/25</td><td>「目前目標」拿掉工具升級，只留純白光珠和各季太陽</td></tr>
       <tr><td>v3.3</td><td>2026/12/25</td><td>「目前目標」在純白光珠旁加上夏季、秋季、冬季太陽，勾了就列出要留的材料；「我有的東西」多一類寶石、寶物，有勾的材料在目標裡標「🧺 有勾」；寫上傳說寶箱等寶物在哪裡釣</td></tr>
       <tr><td>v3.2</td><td>2026/12/25</td><td>「四季種子」每季加上花，並寫明花種子在哪裡買</td></tr>
@@ -453,7 +469,81 @@ function renderTodo(){$('progText').textContent=dateStr(st.y,st.s,st.d);
 function fill(){const yr=$('yr');yr.innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}年</option>`).join('');
  $('dy').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('')}
 function sync(){$('yr').value=st.y;$('se').value=st.s;$('dy').value=st.d;$('wk').value=wk(st.y,st.s,st.d)}
-function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderBz();renderCal();renderTodo()}
+
+// 釣魚：資料表「釣魚」分頁。[名稱,類別,季節,天氣,地點,時間,釣竿級,基本價,備註]
+const FPL={上:'山的上游',中:'山的中游',下:'山的下游',西:'城鎮西側',央:'城鎮中央',東:'城鎮東側',市:'市集水池',馬:'馬場水池'};
+const FWN={晴:'晴天',陰:'陰天',雨:'雨天',雪:'雪天',颱:'颱風',暴:'暴風雪'};
+const FROD=['','釣竿','銅釣竿','銀釣竿','金釣竿','奧利哈鋼釣竿'];
+const FCAT={小:'小型魚',中:'中型魚',大:'大型魚',霸:'水中霸主',寶:'寶物',骨:'魚骨頭',瓶:'瓶子'};
+const A6='晴陰雨雪颱暴',W5='晴雨雪颱暴',B5='陰雨雪颱暴';
+const FISH=`日本溪哥|小|春夏秋冬|${A6}|下央東馬||1|42
+藍腮太陽魚|小|春夏秋冬|${B5}|央東||2|90
+黑腹鱊|小|春|${A6}|上央||1|54
+長頜鬚鮈|小|春|${A6}|西央東市||1|60
+赫茨扁吻鮈|小|春夏|${A6}|央市||3|150
+特式東瀛鯉|小|春夏|${A6}|西央東||1|50
+泥鰍|小|春夏|${A6}|上中下馬||1|66
+麥穗魚|小|春秋冬|${A6}|央市馬||2|105
+柳根魚|小|春秋冬|${W5}|西上中下||1|40
+鯽魚|小|春冬|${W5}|西東||2|122
+銀魚|小|春冬|${W5}|東市||4|180
+香魚|小|夏秋|${W5}|上中下西央||2|120
+稻田魚|小|夏秋|晴陰|下西市||2|102
+鈍頭杜父魚|小|夏秋冬|${A6}|上西東馬||1|45
+沙塘鱧|小|秋冬|${A6}|央市馬||1|70
+西太公魚|小|冬|${A6}|央東||2|110
+暗色頜鬚鮈|小|冬|${B5}|上||2|96
+櫻鱒|中|春夏|${A6}|西||4|336
+褐鱒|中|春夏秋|${A6}|上中下||3|265
+虹鱒|中|春夏秋|${A6}|中東||1|120
+烏鱧|中|春秋冬|晴陰|央||4|300
+珠星三塊魚|中|春夏秋冬|${A6}|西央||1|100
+蘭氏鯽|中|春夏冬|${A6}|馬||2|240
+馬蘇鉤吻鮭|中|春夏|雨颱|西||4|310
+鱒魚|中|春夏秋|${B5}|上中下西||4|330
+黑鱸魚|中|春夏冬|${B5}|上中下西央東||3|280
+茴魚|中|春夏|晴陰雨雪|上中下||3|255
+真馬口魚|中|夏|${A6}|央東||3|260
+鰻魚|中|秋冬|雨雪颱暴|央東||2|180
+竹篙頭|中|秋冬|雨雪颱暴|央東||3|258
+黑鰱|大|春夏秋冬|${A6}|西央||3|350
+鰱魚|大|春夏秋冬|${A6}|中西央||1|200
+博士巨鯰|大|春夏秋冬|${A6}|下||1|250
+黃鱸魚|大|夏秋|${A6}|上中下||4|450
+尼羅尖吻鱸|大|夏秋|${A6}|上中下||3|380
+鮭魚|大|秋冬|${A6}|上||4|460
+鱸鰻|大|秋冬|雨雪暴|央||2|360|網友實測：只有秋天大雨、冬天暴風雪釣得到
+歐鯰|霸|春|${A6}|下||5|2500
+鯰魚|霸|春夏|雨颱|央|18:00～04:59|4|1600
+青魚|霸|春秋|${A6}|西央||4|1680
+草魚|霸|夏秋|${A6}|央東||4|1720
+白斑狗魚|霸|秋|${A6}|東||5|2700
+發光魚|霸|秋|晴|上|沒有風、12:00～16:59|5|3300
+眼點麗魚|霸|冬|${A6}|馬||5|200
+鯉魚|霸|冬|晴雪|西||4|1500
+星砂瓶|寶|春夏秋冬|${A6}|上中下西央東馬||1|500|夏季太陽要用
+古代魚類化石|寶|春夏秋冬|${B5}|西||3|5000|夏季太陽要用
+傳說寶箱|寶|春夏秋冬|${B5}|上||4|10000|夏季太陽要用
+魚骨頭|骨|春夏秋冬|${A6}|上中下西央東市馬||1|1
+綠色瓶子|瓶|春夏秋冬|晴|西||4|7
+紅色瓶子|瓶|春夏秋冬|雨|央||4|7
+紫色瓶子|瓶|春夏秋冬|雪|東||4|7
+藍色瓶子|瓶|春夏秋冬|颱|馬||4|7
+水藍色瓶子|瓶|春夏秋冬|暴|下||4|7
+黃色瓶子|瓶|春夏秋冬|陰|中||4|7
+橙色瓶子|瓶|春夏秋冬|雨|上|大雨|4|7`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],c:a[1],s:a[2],w:a[3],p:a[4],t:a[5],r:+a[6],v:+a[7],note:a[8]||''}});
+$('fP').insertAdjacentHTML('beforeend',Object.entries(FPL).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+function fishOk(f,se,w,pl){return (se==null||f.s.includes(SN[se][0]))&&(!w||f.w.includes(w[0]))&&(!pl||f.p.includes(pl))}
+function fishRows(L,pl){return L.map(f=>`<tr><td><strong>${esc(f.n)}</strong> <span class="muted">${FCAT[f.c]}</span>${f.t?`<br>⏰ ${esc(f.t)}`:''}${f.note?`<br><span class="muted">${esc(f.note)}</span>`:''}</td><td>${[...f.p].map(k=>k===pl?`<strong>${FPL[k]}</strong>`:FPL[k]).join('、')}</td><td>${f.w===A6?'都可以':[...f.w].map(k=>FWN[k]).join('、')}</td><td>${FROD[f.r]}</td><td>${f.v.toLocaleString()}G</td></tr>`).join('')}
+const FH='<thead><tr><th scope="col">名稱</th><th scope="col">地點</th><th scope="col">天氣</th><th scope="col">釣竿</th><th scope="col">參考價</th></tr></thead>';
+function renderFish(){const se=+$('fS').value,w=$('fW').value,pl=$('fP').value;
+ const L=FISH.filter(f=>'小中大霸'.includes(f.c)&&fishOk(f,se,w,pl)).sort((a,b)=>b.v-a.v);
+ const where=[SN[se],w,pl&&FPL[pl]].filter(Boolean).join('、');
+ $('fishOut').innerHTML=`<p><strong>${esc(where)}</strong>：釣得到 ${L.length} 種魚。</p>`+(L.length?`<table class="stack"><caption class="sr">現在釣得到的魚</caption>${FH}<tbody>${fishRows(L,pl)}</tbody></table>`:'');
+ const E=FISH.filter(f=>!'小中大霸'.includes(f.c)&&fishOk(f,null,w,pl));
+ $('fishEtc').innerHTML=E.length?`<table class="stack"><caption class="sr">釣得到的寶物和瓶子</caption>${FH}<tbody>${fishRows(E,pl)}</tbody></table>`:'<p>這個天氣和地點釣不到寶物或瓶子。</p>'}
+['fS','fW','fP'].forEach(id=>$(id).addEventListener('change',renderFish));
+function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderBz();renderCal();renderTodo();$('fS').value=st.s;renderFish()}
 
 fill();$('sp').innerHTML='<option value="">還沒結婚</option>'+P.filter(p=>p.role==='候選').map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}（${esc(p.id)}）</option>`).join('');$('sp').value=spouse;
 $('sp').addEventListener('change',()=>{spouse=$('sp').value;LS.set('spouse',spouse);all()});
