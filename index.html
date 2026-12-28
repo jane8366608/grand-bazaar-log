@@ -41,7 +41,7 @@ section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
 .dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
 @media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
 .sunRow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}.sunRow label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;margin:0}.sunRow input{width:26px;height:26px;flex:none}.ownTag{display:inline-block;font-size:.85rem;font-weight:700;color:#1f5e43;background:var(--mint-soft);border:2px solid #3fae7f;border-radius:999px;padding:0 8px;margin-left:6px}details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
-.fsel>div{flex:1 1 9em}.fsel select{width:100%;min-height:44px}
+.fsel>div{flex:1 1 9em}.fsel select{width:100%;min-height:44px}.evn{display:block;margin-top:2px}.rtag{display:inline-block;font-size:.9rem;margin:2px 6px 0 0}
 .sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
 .picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
@@ -123,7 +123,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
   <div class="ground" aria-hidden="true"></div>
 </header>
 <nav class="scroll" aria-label="頁面章節">
-  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#recipe">食譜</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
 </nav>
 <main id="main" class="wrap">
   <div class="picker" role="region" aria-labelledby="pickT">
@@ -251,6 +251,17 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
     <p class="muted">參考價是資料表的基本價格。「釣竿」是最低要幾級的釣竿。閃光處釣到的是寶物、瓶子這類東西，不是魚。英文攻略說：釣餌只會引來同大小的魚，要釣寶物或瓶子就不要用釣餌。<br>網友說：下雨天去市集水池（小矮人擺攤那邊）只會釣到魚骨頭和金、銀、銅紀念幣。資料表寫雨天在市集水池也釣得到魚，也沒有「釣到紀念幣」這一項，所以這條算玩家回報、未證實。</p>
   </section>
 
+  <section id="recipe" aria-labelledby="rT">
+    <h2 id="rT">食譜</h2>
+    <div class="row fsel">
+      <div style="flex:2 1 14em"><label for="rQ">搜尋料理或材料</label><input id="rQ" type="search" placeholder="例如：番茄、咖哩、蛋糕" autocomplete="off"></div>
+      <div><label for="rC">類別</label><select id="rC"><option value="">全部類別</option><option value="沙">沙拉</option><option value="湯">湯</option><option value="前">前菜</option><option value="主">主菜</option><option value="甜">甜點</option><option value="他">其他（飲料、果醬等）</option></select></div>
+    </div>
+    <p class="muted">依參考價由高到低排。材料前面打 ✓ 的，是「我有的東西」裡勾過的。</p>
+    <div id="recOut" aria-live="polite"></div>
+    <p class="muted">材料只列一定要放的，資料表另有可以多加的材料沒列。廚具空白是資料表沒寫要用廚具。「梅莉妮攤（市集）」是她在市集擺的攤位，括號裡的「地方性、國家級」等是資料表寫的市集等級。</p>
+  </section>
+
   <section id="money" aria-labelledby="mT">
     <h2 id="mT">最賺錢做法：選原料看能做什麼</h2>
     <div class="row" style="align-items:flex-end">
@@ -307,6 +318,8 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <li>四季種子：<a href="https://bonus-action.com/guides/story-of-seasons-grand-bazaar-farming-walkthrough-all-seeds-spoilage-upgrades/">Bonus Action 種植攻略</a>、<a href="https://stratswiki.com/sos-gb/items/trees-fruits/">StratsWiki 果樹</a>（英文，名稱為翻譯）。</li>
       <li>純白光珠材料：Google 試算表「風之繁華市集資料表」分頁「風車加工品」（Switch 版繁中，妳 12/24 分享）。</li>
       <li>最賺錢做法、目前目標：Google 試算表「風之繁華市集資料表」分頁「農作物」「動物」「花」「採摘物」「養蜂、養菇」「風車加工品」「料理」與工具升級資料（Switch 版繁中）。資料表沒有製作時間。「我賣過」取自妳的市集截圖，不含流行標籤那次。</li>
+      <li>節慶時間、地點和要帶的東西：appmedia（日文攻略）各活動頁，料理祭另對照 GameWith。暖呼呼祭的時間還沒查到。</li>
+      <li>食譜：Google 試算表「風之繁華市集資料表」分頁「料理」（材料、廚具、參考價、取得方式、流行、節日送禮），分類對照 <a href="https://kkplay3c.net/story-of-seasons-grand-bazaar-food/">kkplay3c 食譜整理</a>。說明文字是我整理過的。</li>
       <li>市集時間：<a href="https://gamewith.jp/bokumono-grabaza/515278">GameWith バザールの時間</a>：每週六，第一場 10:00–13:59、第二場 15:00–18:59。</li>
     </ul>
     <div class="warn">
@@ -323,10 +336,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v4.0）</summary>
+    <summary>版本紀錄（目前 v5.0）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v5.0</td><td>2026/12/28</td><td>新增「食譜」：用料理名或材料搜尋、選類別，列出材料（有的打 ✓）、廚具、參考價和食譜在哪裡拿；節慶加上時間、地點和要帶的東西；茶會改成帶茶葉或茶罐</td></tr>
       <tr><td>v4.0</td><td>2026/12/27</td><td>新增「釣魚攻略」：選季節、天氣、地點，列出釣得到的魚、寶物和彩色瓶子</td></tr>
       <tr><td>v3.4</td><td>2026/12/25</td><td>「目前目標」拿掉工具升級，只留純白光珠和各季太陽</td></tr>
       <tr><td>v3.3</td><td>2026/12/25</td><td>「目前目標」在純白光珠旁加上夏季、秋季、冬季太陽，勾了就列出要留的材料；「我有的東西」多一類寶石、寶物，有勾的材料在目標裡標「🧺 有勾」；寫上傳說寶箱等寶物在哪裡釣</td></tr>
@@ -405,11 +419,13 @@ const wk=(y,s,d)=>((off+idx(y,s,d))%7+7)%7;
 const fromIdx=i=>({y:Math.floor(i/124)+1,s:Math.floor((i%124)/31),d:i%31+1});
 const nthWd=(y,s,w,n)=>{let c=0;for(let d=1;d<=31;d++){if(wk(y,s,d)===w&&++c===n)return d}};
 function fests(y,s){const r=[];const add=(d,n)=>{if(d>=1&&d<=31)r.push([d,n])};
- if(s===0){const b=nthWd(y,s,2,2);add(b,'花祭（第 1 天）：準備花送居民');add(b+1,'花祭（第 2 天）');if(y>=2)add(b+3,'動物品評會');add(b+10,'蜂蜜祭：送蜂蜜給結婚候選人');if(y>=2)add(b+13,'作物品評會（春季作物）');add(b+16,'茶會：帶茶類料理')}
+ if(s===0){const b=nthWd(y,s,2,2);add(b,'花祭（第 1 天）：準備花送居民');add(b+1,'花祭（第 2 天）');if(y>=2)add(b+3,'動物品評會');add(b+10,'蜂蜜祭：送蜂蜜給結婚候選人');if(y>=2)add(b+13,'作物品評會（春季作物）');add(b+16,'茶會：帶茶葉或茶罐')}
  if(s===1){const b=nthWd(y,s,4,1);add(b,'寵物大賽');add(b+8,'動物品評會');add(b+13,'賽馬大會');add(b+18,'作物品評會（夏季作物）')}
  if(s===2){const b=nthWd(y,s,1,1);add(b,'料理祭（主菜）');add(b+1,'料理祭（甜點）');add(b+11,'動物品評會');add(b+17,'果汁祭');add(b+21,'作物品評會（秋季作物）');add(b+24,'南瓜祭：準備甜點')}
  if(s===3){const b=nthWd(y,s,4,1);add(b,'寵物大賽');add(b+5,'暖呼呼祭：送料理給居民');add(b+8,'動物品評會');add(b+13,'賽馬大會');add(b+18,'作物品評會（冬季作物）');add(b+21,'星夜祭');add(31,'跨年倒數')}
  return r}
+const EVN=[['花祭（第 1','12:00 時計塔廣場。可以送月落草、魔法藍草、三色花、洋甘菊、薄荷或薰衣草'],['花祭','12:00 時計塔廣場'],['動物品評會','12:00 時計塔廣場，要帶一隻動物參加'],['蜂蜜祭','起床就開始，在鎮上都可以送；咖啡店當天能補貨 10 罐'],['作物品評會','12:00 時計塔廣場，帶這季的作物'],['茶會','12:00 時計塔廣場'],['寵物大賽','12:00 時計塔廣場，要有寵物'],['賽馬大會','12:00 馬場，要有馬'],['料理祭（主菜','12:00–15:59 時計塔廣場，拿著主菜找菲利克斯'],['料理祭（甜點','12:00 時計塔廣場，拿著甜點參加'],['果汁祭','12:00 時計塔廣場，帶果汁或其他飲料'],['南瓜祭','11:00–13:00 待在家，小孩會來要甜點（凱文 11 點，萊樂蜜、絲格恩 13 點）'],['暖呼呼祭','時間待確認'],['星夜祭','20:00–23:59。前一天接受 ♡4 以上的人邀約，地點看是誰約'],['跨年倒數','22:00 時計塔廣場']];
+const evNote=n=>{const e=EVN.find(x=>n.startsWith(x[0]));return e?`<span class="gl evn">⏰ ${esc(e[1])}</span>`:''};
 function bazaarDay(y,s,d){const f=fests(y,s);const has=x=>f.some(e=>e[0]===x);const w=wk(y,s,d);
  if(w===6&&!has(d))return '市集（週六）';
  if(w===0&&d>1&&has(d-1))return '市集可能改到今天（週六有節慶）';
@@ -429,7 +445,7 @@ function renderUp(){const base=idx(st.y,st.s,st.d);let h='';let any=false;
  for(let k=0;k<=7;k++){const t=fromIdx(base+k);const ev=events(t.y,t.s,t.d);if(!ev.length&&k)continue;any=any||ev.length>0;
   const lab=k===0?'今天':k===1?'明天':`${k} 天後`;
   h+=`<article class="card${k===0?' now':''}"><h3><span class="when">${lab}</span>　${dateStr(t.y,t.s,t.d)}</h3>`;
-  h+=ev.length?`<ul class="plain">${ev.map(e=>e.t==='bd'?`<li><strong>生日：</strong>${pLine(e.p)}</li>`:e.t==='fe'?`<li><strong>節慶：</strong>${esc(e.n)}</li>`:`<li><strong>${esc(e.n)}</strong>：第一場 10:00–13:59、第二場 15:00–18:59</li>`).join('')}</ul>`:'<p class="muted">今天沒有生日或節慶。</p>';
+  h+=ev.length?`<ul class="plain">${ev.map(e=>e.t==='bd'?`<li><strong>生日：</strong>${pLine(e.p)}</li>`:e.t==='fe'?`<li><strong>節慶：</strong>${esc(e.n)}${evNote(e.n)}</li>`:`<li><strong>${esc(e.n)}</strong>：第一場 10:00–13:59、第二場 15:00–18:59</li>`).join('')}</ul>`:'<p class="muted">今天沒有生日或節慶。</p>';
   h+='</article>'}
  $('upcoming').innerHTML=h+(any?'':'<p>接下來 7 天沒有生日、節慶或市集。</p>')}
 
@@ -454,7 +470,7 @@ function renderWrap(){$('wrapCols').innerHTML=['紅','藍','黃'].map(c=>{const 
 function renderCal(){const{y,s}=st;$('cT').textContent=`本季日曆：第${y}年 ${SN[s]}`;
  $('calNote').textContent='每季 31 天。只列有生日、節慶或市集的日子。';
  let h='';for(let d=1;d<=31;d++){const ev=events(y,s,d);if(!ev.length)continue;
-  h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${who(e.p)} 生日 ${chip(e.p.wrap)}`:esc(e.n)).join('<br>')}</td></tr>`}
+  h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${who(e.p)} 生日 ${chip(e.p.wrap)}`:esc(e.n)+(e.t==='fe'?evNote(e.n):'')).join('<br>')}</td></tr>`}
  $('calBody').innerHTML=h}
 
 const defTodo=[
@@ -1028,11 +1044,298 @@ function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
  $('ingQ').value=ing;renderIngSel();
  $('ingQ').addEventListener('input',()=>{renderIngSel();const q=$('ingQ').value.trim(),ex=RP[q]!=null?q:ALIAS[q];if(ex&&RP[ex]!=null){ing=ex;LS.set('ing',ing);renderIng();renderIngSel()}});
  $('ingHits').addEventListener('click',e=>{const b=e.target.closest('button[data-pick]');if(!b)return;ing=b.dataset.pick;LS.set('ing',ing);$('ingQ').value=ing;renderIngSel();renderIng();$('ingOut').scrollIntoView({behavior:'smooth',block:'start'})});
- $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();renderGoal();if($('canOut').innerHTML)renderCan()});
+ $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();renderGoal();if($('canOut').innerHTML)renderCan();renderRec()});
  $('canBtn').addEventListener('click',()=>{renderCan();$('canOut').scrollIntoView({behavior:'smooth',block:'start'})});
  $('gPearl').addEventListener('change',()=>{gPearl=$('gPearl').checked;LS.set('gPearl',gPearl);renderGoal();renderIng()});
  document.querySelectorAll('[data-sun]').forEach(c=>c.addEventListener('change',()=>{gSun={...gSun,[c.dataset.sun]:c.checked};LS.set('gSun',gSun);renderGoal();renderIng()}));
  $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
+/* v5.0 食譜 */
+const REC=`
+通心粉沙拉|沙|奈莉妮店|綠|
+酪梨醬風沙拉|沙|奈莉妮店、稱號「鋤頭高手」|綠|
+日式炒牛蒡|沙|克蕾兒店（國家級）||
+醃漬甜椒（沙拉）|沙|梅莉妮攤（市集）|紅黃|
+綜合沙拉|沙|克蕾兒店|紅綠|
+蕪菁沙拉|沙|一開始就有|白綠|
+香草沙拉|沙|一開始就有|綠|
+番茄沙拉|沙|梅莉妮攤（市集）|紅|
+義式蕃茄沙拉|沙|埃里西♡6事件|白紅|
+夏威夷鮮魚沙拉|沙|梅莉妮攤（市集，地方性）|紅綠|
+馬鈴薯泥|沙|梅莉妮店（城鎮，鄉村）|白|
+洋蔥沙拉|沙|梅莉妮店（城鎮）|白|
+蘆筍濃湯|湯|克蕾兒店（國家級）|綠暖|暖
+法式洋蔥湯|湯|梅莉妮攤（市集，地方性）|暖|暖
+櫻桃蘿蔔濃湯|湯|蜜娜♡4事件|暖|暖
+味噌湯|湯|克蕾兒店|白暖|暖
+玉米濃湯|湯|梅莉妮攤（市集，地方性）|暖|暖
+南瓜濃湯|湯|克蕾兒♡2事件|暖|暖
+維琪冷湯|湯|奈莉妮店|白|
+西班牙冷湯|湯|梅莉妮店（城鎮，鄉村）|紅|
+香草濃湯|湯|一開始就有|暖|暖
+蛋花湯|湯|一開始就有|暖|暖
+起司蛋烤餅|前|舒密特♡7事件||
+奶油燉羊肚菌|前|奈莉妮店|秋|暖
+法式鹹派|前|蜜娜♡6事件||
+炸魚薯條|前|梅莉妮攤（市集，地方性）||
+春捲|前|克蕾兒店||
+中華包子|前|梅莉妮攤（市集，地方性）、暖呼呼祭米凱爾回禮|白|
+煎餃|前|克蕾兒店||
+炒青菜|前|克蕾兒店|綠|
+高麗菜捲|前|梅莉妮♡4事件、暖呼呼祭黛安娜回禮|綠|
+司康餅|前|梅莉妮店（城鎮）||
+法式鹹薄餅|前|梅莉妮攤（市集，地方性）||
+奶油麵包捲|前|梅莉妮店（城鎮）||
+墨西哥辣肉醬|前|奈莉妮店|紅暖|暖
+奶油煎蕪菁|前|梅莉妮店（城鎮，鄉村）、暖呼呼祭薩妮雅回禮|白|
+佛卡夏|前|洛伊德家書架||
+凍豆腐|前|克蕾兒店（國家級）||
+炸豆腐|前|克蕾兒店（國家級）||
+日式煎蛋捲|前|克蕾兒店（國家級）||
+茶碗蒸|前|克蕾兒店、暖呼呼祭香月回禮|秋|
+豆腐渣|前|克蕾兒店（國家級）|秋|
+奶油馬鈴薯|前|芙蕾亞♡3事件、暖呼呼祭斯圖爾特回禮||
+長棍麵包|前|梅莉妮攤（市集）||
+薯餅|前|梅莉妮攤（市集）、暖呼呼祭優里斯回禮||
+蒸麵包|前|梅莉妮店（城鎮）、稱號「昆蟲採集」或「分享昆蟲」||
+炒花椰菜|前|梅莉妮攤（市集）|白秋|
+蒜炒綠花椰菜|前|奈莉妮店|綠|
+涼拌豆腐|前|克蕾兒店|白|
+馬鈴薯煎餅|前|梅莉妮店（城鎮，鄉村）、暖呼呼祭萊樂蜜回禮||
+玉米片|前|克蕾兒店||
+荷包蛋|前|梅莉妮店（城鎮，鄉村）|白|
+炸豆皮|前|奈莉妮店||
+茄子田樂燒|前|奈莉妮店||
+烤土司|前|安琪家書架||
+豆腐|前|梅莉妮攤（市集）|白|
+烤蘑菇|前|菲利克斯店（秋）|秋|
+水煮蛋|前|一開始就有||
+豆皮|前|克蕾兒店||
+燒賣|前|薩妮雅♡2事件、暖呼呼祭舒密特回禮||
+生魚片|前|一開始就有|紅|
+魚板|前|奈莉妮♡2事件、稱號「分享魚類」||
+八寶菜|前|奈莉妮店、稱號「澆水器高手」|綠|
+烤玉蜀黍|前|菲利克斯店（夏）、暖呼呼祭迪路卡回禮||
+咖哩包子|前|克蕾兒店（國家級）||
+起司可樂餅|前|奈莉妮店||
+起司包子|前|梅莉妮攤（市集，地方性）、暖呼呼祭威爾柏回禮||
+奶油可樂餅|前|奈莉妮店、暖呼呼祭梅芙爾回禮||
+奶油燉菜|前|奈莉妮店|綠暖|暖
+可樂餅|前|克蕾兒店、暖呼呼祭艾薩克回禮||
+法式吐司|前|奈莉妮店||
+爆米花|前|梅莉妮攤（市集）、稱號「微風生活」||
+薯條|前|梅莉妮攤（市集）、暖呼呼祭絲格恩回禮||
+溫泉蛋|前|梅莉妮店（城鎮，鄉村）|白|
+烤番薯|前|菲利克斯店（秋）、暖呼呼祭凱文回禮||
+麵包|前|梅莉妮、克蕾兒、奈莉妮的店都有||
+白麵包|前|奈莉妮店||
+米飯|前|梅莉妮、克蕾兒、奈莉妮的店都有|白|
+終極咖哩|主|梅莉妮♡8事件||
+炒米粉|主|奈莉妮♡8事件||
+農家早餐|主|梅莉妮♡6事件||
+頂級咖哩|主|料理祭主菜得冠軍||
+義式蕎麥麵|主|奈莉妮店||
+天婦羅蕎麥麵|主|克蕾兒店|秋暖|暖
+牛奶鍋|主|梅莉妮攤（市集，地方性）|綠秋暖|暖
+起司通心粉|主|奈莉妮店||
+暖暖鍋|主|克蕾兒店（國家級）|暖|暖
+俄式魚湯|主|奈莉妮店（國家級）|暖|暖
+野菇玉米糕|主|奈莉妮店|秋|
+天婦羅烏龍麵|主|克蕾兒店（國家級）|白秋暖|暖
+醃漬菜魚|主|蜜娜♡8事件||
+天婦羅蓋飯|主|克蕾兒店（國家級）|秋|
+烤瑞克雷起司|主|奈莉妮店、暖呼呼祭安琪回禮||
+義大利麵沙拉|主|優里斯♡7事件|綠|
+松茸飯|主|克蕾兒店（國家級）|秋|
+焗烤筆管麵|主|奈莉妮♡6事件、暖呼呼祭奈莉妮回禮||
+義大利湯麵|主|梅莉妮店（城鎮）|紅暖|暖
+義式燉飯|主|梅莉妮店（城鎮）、暖呼呼祭埃里西回禮|紅|
+薄切生魚片|主|奈莉妮店、稱號「最愛奇奇波樂」|紅秋|
+瑞士起司火鍋|主|奈莉妮店、暖呼呼祭榭露芙回禮||
+野菇義大利麵|主|梅莉妮店（城鎮）|秋|
+炒烏龍麵|主|克蕾兒店（國家級）|綠|
+豆皮壽司|主|克蕾兒店（國家級）||
+辣味咖哩|主|榭露芙♡7事件|紅|
+蛋包飯|主|亞齊家書架|紅|
+蒜味辣椒義大利麵|主|奈莉妮店|紅秋|
+海苔咖哩|主|克蕾兒店（國家級）||
+果醬麵包|主|梅莉妮店（城鎮）||
+牛奶咖哩|主|奈莉妮店||
+熱油火鍋|主|奈莉妮店、暖呼呼祭亞齊回禮||
+炒飯|主|克蕾兒店（國家級）、暖呼呼祭菲利克斯回禮||
+彩虹咖哩|主|梅莉妮攤（市集，地方性）|紅綠|
+炒蕎麥麵|主|克蕾兒店（國家級）|紅|
+鰻魚蓋飯|主|克蕾兒店（國家級）||
+烤松茸|主|菲利克斯店（秋）、稱號「最愛凱凱波樂」、暖呼呼祭新太回禮|秋|
+多利亞焗飯|主|梅莉妮攤（市集，地方性）、暖呼呼祭雪琳回禮||
+香草麵包|主|梅莉妮攤（市集，地方性）||
+什錦燒|主|克蕾兒店（國家級）||
+天婦羅|主|克蕾兒店（國家級）|秋|
+海鮮燉飯|主|梅莉妮攤（市集，地方性）|紅|
+湯豆腐|主|迪路卡♡7事件|綠暖|暖
+披薩|主|奈莉妮店、稱號「微風鎮的代言人」|紅|
+豆漿奶油燉青江菜|主|奈莉妮店|白綠暖|暖
+咖哩麵包|主|奈莉妮店||
+奶油煎魚|主|梅莉妮攤（市集，地方性）|紅秋|
+炊飯|主|克蕾兒店（國家級）、暖呼呼祭蜜娜回禮||
+粉紅起司火鍋|主|奈莉妮店||
+咖哩飯|主|克蕾兒店||
+蔬菜咖哩|主|黛安娜♡3事件||
+香菇飯|主|梅莉妮♡2事件、暖呼呼祭克蕾兒回禮||
+散壽司|主|克蕾兒店（國家級）||
+竹籠蕎麥麵|主|克蕾兒店||
+乾咖哩|主|埃里西♡8事件||
+馬賽魚湯|主|梅莉妮攤（市集）|紅暖|暖
+香草三明治|主|蜜娜♡2事件||
+蒸蘑菇|主|克蕾兒♡4事件、暖呼呼祭洛伊德回禮|秋|
+豆腐排|主|梅莉妮攤（市集）||
+牛奶粥|主|梅莉妮攤（市集）、暖呼呼祭芙蕾亞回禮||暖
+烤飯糰|主|梅莉妮攤（市集）||
+歐姆蛋|主|梅莉妮店（城鎮，鄉村）||
+雞蛋蓋飯|主|克蕾兒店||
+壽司|主|克蕾兒店|紅|
+瑞士番茄火鍋|主|奈莉妮店、暖呼呼祭哈洛德回禮|紅|
+烏龍麵|主|克蕾兒店|白暖|暖
+香草粥|主|榭露芙♡3事件、暖呼呼祭梅莉妮回禮|綠|暖
+水果三明治|主|梅莉妮攤（市集）|白紅綠|
+香草義大利麵|主|優里斯兄弟家書架|綠|
+筆管義大利麵|主|奈莉妮店|紅|
+稀飯|主|梅莉妮店（城鎮，鄉村）|紅|暖
+醬煮魚|主|克蕾兒店||
+葡萄麵包|主|克蕾兒店|秋|
+三明治|主|梅莉妮店（城鎮）|紅綠|
+飯糰|主|一開始就有、梅莉妮店（城鎮）|白|
+烤茄子|主|菲利克斯店（秋）||
+栗子飯|主|克蕾兒店|秋|
+義大利麵|主|梅莉妮店（城鎮）||
+生蛋拌飯|主|一開始就有||
+烤魚|主|一開始就有|秋|
+胡蘿蔔蛋糕|甜|絲格恩♡8事件|綠|南
+乳脂鬆糕|甜|舒密特♡5事件||南
+鳳梨派|甜|茶會得獎|黃|南
+起司蛋糕|甜|奈莉妮店、稱號「擠奶器高手」||南
+蒸蛋糕|甜|梅莉妮攤（市集，地方性）、稱號「最愛可可波樂」||南
+櫻桃派|甜|梅芙爾♡7事件||南
+藍莓派|甜|奈莉妮店||南
+草莓派|甜|梅莉妮店（城鎮）、稱號「雜技之星」|紅|南
+甜甜圈|甜|絲格恩♡6事件||南
+吉拿棒|甜|梅莉妮攤（市集，地方性）、稱號「領袖氣質」||南
+巧克力蛋糕|甜|克蕾兒店（國家級）||南
+年輪蛋糕|甜|萊樂蜜♡8事件||南
+焦糖核桃蛋糕|甜|奈莉妮店||南
+鬆餅|甜|梅莉妮店（城鎮）||南
+水果白玉湯圓|甜|梅莉妮攤（市集）|白紅|南
+地瓜燒|甜|奈莉妮店|秋|南
+巧克力鍋|甜|奈莉妮店|紅|南
+烤蘋果|甜|菲利克斯店（秋）|紅|南
+冰淇淋|甜|安琪家書架||南
+長崎蛋糕|甜|克蕾兒店||南
+草莓大福|甜|克蕾兒店、稱號「雙重跳躍!」|白紅|南
+蛋糕|甜|奈莉妮店、稱號「小矮人與朋友」||南
+蛋塔|甜|梅芙爾飯店房間書架||南
+賞月團子|甜|梅莉妮店（城鎮，秋）|白秋|南
+甜粽|甜|克蕾兒店|綠|南
+核桃酥|甜|梅莉妮店（城鎮，鄉村）、茶會得獎、稱號「最愛卡卡波樂」||南
+豆漿布丁|甜|梅莉妮攤（市集）|白|南
+香草餅乾|甜|梅莉妮攤（市集）||南
+烤年糕|甜|梅莉妮攤（市集）|白|南
+甜栗子泥|甜|奈莉妮♡4事件|秋|南
+圓形起司蛋糕|甜|奈莉妮店||南
+圓形巧克力蛋糕|甜|參加料理祭甜點||南
+蘋果派|甜|克蕾兒♡6事件||南
+圓形蛋糕|甜|奈莉妮店、茶會得獎|白紅|南
+蒙布朗|甜|奈莉妮店、稱號「小矮人與家人」||南
+南瓜布丁|甜|奈莉妮店||南
+巧克力餅乾|甜|克蕾兒店（地方性）||南
+蜂蜜蛋糕|甜|甜心節前一天鎮長給||南
+巧克力香蕉|甜|梅莉妮店（城鎮）||南
+布丁|甜|奈莉妮店、稱號「分享採摘物」||南
+餅乾|甜|梅莉妮店（城鎮）、稱號「與小矮人同行」||南
+豆漿|他|梅莉妮店（城鎮）|白|
+蜂蜜水|汁|梅莉妮店（城鎮）、稱號「分享蜂蜜」||
+海苔醬|他|克蕾兒店||
+夏色特調茶|茶|梅莉妮店（城鎮，地方性，夏）||暖
+夏風果汁|汁|梅莉妮攤（市集，地方性，夏）||
+紅茶|茶|梅莉妮店（城鎮，鄉村）|暖茶|暖
+黃金特調茶|茶|克蕾兒♡8事件|暖茶|暖
+西瓜茶|茶|梅莉妮攤（市集，地方性）|紅暖茶|暖
+哈密瓜茶|茶|梅莉妮攤（市集，地方性，夏）|綠暖茶|暖
+俄羅斯紅茶|茶|梅莉妮攤（市集，地方性）|紅暖茶|暖
+鳳梨茶|茶|梅莉妮攤（市集，地方性）|暖茶|暖
+春色特調茶|茶|梅莉妮店（城鎮，地方性，春）|暖茶|暖
+皇家奶茶|茶|奈莉妮店|暖茶|暖
+春風果汁|汁|梅莉妮攤（市集，地方性，春）||
+草莓果醬|他|梅莉妮攤（市集）|紅|
+桑格利亞果汁|汁|奈莉妮店、果汁祭得獎|紅|
+卡布奇諾|他|奈莉妮店|暖|暖
+咖啡歐蕾|他|芙蕾亞家書架|暖|暖
+西瓜汁|汁|奈莉妮店|紅|
+奶茶|茶|奈莉妮店|茶|暖
+哈密瓜汁|汁|奈莉妮店、果汁祭得獎|綠|
+草莓茶|茶|梅莉妮店（城鎮，鄉村）|紅暖茶|暖
+鳳梨汁|汁|梅莉妮攤（市集）||
+煎茶|茶|克蕾兒店|綠暖茶|暖
+普洱茶|茶|克蕾兒店|暖茶|暖
+烏龍茶|茶|迪路卡♡3事件|暖茶|暖
+栗子汁|汁|奈莉妮店|白秋|
+熱咖啡|他|梅莉妮店（城鎮，鄉村）|暖|暖
+抹茶|茶|克蕾兒店|綠暖茶|暖
+薄荷茶|茶|芙蕾亞♡1事件|綠暖茶|暖
+洋甘菊茶|茶|梅莉妮店（城鎮）、稱號「蟲孩子」|暖茶|暖
+薰衣草茶|茶|奈莉妮店|暖茶|暖
+核桃飲|汁|一開始就有|白|
+熱牛奶|他|梅莉妮店（城鎮）、稱號「可以一夜好眠了」|白暖|暖
+綠茶|茶|克蕾兒店|暖茶|暖
+草莓汁|汁|梅莉妮店（城鎮）|紅|
+番茄汁|汁|梅莉妮店（城鎮）|紅|
+特調果汁|汁|參加果汁祭||
+秋色特調茶|茶|梅莉妮店（城鎮，地方性，秋）|紅秋暖茶|暖
+秋風果汁|汁|梅莉妮攤（市集，地方性，秋）|秋|
+葡萄果醬|他|梅莉妮攤（市集）|秋|
+蘋果果醬|他|梅莉妮攤（市集）|秋|
+藍莓果醬|他|梅莉妮攤（市集，地方性）|秋|
+香蕉茶|茶|梅莉妮攤（市集）|暖茶|暖
+芒果茶|茶|奈莉妮店|暖茶|暖
+麝香葡萄茶|茶|奈莉妮店|秋暖茶|暖
+葡萄茶|茶|奈莉妮店|秋暖茶|暖
+蘋果茶|茶|奈莉妮店|秋暖茶|暖
+櫻桃茶|茶|梅莉妮攤（市集）|紅暖茶|暖
+桃子茶|茶|奈莉妮店|暖茶|暖
+柳橙茶|茶|梅莉妮攤（市集）|暖茶|暖
+檸檬茶|茶|梅莉妮攤（市集）|暖茶|暖
+藍莓茶|茶|梅莉妮攤（市集）|秋暖茶|暖
+橄欖茶|茶|梅莉妮攤（市集）|綠暖茶|暖
+香蕉汁|汁|奈莉妮店||
+芒果汁|汁|奈莉妮店||
+葡萄汁|汁|奈莉妮店、第一次果汁祭前一天鎮長給|秋|
+蘋果汁|汁|梅莉妮攤（市集）|秋|
+櫻桃汁|汁|梅莉妮攤（市集）|紅|
+桃子汁|汁|奈莉妮店||
+柳橙汁|汁|梅莉妮攤（市集）||
+檸檬汁|汁|奈莉妮店||
+藍莓汁|汁|梅莉妮攤（市集）|秋|
+快樂水果盤|他|小矮人店（地方性）、稱號「很快樂喔!」|紅|
+快樂雞蛋拌蔬菜|他|小矮人店（都市）||
+快樂烤蘑菇|他|小矮人店（城鎮）||
+快樂烤樹果|他|小矮人店||
+`;
+const RCN={沙:'沙拉',湯:'湯',前:'前菜',主:'主菜',甜:'甜點',他:'其他',汁:'其他（果汁）',茶:'其他（茶）'},RTR={綠:'綠色料理',紅:'紅色料理',白:'白色料理',黃:'黃色料理',暖:'暖心料理',秋:'秋季美食',茶:'茶'},RGF={暖:'暖呼呼祭可以送',南:'南瓜祭可以送'},RCW={K:'',Kp:'鍋',Ko:'烤箱',Kf:'平底鍋'};
+const F1='黃鱸魚/烏鱧/馬蘇鉤吻鮭/鱒魚/鮭魚/銀魚/櫻鱒',F2='藍腮太陽魚/暗色頜鬚鮈/稻田魚/麥穗魚/西太公魚/香魚/鰻魚/鱸鰻/鯽魚/蘭氏鯽',F3='柳根魚/珠星三塊魚/日本溪哥/鈍頭杜父魚/特式東瀛鯉/黑腹鱊/長頜鬚鮈/虹鱒/鰱魚/博士巨鯰',F4='尼羅尖吻鱸/鮭魚/馬蘇鉤吻鮭/櫻鱒/褐鱒/黃鱸魚/香魚',F5='茴魚/黑鰱/尼羅尖吻鱸/竹篙頭/真馬口魚/褐鱒/黑鱸魚/赫茨扁吻鮈';
+const RFG={炸魚薯條:F1,薄切生魚片:F1,燒賣:F2,醬煮魚:F2,生魚片:F3,魚板:F3,烤魚:F3,暖暖鍋:F4,俄式魚湯:F4,醃漬菜魚:F4,義大利湯麵:F5,海鮮燉飯:F5,奶油煎魚:F5,馬賽魚湯:F5,夏威夷鮮魚沙拉:'鮭魚',鰻魚蓋飯:'鰻魚/鱸鰻',天婦羅:'銀魚/西太公魚'};
+const RL=[];{const PM=new Map(PR.map(p=>[p.n,p]));REC.trim().split('\n').forEach(l=>{const[n,c,src,tr,gf]=l.split('|'),p=PM.get(n);if(!p)return;const fs=RFG[n]?RFG[n].split('/'):null;
+ const req=p.req.map(g=>{if(fs&&g.a.includes('魚')){const a=g.a.filter(x=>x!=='魚');if(a.length)return{a:a.concat(fs),c:g.c,fish:fs,t:a.join('、')+'或魚'};return{a:fs.concat(['魚']),c:g.c,fish:fs}}return g});
+ RL.push({n,c,src,tr,gf,p:p.p,cw:RCW[p.pl]||'',req,hay:[n,RCN[c],src,...req.flatMap(g=>g.a)].join(' ').toLowerCase()})})}
+RL.sort((a,b)=>b.p-a.p);
+let recN=40;
+function rgTxt(g){if(!g.fish)return gTxt(g);const f=g.fish;const t=f.length>3?f.slice(0,3).join('、')+'等 '+f.length+' 種':f.join('或');return (g.t?g.t+'，':'')+'魚：'+t}
+function rgLine(g){const o=g.a.filter(own);if(!o.length&&!(g.fish&&own('魚')))return esc(rgTxt(g));const t=rgTxt(g);return '<strong>✓'+esc(t)+'</strong>'+((()=>{const d=o.filter(x=>x!=='魚'&&!t.includes(x));return d.length?'<span class="muted">（'+esc(d.slice(0,2).join('、'))+'）</span>':''})())}
+function renderRec(){const q=$('rQ').value.trim().toLowerCase(),c=$('rC').value;
+ const L=RL.filter(r=>(!c||(c==='他'?['他','汁','茶'].includes(r.c):r.c===c))&&(!q||q.split(/\s+/).every(w=>r.hay.includes(w))));
+ if(!L.length){$('recOut').innerHTML='<p>找不到符合的料理，換個字試試。</p>';return}
+ const S=L.slice(0,recN);
+ $('recOut').innerHTML=`<p><strong>共 ${L.length} 道</strong>${L.length>S.length?`，先列 ${S.length} 道`:''}。</p><table class="stack"><caption class="sr">食譜</caption><thead><tr><th scope="col">料理</th><th scope="col">材料</th><th scope="col">廚具</th><th scope="col">參考價</th><th scope="col">食譜哪裡拿</th></tr></thead><tbody>${S.map(r=>`<tr><td><strong>${esc(r.n)}</strong> <span class="muted">${esc(RCN[r.c])}</span>${r.tr?`<br><span class="rtag">流行：${[...r.tr].map(x=>RTR[x]).join('、')}</span>`:''}${r.gf?`<br><span class="rtag">${RGF[r.gf]}</span>`:''}</td><td>${r.req.map(rgLine).join('、')}</td><td>${esc(r.cw)}</td><td>${g$(r.p)}</td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table>`+(L.length>S.length?`<p><button type="button" class="ghost" id="recMore">再列 40 道（還有 ${L.length-S.length} 道）</button></p>`:'')}
+$('rQ').addEventListener('input',()=>{recN=40;renderRec()});$('rC').addEventListener('change',()=>{recN=40;renderRec()});
+$('recOut').addEventListener('click',e=>{if(e.target.id!=='recMore')return;recN+=40;renderRec();const b=$('recOut').querySelectorAll('tbody tr')[recN-40];if(b){b.setAttribute('tabindex','-1');b.focus()}});
+renderRec();
 initMoney();
 }
 </script>
