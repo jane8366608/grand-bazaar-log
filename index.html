@@ -41,7 +41,7 @@ section{padding:28px 0;border-bottom:2px dashed var(--soft-line)}
 .dbar .nav{min-height:44px;min-width:44px;padding:0;font-size:1rem}
 @media(max-width:420px){.dbar select{appearance:none;-webkit-appearance:none;padding:4px 2px}}
 .sunRow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0}.sunRow label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;margin:0}.sunRow input{width:26px;height:26px;flex:none}.ownTag{display:inline-block;font-size:.85rem;font-weight:700;color:#1f5e43;background:var(--mint-soft);border:2px solid #3fae7f;border-radius:999px;padding:0 8px;margin-left:6px}details.mine{border:3px solid #3fae7f;background:var(--mint-soft);border-radius:14px;padding:4px 14px;margin:14px 0 6px}details.mine>summary{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:52px;font-size:1.15rem;font-weight:700;color:var(--ink)}details.mine>summary::-webkit-details-marker{display:none}details.mine>summary::before{content:"▶";font-size:.9rem;color:#2c7a59;transition:transform .2s}details.mine[open]>summary::before{transform:rotate(90deg)}details.mine>summary::after{content:"點開勾選";margin-left:auto;font-size:.95rem;font-weight:700;background:#3fae7f;color:#fff;border-radius:999px;padding:4px 12px}details.mine[open]>summary::after{content:"收起來"}.mineN{font-size:.95rem;font-weight:700;color:#1f5e43;background:#fff;border:2px solid #3fae7f;border-radius:999px;padding:2px 10px}details.mini{border:0;background:none;padding:0;margin:4px 0 0}details.mini summary{font-weight:400;font-size:.9rem;color:var(--sub);min-height:44px;display:flex;align-items:center}
-.fsel>div{flex:1 1 9em}.fsel select{width:100%;min-height:44px}.evn{display:block;margin-top:2px}.rtag{display:inline-block;font-size:.9rem;margin:2px 6px 0 0}
+.fsel>div{flex:1 1 9em}.fsel select{width:100%;min-height:44px}.evn{display:block;margin-top:2px}[hidden]{display:none!important}.secbar{margin:14px 0 4px}.secBtns{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.secH{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.secH h2{margin:0}.secT{background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-align:start;min-height:44px}.secT::before{content:"▸ ";display:inline-block}.secT[aria-expanded=true]::before{content:"▾ "}.toTop{font-size:.95rem;white-space:nowrap;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}.secB{margin-top:8px}.bzLine{background:var(--card);border:2px solid var(--soft-line);border-radius:12px;padding:10px 14px;margin-bottom:12px}.bzLine p{margin:4px 0}.rtag{display:inline-block;font-size:.9rem;margin:2px 6px 0 0}
 .sp{display:flex;gap:8px;align-items:center;margin-top:6px}.sp label{margin:0;white-space:nowrap;font-size:.95rem}.sp select{min-height:44px;flex:1}
 .picker h2{font-size:1.1rem;border:0;padding:0;margin:0 0 6px}
 label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
@@ -86,7 +86,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <h1>風之繁華市集遊戲紀錄</h1>
@@ -123,7 +123,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
   <div class="ground" aria-hidden="true"></div>
 </header>
 <nav class="scroll" aria-label="頁面章節">
-  <a href="#now">今天與 7 天內</a><a href="#bazaar">市集包裝</a><a href="#people">角色查詢</a><a href="#wrap">包裝顏色表</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#recipe">食譜</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+  <a href="#now">接下來</a><a href="#people">角色查詢</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#recipe">食譜</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
 </nav>
 <main id="main" class="wrap">
   <div class="picker" role="region" aria-labelledby="pickT">
@@ -161,15 +161,17 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
     </details>
   </div>
 
+  <div class="secbar" role="search">
+    <div class="row">
+      <div style="flex:1 1 220px"><label for="secQ">🔍 搜尋整頁</label><input type="search" id="secQ" placeholder="例如：艾薩克、鮭魚、蘋果" autocomplete="off"></div>
+      <div class="secBtns"><button type="button" id="secAll">全部展開</button><button type="button" class="ghost" id="secNone">全部收起</button></div>
+    </div>
+    <p class="muted" id="secMsg" aria-live="polite">點區塊標題可以打開或收起來。</p>
+  </div>
+
   <section id="now" aria-labelledby="nowT">
-    <h2 id="nowT">今天與接下來 7 天</h2>
+    <h2 id="nowT">接下來：生日、節慶和市集</h2>
     <div class="cards" id="upcoming" aria-live="polite"></div>
-  </section>
-
-  <section id="bazaar" aria-labelledby="bzT">
-    <h2 id="bzT">市集包裝提醒</h2>
-    <div id="bzBox" aria-live="polite"></div>
-
   </section>
 
   <section id="people" aria-labelledby="pT">
@@ -184,11 +186,6 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <thead><tr><th scope="col">角色</th><th scope="col">生日</th><th scope="col">包裝</th><th scope="col">最愛</th><th scope="col">喜歡</th><th scope="col">討厭</th></tr></thead>
       <tbody id="pBody"></tbody>
     </table>
-  </section>
-
-  <section id="wrap" aria-labelledby="wT">
-    <h2 id="wT">包裝顏色對照表</h2>
-    <div class="wraps" id="wrapCols"></div>
   </section>
 
   <section id="cal" aria-labelledby="cT">
@@ -321,10 +318,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v5.3）</summary>
+    <summary>版本紀錄（目前 v6.0）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v6.0</td><td>2027/01/02</td><td>拿掉包裝顏色對照表；「今天與 7 天內」和「市集包裝提醒」合併成「接下來」，最上面寫下一場市集要買的包裝紙，每個生日只列一次；每個區塊點標題可以打開或收起來，會記住；頁首加「全部展開／全部收起」和整頁搜尋；每個區塊都有「↑ 回頁首」</td></tr>
       <tr><td>v5.3</td><td>2027/01/01</td><td>「四季種子」改成表格，每樣作物標出幾天長成、會再長的多久再收，並列出它的變異作物（黃金作物用粗體）；名稱和季節照資料表；「我有的東西」和「最賺錢做法」加入全部 44 種變異作物</td></tr>
       <tr><td>v5.2</td><td>2027/01/01</td><td>料理祭甜點的時間改成遊戲內公告：12:00–15:59 在鎮上的廣場</td></tr>
       <tr><td>v5.1</td><td>2026/12/31</td><td>料理祭主菜的時間和地點改成遊戲內公告：12:00–15:59 在鎮上的廣場；甜點項目先照主菜寫，標待確認</td></tr>
@@ -429,33 +427,29 @@ const heart=p=>p.zh===spouse?'<span aria-label="結婚對象">💗</span> ':'';
 const who=p=>`<strong>${esc(p.zh)}</strong>${p.id?`<span class="who">（${esc(p.id)}）</span>`:''}`;
 const pLine=p=>`${heart(p)}${who(p)}　${chip(p.wrap)}　最愛：${esc(p.fav)}<br><span class="gl">喜歡：${esc(p.likes)}／討厭：${esc(p.dis)}</span>`;
 
-function renderUp(){const base=idx(st.y,st.s,st.d);let h='';let any=false;
- for(let k=0;k<=7;k++){const t=fromIdx(base+k);const ev=events(t.y,t.s,t.d);if(!ev.length&&k)continue;any=any||ev.length>0;
+function renderUp(){const base=idx(st.y,st.s,st.d);let first=-1,second=-1;
+ for(let k=0;k<20;k++){const t=fromIdx(base+k);if(events(t.y,t.s,t.d).some(e=>e.t==='bz')){if(first<0)first=k;else{second=k;break}}}
+ let top='';
+ if(first<0)top='<div class="bzLine"><p>找不到接下來的市集。</p></div>';
+ else{const ft=fromIdx(base+first),end=second<0?first+7:second,tally={紅:0,藍:0,黃:0};let n=0;
+  for(let k=first;k<=end;k++){const t=fromIdx(base+k);P.filter(p=>p.s===t.s&&p.d===t.d).forEach(p=>{tally[p.wrap]++;n++})}
+  const tl=Object.entries(tally).filter(e=>e[1]);
+  top=`<div class="bzLine"><p class="big">🛍️ 下一場市集：<strong>${first===0?'就是今天':first+' 天後'}（${SN[ft.s]}${ft.d}日）</strong></p><p>${tl.length?'要買的包裝紙：'+tl.map(e=>`${chip(e[0])} × ${e[1]}`).join('　')+`<br><span class="muted">算的是這場到下一場市集之間生日的 ${n} 個人，下面都列出來了。</span>`:'到下一場市集前沒有人生日，這次不用買包裝紙。'}</p></div>`}
+ const H=first<0?7:Math.max(7,second<0?first+7:second);let h='';
+ for(let k=0;k<=H;k++){const t=fromIdx(base+k);const ev=events(t.y,t.s,t.d);if(!ev.length&&k)continue;
   const lab=k===0?'今天':k===1?'明天':`${k} 天後`;
   h+=`<article class="card${k===0?' now':''}"><h3><span class="when">${lab}</span>　${dateStr(t.y,t.s,t.d)}</h3>`;
   h+=ev.length?`<ul class="plain">${ev.map(e=>e.t==='bd'?`<li><strong>生日：</strong>${pLine(e.p)}</li>`:e.t==='fe'?`<li><strong>節慶：</strong>${esc(e.n)}${evNote(e.n)}</li>`:`<li><strong>${esc(e.n)}</strong>：第一場 10:00–13:59、第二場 15:00–18:59</li>`).join('')}</ul>`:'<p class="muted">今天沒有生日或節慶。</p>';
   h+='</article>'}
- $('upcoming').innerHTML=h+(any?'':'<p>接下來 7 天沒有生日、節慶或市集。</p>')}
-
-function renderBz(){const base=idx(st.y,st.s,st.d);let first=-1,second=-1;
- for(let k=0;k<20;k++){const t=fromIdx(base+k);if(events(t.y,t.s,t.d).some(e=>e.t==='bz')){if(first<0)first=k;else{second=k;break}}}
- if(first<0){$('bzBox').innerHTML='<p>找不到接下來的市集。</p>';return}
- const ft=fromIdx(base+first),end=second<0?first+7:second;const list=[];
- for(let k=first;k<=end;k++){const t=fromIdx(base+k);P.filter(p=>p.s===t.s&&p.d===t.d).forEach(p=>list.push({p,t}))}
- const tally={紅:0,藍:0,黃:0};list.forEach(x=>tally[x.p.wrap]++);
- let h=`<p class="big">下一場市集：<strong>${first===0?'就是今天':first+' 天後'}，${dateStr(ft.y,ft.s,ft.d)}</strong></p>`;
- if(!list.length)h+='<p>到下一場市集之前沒有人生日，這次不用買包裝紙。</p>';
- else{h+=`<p>這次市集要買的包裝紙：${Object.entries(tally).filter(e=>e[1]).map(e=>`${chip(e[0])} × ${e[1]}`).join('　')}</p><ul class="plain">${list.map(x=>`<li>${dateStr(x.t.y,x.t.s,x.t.d)} 生日：${pLine(x.p)}</li>`).join('')}</ul>`}
- $('bzBox').innerHTML=h}
+ $('upcoming').innerHTML=top+h}
 
 function renderPeople(){const q=$('q').value.trim().toLowerCase(),fs=$('fs').value,fr=$('fr').value;
  const rows=P.filter(p=>(fs===''||p.s==+fs)&&(fr===''||p.role===fr)&&(!q||[p.zh,p.id,p.jp,p.en,p.fav,p.likes,p.dis,p.wrap,p.role].join(' ').toLowerCase().includes(q)));
  $('pCount').textContent=`共 ${rows.length} 人`;
  $('pBody').innerHTML=rows.map(p=>`<tr><td>${who(p)}<br><span class="muted">${esc(p.jp)}／${esc(p.en)}</span><br><span class="tag">${p.role==='候選'?'結婚候選人':'居民'}</span></td><td>${SN[p.s]}${p.d}日</td><td>${chip(p.wrap)}</td><td>${esc(p.fav)}</td><td>${esc(p.likes)}</td><td>${esc(p.dis)}</td></tr>`).join('')}
 
-function renderWrap(){$('wrapCols').innerHTML=['紅','藍','黃'].map(c=>{const l=P.filter(p=>p.wrap===c).sort((a,b)=>a.s-b.s||a.d-b.d);return `<article class="card"><h3>${chip(c)} ${l.length} 人</h3><ul class="plain">${l.map(p=>`<li><strong>${esc(p.zh)}</strong> <span class="muted">${esc(p.en)}</span>　${SN[p.s]}${p.d}日</li>`).join('')}</ul></article>`}).join('')}
 
-function renderCal(){const{y,s}=st;$('cT').textContent=`本季日曆：第${y}年 ${SN[s]}`;
+function renderCal(){const{y,s}=st;($('cT').querySelector('.secT')||$('cT')).textContent=`本季日曆：第${y}年 ${SN[s]}`;
  $('calNote').textContent='每季 31 天。只列有生日、節慶或市集的日子。';
  let h='';for(let d=1;d<=31;d++){const ev=events(y,s,d);if(!ev.length)continue;
   h+=`<tr${d===st.d?' style="background:var(--panel)"':''}><td>${SN[s]}${d}日${d===st.d?'（今天）':''}</td><td>星期${WN[wk(y,s,d)]}</td><td>${ev.map(e=>e.t==='bd'?`${heart(e.p)}${who(e.p)} 生日 ${chip(e.p.wrap)}`:esc(e.n)+(e.t==='fe'?evNote(e.n):'')).join('<br>')}</td></tr>`}
@@ -547,11 +541,11 @@ function renderFish(){const se=+$('fS').value,w=$('fW').value,pl=$('fP').value;
  const E=FISH.filter(f=>!'小中大霸'.includes(f.c)&&fishOk(f,null,w,pl));
  $('fishEtc').innerHTML=E.length?`<table class="stack"><caption class="sr">釣得到的寶物和瓶子</caption>${FH}<tbody>${fishRows(E,pl)}</tbody></table>`:'<p>這個天氣和地點釣不到寶物或瓶子。</p>'}
 ['fS','fW','fP'].forEach(id=>$(id).addEventListener('change',renderFish));
-function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderBz();renderCal();renderTodo();$('fS').value=st.s;renderFish()}
+function all(){LS.set('date',st);sync();$('todayLine').textContent='今天是 '+dateStr(st.y,st.s,st.d);renderUp();renderCal();renderTodo();$('fS').value=st.s;renderFish()}
 
 fill();$('sp').innerHTML='<option value="">還沒結婚</option>'+P.filter(p=>p.role==='候選').map(p=>`<option value="${esc(p.zh)}">${esc(p.zh)}（${esc(p.id)}）</option>`).join('');$('sp').value=spouse;
 $('sp').addEventListener('change',()=>{spouse=$('sp').value;LS.set('spouse',spouse);all()});
-renderPeople();renderWrap();all();
+renderPeople();all();
 ['yr','se','dy'].forEach(id=>$(id).addEventListener('change',()=>{st={y:+$('yr').value,s:+$('se').value,d:+$('dy').value};all()}));
 $('prev').addEventListener('click',()=>{const i=idx(st.y,st.s,st.d);if(i>0){st=fromIdx(i-1);all()}});
 $('next').addEventListener('click',()=>{st=fromIdx(idx(st.y,st.s,st.d)+1);if(st.y>10)st.y=10;all()});
@@ -1325,6 +1319,29 @@ function renderRec(){const q=$('rQ').value.trim().toLowerCase(),c=$('rC').value;
 $('rQ').addEventListener('input',()=>{recN=40;renderRec()});$('rC').addEventListener('change',()=>{recN=40;renderRec()});
 $('recOut').addEventListener('click',e=>{if(e.target.id!=='recMore')return;recN+=40;renderRec();const b=$('recOut').querySelectorAll('tbody tr')[recN-40];if(b){b.setAttribute('tabindex','-1');b.focus()}});
 renderRec();
+/* v6.0 區塊收合與搜尋 */
+{const ALLS=[...document.querySelectorAll('main > section')],SECS=ALLS.filter(s=>s.querySelector(':scope > h2'));
+ let open=LS.get('open',['now']);
+ const setO=(s,v)=>{s._b.hidden=!v;s._t.setAttribute('aria-expanded',v?'true':'false')};
+ const apply=()=>SECS.forEach(s=>setO(s,open.includes(s.id)));
+ const save=()=>LS.set('open',open);
+ SECS.forEach(s=>{const h2=s.querySelector(':scope > h2'),b=document.createElement('div'),hd=document.createElement('div');
+  b.className='secB';b.id=s.id+'B';[...s.children].filter(c=>c!==h2).forEach(c=>b.appendChild(c));
+  hd.className='secH';s.insertBefore(hd,h2);hd.appendChild(h2);
+  h2.innerHTML=`<button type="button" class="secT" aria-controls="${s.id}B">${h2.innerHTML}</button>`;
+  hd.insertAdjacentHTML('beforeend','<a class="toTop" href="#top">↑ 回頁首</a>');s.appendChild(b);s._b=b;s._t=h2.firstChild;
+  s._t.addEventListener('click',()=>{const v=s._b.hidden;setO(s,v);open=v?[...new Set([...open,s.id])]:open.filter(x=>x!==s.id);save()})});
+ const clearQ=()=>{if(!$('secQ').value)return;$('secQ').value='';ALLS.forEach(s=>s.hidden=false);$('secMsg').textContent='點區塊標題可以打開或收起來。';apply()};
+ const show=id=>{const s=SECS.find(x=>x.id===id);if(!s)return;clearQ();if(!open.includes(id)){open.push(id);save()}setO(s,true)};
+ document.querySelectorAll('nav.scroll a').forEach(a=>a.addEventListener('click',()=>show(a.hash.slice(1))));
+ $('secAll').addEventListener('click',()=>{clearQ();open=SECS.map(s=>s.id);save();apply()});
+ $('secNone').addEventListener('click',()=>{clearQ();open=[];save();apply()});
+ $('secQ').addEventListener('input',()=>{const q=$('secQ').value.trim().toLowerCase();
+  if(!q){ALLS.forEach(s=>s.hidden=false);apply();$('secMsg').textContent='點區塊標題可以打開或收起來。';return}
+  let n=0;ALLS.forEach(s=>{const hit=s.textContent.toLowerCase().includes(q);s.hidden=!hit;if(hit){n++;if(s._b)setO(s,true)}});
+  $('secMsg').textContent=n?`有 ${n} 個區塊提到「${$('secQ').value.trim()}」，其他先藏起來；清空搜尋就恢復。食譜一次只列 40 道，找料理請用食譜裡的搜尋。`:`整頁都沒有「${$('secQ').value.trim()}」。`});
+ apply();if(location.hash)show(location.hash.slice(1));
+}
 initMoney();
 }
 </script>
