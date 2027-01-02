@@ -123,7 +123,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
   <div class="ground" aria-hidden="true"></div>
 </header>
 <nav class="scroll" aria-label="頁面章節">
-  <a href="#now">接下來</a><a href="#people">角色查詢</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#recipe">食譜</a><a href="#money">最賺錢做法</a><a href="#goal">目前目標</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
+  <a href="#now">接下來</a><a href="#people">角色查詢</a><a href="#cal">本季日曆</a><a href="#seeds">四季種子</a><a href="#fish">釣魚攻略</a><a href="#recipe">食譜</a><a href="#money">最賺錢做法</a><a href="#goal">特殊道具</a><a href="#todo">進度與待辦</a><a href="#src">資料來源</a>
 </nav>
 <main id="main" class="wrap">
   <div class="picker" role="region" aria-labelledby="pickT">
@@ -261,15 +261,37 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
   </section>
 
   <section id="goal" aria-labelledby="gT">
-    <h2 id="gT">目前目標：哪些先留著不要賣</h2>
-    <div class="sunRow" role="group" aria-label="光珠和太陽">
-      <label><input type="checkbox" id="gPearl"> 純白光珠</label>
-      <label><input type="checkbox" id="gSunS" data-sun="夏季太陽"> ☀️ 夏季太陽</label>
-      <label><input type="checkbox" id="gSunA" data-sun="秋季太陽"> ☀️ 秋季太陽</label>
-      <label><input type="checkbox" id="gSunW" data-sun="冬季太陽"> ☀️ 冬季太陽</label>
-    </div>
-    <p class="muted">春季太陽妳已經有了。三種太陽都要裝紫色光珠：夏季在紅色風車、秋季在藍色、冬季在黃色。</p>
-    <div id="goalOut" aria-live="polite"></div>
+    <h2 id="gT">特殊道具材料表</h2>
+    <p class="muted">資料表裡要在風車裝紫色光珠才做得出來的道具，共 23 樣。材料本身也要做的，下面小字寫做法。春季太陽妳已經有了。</p>
+    <h3>🔴 紅色風車（裝紫色光珠）・5 樣</h3><ul class="seedList spList">
+    <li><strong class="crop">夏季太陽</strong><span class="tg">粉紅鑽 ×5</span><span class="tg">鑽石 ×10</span><span class="tg">傳說寶箱 ×3</span><span class="tg">古代魚類化石 ×3</span><span class="tg">星砂瓶 ×3</span></li>
+    <li><strong class="crop">灑水器</strong><span class="tg">黃金 ×5</span><span class="tg">銀 ×10</span><span class="tg">銅 ×20</span><span class="tg">鐵礦石 ×30</span></li>
+    <li><strong class="crop">綜合醃漬蔬菜</strong><span class="tg">醃漬蕪菁 ×1</span><span class="tg">醃漬馬鈴薯 ×1</span><span class="tg">醃漬洋蔥 ×1</span><span class="tg">醃漬櫻桃蘿蔔 ×1</span><span class="muted fnote">醃漬蕪菁＝蕪菁(春) 1＋醋 1（紅色風車）；醃漬馬鈴薯＝馬鈴薯(春夏冬) 1＋醋 1（紅色風車）；醃漬洋蔥＝洋蔥(春夏) 1＋醋 1（紅色風車）；醃漬櫻桃蘿蔔＝櫻桃蘿蔔(春夏秋) 1＋醋 1（紅色風車）</span></li>
+    <li><strong class="crop">特調香水</strong><span class="tg">柑橘調香水 ×1</span><span class="tg">草本調香水 ×1</span><span class="tg">花香香水 ×1</span><span class="tg">紅茶香水 ×1</span><span class="muted fnote">柑橘調香水＝柳橙(春冬) 1＋鳳梨(夏) 1（紅色風車）；草本調香水＝薄荷／洋甘菊／薰衣草 3（紅色風車）；花香香水＝三色花／月落草／魔法藍草／粉色貓薄荷／魔法紅草 3（紅色風車）；紅茶香水＝柑橘調香水 1＋紅茶 1（紅色風車）</span></li>
+    <li><strong class="crop">純白光珠</strong><span class="tg">粉紅鑽 ×5</span><span class="tg">閃耀手鐲 ×5</span><span class="tg">金製紀念幣 ×5</span><span class="tg">特調香水 ×5</span><span class="tg">最高級石材 ×20</span><span class="muted fnote">閃耀手鐲＝鑽石 1＋黃金 4（黃色風車，紫珠）；金製紀念幣＝銀製紀念幣 1＋黃金 1（藍色風車，紫珠）；特調香水＝柑橘調香水 1＋草本調香水 1＋花香香水 1＋紅茶香水 1（紅色風車，紫珠）；最高級石材＝堅固石材 5（黃色風車）</span></li>
+    </ul>
+    <h3>🔵 藍色風車（裝紫色光珠）・5 樣</h3><ul class="seedList spList">
+    <li><strong class="crop">秋季太陽</strong><span class="tg">粉紅鑽 ×5</span><span class="tg">鑽石 ×10</span><span class="tg gold">黃金作物（任一種） ×10</span><span class="tg">頂級牛奶／頂級水牛奶 ×10</span><span class="tg">頂級蛋／頂級烏骨雞蛋 ×10</span><span class="muted fnote">黃金作物：黃金青江菜、黃金白菜、黃金草莓、黃金大蒜、黃金橄欖、黃金香蕉、黃金桃子、黃金蘋果、黃金咖啡豆、黃金可可豆</span></li>
+    <li><strong class="crop">銅製紀念幣</strong><span class="tg">紀念幣 ×1</span><span class="tg">銅 ×1</span></li>
+    <li><strong class="crop">銀製紀念幣</strong><span class="tg">銅製紀念幣 ×1</span><span class="tg">銀 ×1</span><span class="muted fnote">銅製紀念幣＝紀念幣 1＋銅 1（藍色風車，紫珠）</span></li>
+    <li><strong class="crop">金製紀念幣</strong><span class="tg">銀製紀念幣 ×1</span><span class="tg">黃金 ×1</span><span class="muted fnote">銀製紀念幣＝銅製紀念幣 1＋銀 1（藍色風車，紫珠）</span></li>
+    <li><strong class="crop">水中霸主釣餌</strong><span class="tg">釣餌原料 ×1</span><span class="tg">雜草 ×4</span><span class="tg">魚骨頭 ×1</span></li>
+    </ul>
+    <h3>🟡 黃色風車（裝紫色光珠）・13 樣</h3><ul class="seedList spList">
+    <li><strong class="crop">冬季太陽</strong><span class="tg">粉紅鑽 ×5</span><span class="tg">鑽石 ×10</span><span class="tg">紅寶石 ×30</span><span class="tg">祖母綠 ×30</span><span class="tg">紫水晶 ×30</span></li>
+    <li><strong class="crop">飛行石</strong><span class="tg">微風寶石</span><span class="tg">天空寶石</span><span class="tg">羽翼寶石</span></li>
+    <li><strong class="crop">終極鋤頭</strong><span class="tg">奧利哈鋼鋤頭</span><span class="tg">秘銀 ×3</span><span class="tg">精金石 ×1</span><span class="tg">奧利哈鋼 ×9</span><span class="tg">最高級石材 ×20</span><span class="muted fnote">奧利哈鋼鋤頭＝改良型金鋤頭＋奧利哈鋼 6＋最高級木材 8（黃色風車）；最高級石材＝堅固石材 5（黃色風車）</span></li>
+    <li><strong class="crop">終極澆水器</strong><span class="tg">奧利哈鋼澆水器</span><span class="tg">秘銀 ×3</span><span class="tg">精金石 ×1</span><span class="tg">奧利哈鋼 ×15</span><span class="muted fnote">奧利哈鋼澆水器＝改良型金澆水器＋奧利哈鋼 12（黃色風車）</span></li>
+    <li><strong class="crop">終極鐮刀</strong><span class="tg">奧利哈鋼鐮刀</span><span class="tg">秘銀 ×3</span><span class="tg">精金石 ×1</span><span class="tg">奧利哈鋼 ×12</span><span class="tg">最高級石材 ×15</span><span class="muted fnote">奧利哈鋼鐮刀＝改良型金鐮刀＋奧利哈鋼 9＋最高級木材 4（黃色風車）；最高級石材＝堅固石材 5（黃色風車）</span></li>
+    <li><strong class="crop">終極釣竿</strong><span class="tg">奧利哈鋼釣竿</span><span class="tg">秘銀 ×3</span><span class="tg">精金石 ×1</span><span class="tg">奧利哈鋼 ×6</span><span class="tg">最高級木材 ×40</span><span class="muted fnote">奧利哈鋼釣竿＝改良型金釣竿＋奧利哈鋼 3＋最高級木材 20（黃色風車）；最高級木材＝堅固木材 5（黃色風車）</span></li>
+    <li><strong class="crop">終極輕便斧頭</strong><span class="tg">奧利哈鋼製輕便斧頭</span><span class="tg">秘銀 ×3</span><span class="tg">精金石 ×1</span><span class="tg">奧利哈鋼 ×15</span><span class="tg">最高級木材 ×20</span><span class="muted fnote">奧利哈鋼製輕便斧頭＝改良型金製輕便斧頭＋奧利哈鋼 8＋鐵礦石 99＋最高級木材 10（黃色風車）；最高級木材＝堅固木材 5（黃色風車）</span></li>
+    <li><strong class="crop">粉紅胸針</strong><span class="tg">粉紅鑽 ×1</span><span class="tg">銀 ×4</span></li>
+    <li><strong class="crop">閃耀手鐲</strong><span class="tg">鑽石 ×1</span><span class="tg">黃金 ×4</span></li>
+    <li><strong class="crop">春色特調紅茶罐</strong><span class="tg">秋季茶葉 ×2</span><span class="tg">櫻桃(春) ×1</span><span class="tg">薄荷(春夏秋冬) ×1</span></li>
+    <li><strong class="crop">夏色特調紅茶罐</strong><span class="tg">秋季茶葉 ×2</span><span class="tg">桃子(夏) ×1</span><span class="tg">洋甘菊(春夏) ×1</span></li>
+    <li><strong class="crop">秋色特調紅茶罐</strong><span class="tg">秋季茶葉 ×2</span><span class="tg">麝香葡萄(秋) ×1</span><span class="tg">薰衣草(秋冬) ×1</span></li>
+    <li><strong class="crop">黃金特調紅茶罐</strong><span class="tg">春色特調紅茶罐 ×1</span><span class="tg">夏色特調紅茶罐 ×1</span><span class="tg">秋色特調紅茶罐 ×1</span><span class="tg">薰衣草紅茶罐 ×1</span><span class="muted fnote">春色特調紅茶罐＝秋季茶葉 2＋櫻桃(春) 1＋薄荷(春夏秋冬) 1（黃色風車，紫珠）；夏色特調紅茶罐＝秋季茶葉 2＋桃子(夏) 1＋洋甘菊(春夏) 1（黃色風車，紫珠）；秋色特調紅茶罐＝秋季茶葉 2＋麝香葡萄(秋) 1＋薰衣草(秋冬) 1（黃色風車，紫珠）；薰衣草紅茶罐＝秋季茶葉(秋) 1＋薰衣草(秋冬) 1（黃色風車）</span></li>
+    </ul>
     <p class="muted">最高級石材＝堅固石材 5（黃），堅固石材＝石材 5（藍），石材＝石頭 5（紅）。<br>夏季太陽要釣的寶物：傳說寶箱在山的上游，要金釣竿以上；古代魚類化石在城鎮西側，要銀釣竿以上；這兩樣晴天釣不到。星砂瓶大部分釣點都有，一般釣竿就行。</p>
   </section>
 
@@ -302,7 +324,7 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
       <li>節慶規則：<a href="https://gamewith.jp/bokumono-grabaza/514615">GameWith イベント・お祭り一覧</a>（2026/8/24 更新），與 Fogu 日曆比對一致。</li>
       <li>四季種子：<a href="https://bonus-action.com/guides/story-of-seasons-grand-bazaar-farming-walkthrough-all-seeds-spoilage-upgrades/">Bonus Action 種植攻略</a>、<a href="https://stratswiki.com/sos-gb/items/trees-fruits/">StratsWiki 果樹</a>（英文）；名稱、季節、長成天數和變異作物照資料表的農作物分頁。</li>
       <li>純白光珠材料：Google 試算表「風之繁華市集資料表」分頁「風車加工品」（Switch 版繁中，妳 12/24 分享）。</li>
-      <li>最賺錢做法、目前目標：Google 試算表「風之繁華市集資料表」分頁「農作物」「動物」「花」「採摘物」「養蜂、養菇」「風車加工品」「料理」與工具升級資料（Switch 版繁中）。資料表沒有製作時間。「我賣過」取自妳的市集截圖，不含流行標籤那次。</li>
+      <li>最賺錢做法、特殊道具材料表：Google 試算表「風之繁華市集資料表」分頁「農作物」「動物」「花」「採摘物」「養蜂、養菇」「風車加工品」「料理」與工具升級資料（Switch 版繁中）。資料表沒有製作時間。「我賣過」取自妳的市集截圖，不含流行標籤那次。</li>
       <li>節慶時間、地點和要帶的東西：appmedia（日文攻略）各活動頁，料理祭另對照 GameWith。暖呼呼祭的時間還沒查到。</li>
       <li>食譜：Google 試算表「風之繁華市集資料表」分頁「料理」（材料、廚具、參考價、取得方式、流行、節日送禮），分類對照 <a href="https://kkplay3c.net/story-of-seasons-grand-bazaar-food/">kkplay3c 食譜整理</a>。說明文字是我整理過的。</li>
       <li>市集時間：<a href="https://gamewith.jp/bokumono-grabaza/515278">GameWith バザールの時間</a>：每週六，第一場 10:00–13:59、第二場 15:00–18:59。</li>
@@ -321,10 +343,11 @@ fieldset.tl{border:2px solid var(--soft-line);border-radius:12px;padding:8px 12p
 </main>
 <footer class="wrap">
   <details>
-    <summary>版本紀錄（目前 v6.2）</summary>
+    <summary>版本紀錄（目前 v6.3）</summary>
     <table class="stack">
       <thead><tr><th scope="col">版本</th><th scope="col">日期</th><th scope="col">內容</th></tr></thead>
       <tbody>
+      <tr><td>v6.3</td><td>2027/01/02</td><td>「目前目標」改成「特殊道具材料表」：列出 23 樣要裝紫色光珠才能做的道具，按紅、藍、黃風車分組，材料用標籤，材料本身也要做的寫出做法；拿掉勾選和已有數量，「最賺錢做法」裡「先留著」的提醒也一起拿掉</td></tr>
       <tr><td>v6.2</td><td>2027/01/02</td><td>釣魚攻略加「我的釣竿」選單，只列那支釣竿釣得到的魚、寶物和瓶子，手機和電腦會記住同一支；每條魚改成一行，魚種、釣竿、參考價、地點、限定天氣和時間都用標籤</td></tr>
       <tr><td>v6.1</td><td>2027/01/02</td><td>「四季種子」改成一樣作物一行，天數、會再長、變異作物都用標籤橫排，黃金作物用金色標籤，花也改成標籤；上面的說明縮短；四季種子加上自己的搜尋，打作物、變異或花的名字就只列出符合的</td></tr>
       <tr><td>v6.0</td><td>2027/01/02</td><td>拿掉包裝顏色對照表；「今天與 7 天內」和「市集包裝提醒」合併成「接下來」，最上面寫下一場市集要買的包裝紙，每個生日只列一次；每個區塊點標題可以打開或收起來，會記住；頁首加「全部展開／全部收起」和整頁搜尋；每個區塊都有「↑ 回頁首」</td></tr>
@@ -976,24 +999,7 @@ const BRAND={'春季茶葉':'2026/12/24','夏季茶葉':'2026/12/25'};
 const TREE={'櫻桃':'成熟的櫻桃樹 4.5★ 約2,618','酪梨':'高大的酪梨樹 4.5★ 2,912'};
 const HONEY={'清爽巢蜜':'粉蝶花 三色堇 陸蓮花 扶桑花 矮牽牛 萬壽菊 玫瑰 鐵線蓮 瑪格麗特 報春花 秋海棠 風鈴草','滑順巢蜜':'向日葵 菊花 富貴菊','巢蜜':'洋甘菊 薄荷 薰衣草 三色花 月落草 魔法藍草 粉色貓薄荷 魔法紅草'};
 const g$=n=>n.toLocaleString('en-US')+'G';
-/* 目標 */
-const PEARL=[['粉紅鑽',5,'純白光珠'],['鑽石',5,'閃耀手鐲 5 個'],['黃金',25,'閃耀手鐲 20、金製紀念幣 5'],['紀念幣',5,'金製紀念幣'],['銅',5,'金製紀念幣'],['銀',5,'金製紀念幣'],['最高級石材',20,'純白光珠'],['柳橙',10,'特調香水 5 瓶'],['鳳梨',10,'特調香水 5 瓶'],['秋季茶葉',10,'紅茶，做紅茶香水'],['薄荷／洋甘菊／薰衣草',15,'草本調香水，可混著用'],['三色花／月落草等野花',15,'花香香水，可混著用']];
-const GOLD='黃金作物（任一種）',SUN={'夏季太陽':[['粉紅鑽',5],['鑽石',10],['傳說寶箱',3],['古代魚類化石',3],['星砂瓶',3]],'秋季太陽':[['粉紅鑽',5],['鑽石',10],[GOLD,10],['頂級牛奶／頂級水牛奶',10],['頂級蛋／頂級烏骨雞蛋',10]],'冬季太陽':[['粉紅鑽',5],['鑽石',10],['紅寶石',30],['祖母綠',30],['紫水晶',30]]};
-let gSun=LS.get('gSun',{}),gPearl=LS.get('gPearl',false),gHave=LS.get('gHave',{}),mine=LS.get('mine',[]),ing=LS.get('ing','櫻桃');
-function needs(){const m=new Map(),add=(k,v,w)=>{const o=m.get(k)||{v:0,w:[]};o.v+=v;if(!o.w.includes(w))o.w.push(w);m.set(k,o)};
- if(gPearl)PEARL.forEach(([k,v,w])=>add(k,v,w));
- for(const n in SUN)if(gSun[n])SUN[n].forEach(([k,v])=>add(k,v,n));
- const miss=[];
- return{m,miss}}
-const isGold=n=>n.length>2&&n.startsWith('黃金')&&RP[n]!=null;
-const ownK=k=>k===GOLD?mine.some(isGold):k.split('／').some(own);
-function keepFor(name){const {m}=needs();for(const [k,o] of m){if(k===name||(k===GOLD&&isGold(name))||k.split('／').includes(name)||(k.startsWith('三色花')&&['三色花','月落草','魔法藍草','粉色貓薄荷','魔法紅草'].includes(name)))return [k,o]}return null}
-function renderGoal(){
- $('gPearl').checked=gPearl;document.querySelectorAll('[data-sun]').forEach(c=>c.checked=!!gSun[c.dataset.sun]);
- const {m,miss}=needs();
- if(!m.size&&!miss.length){$('goalOut').innerHTML='<p class="muted">還沒選目標。勾選純白光珠或太陽，就會列出要留的材料。</p>';return}
- const rows=[...m].map(([k,o])=>{const h=+gHave[k]||0,left=Math.max(0,o.v-h);return `<tr><td><strong>${esc(k)}</strong>${ownK(k)?'<span class="ownTag">🧺 有勾</span>':''}<br><span class="muted">${esc(o.w.join('、'))}</span></td><td>${o.v}</td><td><label class="sr" for="h_${esc(k)}">${esc(k)} 已有</label><input type="number" inputmode="numeric" min="0" class="num" id="h_${esc(k)}" data-h="${esc(k)}" value="${h||''}"></td><td>${left?'<strong>還差 '+left+'</strong>':'✓ 夠了'}</td></tr>`}).join('');
- $('goalOut').innerHTML=`<table class="stack"><thead><tr><th scope="col">先留著</th><th scope="col">要</th><th scope="col">已有</th><th scope="col">還差</th></tr></thead><tbody>${rows}</tbody></table>`+(miss.length?`<p class="muted">${esc(miss.join('、'))}：資料表沒列材料，請看遊戲內。</p>`:'')}
+let mine=LS.get('mine',[]),ing=LS.get('ing','櫻桃');
 const LBL={};[['OIL','油類'],['BUT','奶油類'],['CHE','起司類'],['MAY','美乃滋類'],['MLK','牛奶或水牛奶'],['EGG','蛋或烏骨雞蛋'],['HON','蜂蜜類'],['HRB','薄荷、洋甘菊或薰衣草'],['MSH','菇類'],['YOG','優格類'],['BRD','麵包類'],['FR1','水果'],['FR2','水果'],['VEG','蔬菜'],['FON','蔬菜'],['JAM','果醬'],['CUR','馬鈴薯、胡蘿蔔或洋蔥']].forEach(([k,v])=>LBL[xp(MAC[k])]=v);
 const PN=new Set(PR.map(p=>p.n)),EXTRA={'加工品':[],'其他':[]};{const seen=new Set();PR.forEach(p=>p.req.forEach(g=>g.a.forEach(a=>{if(RP[a]!=null||seen.has(a))return;seen.add(a);(PN.has(a)?EXTRA['加工品']:EXTRA['其他']).push(a)})))}
 const GEMS=['粉紅鑽','鑽石','紅寶石','祖母綠','紫水晶','最高級石材','傳說寶箱','古代魚類化石','星砂瓶'];
@@ -1018,25 +1024,21 @@ function useOf(x){const d=[],q=[];PR.forEach(p=>{const g=p.req.find(g=>g.a.inclu
  d.forEach(o=>{if(RP[o.p.n]!=null)return;PR.forEach(p=>{if(dn.has(p.n))return;const g=p.req.find(g=>g.a.length===1&&g.a[0]===o.p.n);if(g&&!d2.some(z=>z.p.n===p.n)){d2.push({p,via:o.p.n})}})});
  return{d,d2,q}}
 function renderIng(){const x=ing;if(!x){$('ingOut').innerHTML='';return}
- const {d,d2,q}=useOf(x),k=keepFor(x),rp=RP[x];
+ const {d,d2,q}=useOf(x),rp=RP[x];
  let h=`<p class="big"><strong>${esc(x)}</strong> 直接賣：基準 ${g$(rp)}（0.5★），7★ 約 ${g$(rp*3)}${SOLD[x]?'；我賣過 '+esc(SOLD[x]):''}${TREE[x]?'；整棵樹賣過 '+esc(TREE[x]):''}</p>`;
  if(BRAND[x])h+=`<p class="big">🏷️ 已有品牌：品牌 7★ 參考價約 ${g$(rp*9)}，市集擺攤升級還會再高（妳的品牌 7★ 春季茶葉賣過約 903～968）。品牌不會帶到茶罐（妳在遊戲裡看過）。</p>`;
  for(const hk in HONEY)if(HONEY[hk].split(' ').includes(x))h+=`<p class="muted">蜜蜂採這種花會產 ${esc(hk)}；花越多、星越高，也會出皇家巢蜜。</p>`;
- if(k)h+=`<p class="warn">🎯 目標要留：${esc(k[0])} ${k[1].v} 個（${esc(k[1].w.join('、'))}）</p>`;
  const all=d.map(o=>({p:o.p,note:(o.c>1?'要 '+o.c+' 個':'')+(o.alt?(o.c>1?'，':'')+'可換別的':'')})).concat(d2.map(o=>({p:o.p,note:'用'+o.via+'做'}))).sort((a,b)=>b.p.p-a.p.p);
  if(all.length){h+=`<table class="stack"><thead><tr><th scope="col">成品</th><th scope="col">哪裡做</th><th scope="col">參考價</th><th scope="col">我賣過</th></tr></thead><tbody>${all.map(o=>{const pl=PL[o.p.pl];return `<tr><td><strong>${esc(o.p.n)}</strong>${o.note?'<br><span class="muted">'+esc(o.note)+'</span>':''}<br><span class="mat">材料：${matLine(o.p)}</span></td><td>${pl[0]?`<span class="chip c${pl[0]}">${esc(pl[1])}</span>`:esc(pl[1])}</td><td>${g$(o.p.p)}</td><td>${SOLD[o.p.n]?esc(SOLD[o.p.n]):''}</td></tr>`}).join('')}</tbody></table>`}
  else h+='<p>資料表裡沒有用到它的加工品或料理，直接賣就好。</p>';
  if(q.length)h+=`<p class="muted">也能當巧思加進：${q.map(p=>esc(p.n)).join('、')}。</p>`;
  $('ingOut').innerHTML=h}
-function initMoney(){renderMine();renderIngSel();renderIng();renderGoal();
+function initMoney(){renderMine();renderIngSel();renderIng();
  $('ingQ').value=ing;renderIngSel();
  $('ingQ').addEventListener('input',()=>{renderIngSel();const q=$('ingQ').value.trim(),ex=RP[q]!=null?q:ALIAS[q];if(ex&&RP[ex]!=null){ing=ex;LS.set('ing',ing);renderIng();renderIngSel()}});
  $('ingHits').addEventListener('click',e=>{const b=e.target.closest('button[data-pick]');if(!b)return;ing=b.dataset.pick;LS.set('ing',ing);$('ingQ').value=ing;renderIngSel();renderIng();$('ingOut').scrollIntoView({behavior:'smooth',block:'start'})});
- $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();renderGoal();if($('canOut').innerHTML)renderCan();renderRec()});
- $('canBtn').addEventListener('click',()=>{renderCan();$('canOut').scrollIntoView({behavior:'smooth',block:'start'})});
- $('gPearl').addEventListener('change',()=>{gPearl=$('gPearl').checked;LS.set('gPearl',gPearl);renderGoal();renderIng()});
- document.querySelectorAll('[data-sun]').forEach(c=>c.addEventListener('change',()=>{gSun={...gSun,[c.dataset.sun]:c.checked};LS.set('gSun',gSun);renderGoal();renderIng()}));
- $('goalOut').addEventListener('change',e=>{const k=e.target.dataset.h;if(k==null)return;gHave[k]=Math.max(0,+e.target.value||0);LS.set('gHave',gHave);const o=needs().m.get(k),left=o?Math.max(0,o.v-gHave[k]):0;e.target.closest('tr').cells[3].innerHTML=left?'<strong>還差 '+left+'</strong>':'✓ 夠了';renderIng()})}
+ $('mineList').addEventListener('change',e=>{const v=e.target.dataset.m;if(!v)return;mine=e.target.checked?[...mine,v]:mine.filter(z=>z!==v);LS.set('mine',mine);const op=[...$('mineList').querySelectorAll('details')].map(d=>d.open);renderMine();[...$('mineList').querySelectorAll('details')].forEach((d,i)=>d.open=op[i]);const f=$('mineList').querySelector('input[data-m="'+CSS.escape(v)+'"]');if(f)f.focus();renderIngSel();renderIng();if($('canOut').innerHTML)renderCan();renderRec()});
+ $('canBtn').addEventListener('click',()=>{renderCan();$('canOut').scrollIntoView({behavior:'smooth',block:'start'})});}
 /* v5.0 食譜 */
 const REC=`
 通心粉沙拉|沙|奈莉妮店|綠|
@@ -1361,7 +1363,7 @@ initMoney();
 <script>
 {
 const GAS='https://script.google.com/macros/s/AKfycbxiSSuV877ySnw-BtDXyzKhm5ltsgU2YwsYzi9Ta2FC2HcZvDUI796gXWfXgNqhf50W/exec';
-const KEYS=['date','todo','spouse','off','ing','mine','gPearl','gSun','gTools','gHave','rod'];
+const KEYS=['date','todo','spouse','off','ing','mine','rod'];
 const $=i=>document.getElementById(i);
 const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const p=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
